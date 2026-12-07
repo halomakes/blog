@@ -35,7 +35,7 @@ public class ImageScalerTagHelper
                     next: scaled.Steps.Select(static s => s.Width).ElementAtOrDefault(idx + 1)))
                 .Select(tuple =>
                     tuple.next > 0
-                        ? $"(width <= {(int)(tuple.next * (1 / Basis))!}px) {tuple.width}px"
+                        ? $"(width <= {(int)(tuple.next * Basis)!}px) {tuple.width}px"
                         : $"{tuple.width}px");
             output.Attributes.SetAttribute("sizes", string.Join(", ", sizes));
             output.Attributes.SetAttribute("aspect", $"{scaled.Aspect:F1}");
