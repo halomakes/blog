@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background-color:#1c154f;color:white;">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
     <meta name="theme-color" content="#1d1d2b"/>
     <title>No Post.  Postie nay-nay.</title>
-    <script type="application/javascript" crossorigin src="/dist/main.es.js?v=Dl5jl5r9SqLM-LrFKp442EYHevS46VOHbwGJTinRbcI" async></script>
-    <script type="application/javascript" crossorigin src="/dist/particles.es.js?v=vgcD7bzF6Y57h1VXUTL1j7Kmr2uxstL6iZoBmatSUu0" async></script>
-    <link rel="stylesheet" crossorigin href="/dist/theme.css?v=XqlpNbscVNZgiF70DEfoN8jeuiZzVWol0G2i3aLs5BY" media="print" onload="this.media='all'">
+    <script type="application/javascript" crossorigin src="/dist/main.es.js?v=UhlNwsQ4mIwpvv63mpfa8jIc1D7QD6G7pZr7ytd7lWk" async></script>
+    <script type="application/javascript" crossorigin src="/dist/particles.es.js?v=pC4q0yO_iQaQxSlIBS_2SNr3eCxt7PmIJrt86enWfT8" async></script>
+    <link rel="stylesheet" crossorigin href="/dist/theme.css?v=hnBTjeAP-Vlq5oCL86UcVn6OJSk9NebIKRGTD1nUWj0" media="print" onload="this.media='all'" id="mainStyles">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.1/index.css"
+          rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <link rel="shortcut icon" href="/favicon.ico"/>
@@ -22,7 +21,7 @@
             <meta property="og:title" content="No Post.  Postie nay-nay."/>
 
 </head>
-<body style="background-color:#1c154f">
+<body>
 <canvas id="tsparticles" style="display:none;"></canvas>
 <header>
     <nav>
@@ -62,8 +61,8 @@
 
 <footer>
     <div class="container">
-        <time datetime="2026-11-03T06:10:50.3805749Z">
-            Generated 2026-11-03
+        <time datetime="2026-12-07T03:07:15.2061178Z">
+            Generated 2026-12-07
         </time>
         <br/>
         this site is powered by sleep-deprived brain cells

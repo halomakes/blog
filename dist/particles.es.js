@@ -3450,7 +3450,7 @@ async function Ri(e, t = !0) {
 }
 //#endregion
 //#region src/particles.ts
-(async () => {
+var zi = (async () => {
 	await Ri(nr), window.particles = await nr.load({
 		id: "tsparticles",
 		options: {
@@ -3469,7 +3469,8 @@ async function Ri(e, t = !0) {
 			fpsLimit: 60
 		}
 	});
-})();
+}), Bi = document.getElementById("mainStyles");
+!Bi || Bi?.media === "all" && document.getElementById("tsparticles") ? zi() : Bi.addEventListener("load", zi);
 //#endregion
 
 //# sourceMappingURL=particles.es.js.map
