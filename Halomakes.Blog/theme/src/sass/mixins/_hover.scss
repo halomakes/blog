@@ -1,6 +1,7 @@
 @use '../variables/animation';
 @use '../variables/colors';
 @use './outline';
+@use 'sass:color';
 
 @mixin opacity($min: 0.8, $max: 1) {
   opacity: $min;
@@ -60,5 +61,35 @@
 
   &:hover:after {
     transform: scaleX(50%);
+  }
+}
+
+$shimmer-width: 80px;
+@mixin shimmer($color: colors.$light) {
+  background-blend-mode: plus-lighter;
+  background: linear-gradient(
+          90deg,
+          color.scale($color, $alpha: -100%) 0%,
+          color.scale($color, $alpha: -60%) 35%,
+          color.scale($color, $alpha: -60%) 40%,
+          color.scale($color, $alpha: -100%) 80%
+  );
+  background-position-x: -1 * $shimmer-width;
+  background-size: $shimmer-width;
+  background-repeat: no-repeat;
+  display: inline-block;
+  border-radius: 8px;
+
+  &:hover, &:active {
+    animation: shimmer 1.5s ease-in forwards 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position-x: -1 * $shimmer-width;
+  }
+  100% {
+    background-position-x: 960px;
   }
 }

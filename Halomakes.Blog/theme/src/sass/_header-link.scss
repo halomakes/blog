@@ -7,6 +7,9 @@ h3:has(.header-link),
 h4:has(.header-link),
 h5:has(.header-link),
 h6:has(.header-link) {
+  $scrollOffset: 24px;
+  padding-top: $scrollOffset + 16px;
+  margin-top: -1 * $scrollOffset;
   display: flex;
   flex-direction: row;
   align-items: center;

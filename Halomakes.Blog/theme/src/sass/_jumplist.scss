@@ -1,0 +1,64 @@
+@use 'mixins/hover' as hover;
+@use 'variables/colors' as colors;
+@use 'variables/sizing' as sizing;
+@use 'variables/animation';
+
+div.jumplist-container {
+  position: relative;
+  display: flex;
+  $jumplist-width: 240px;
+  flex-direction: column;
+
+  & > * {
+    flex-shrink: 0;
+  }
+
+  @media screen and (min-width: #{sizing.$sidebar-threshold}) {
+    flex-direction: row;
+    justify-content: flex-end;
+
+    & > nav[jump-list] {
+      width: $jumplist-width;
+      align-self: self-start;
+      position: sticky;
+      top: 80px;
+    }
+  }
+
+  & > nav[jump-list] {
+    order: -1;
+    font-size: 14px;
+
+    ul {
+      padding-left: 0;
+
+      & > li {
+        list-style-type: none;
+        padding: 8px 0;
+
+        & > ul {
+          padding-left: 8px;
+        }
+
+        & > a {
+          text-decoration: none;
+          color: inherit;
+          display: inline-block;
+          width: 100%;
+          @include hover.opacity(.4, .8);
+          transition: opacity animation.$duration animation.$ease,
+          color animation.$duration animation.$ease;
+
+          &.active {
+            color: colors.$warning;
+            opacity: .8;
+          }
+        }
+      }
+    }
+  }
+
+  & > :not(nav[jump-list]) {
+    width: 100%;
+  }
+}

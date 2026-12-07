@@ -3,7 +3,7 @@ import {loadTrianglesPreset} from "@tsparticles/preset-triangles"
 
 declare let window: { particles?: Container };
 
-(async () => {
+const loadTask = (async () => {
     await loadTrianglesPreset(tsParticles);
 
     window.particles = await tsParticles.load({
@@ -25,4 +25,11 @@ declare let window: { particles?: Container };
             fpsLimit: 60
         },
     });
-})();
+});
+
+const cssLink = document.getElementById("mainStyles") as HTMLLinkElement;
+if (!cssLink || cssLink?.media === 'all' && document.getElementById('tsparticles')) {
+    loadTask();
+} else {
+    cssLink.addEventListener('load', loadTask);
+}

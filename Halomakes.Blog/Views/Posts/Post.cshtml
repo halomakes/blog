@@ -19,9 +19,14 @@
             <tag-link tag="@tag"></tag-link>
         }
     </div>
-
-    <partial name="@Model.ViewName"/>
+    <div class="jumplist-container">
+        <div>
+            <partial name="@Model.ViewName"/>
+        </div>
+        <nav jump-list></nav>
+    </div>
 </article>
+
 
 @{
     var related = Service.GetPosts()

@@ -1,0 +1,496 @@
+esphome:
+  name: crt-ir-receiver
+  friendly_name: CRT IR Receiver
+
+esp8266:
+  board: d1_mini
+
+logger: ...
+api: ...
+ota: ...
+wifi: ...
+captive_portal: ...
+
+remote_receiver:
+  - id: remote_receiver_1
+    pin:
+      number: GPIO12
+    tolerance: 50%
+    filter: 250us
+display:
+  - platform: ssd1306_spi
+    model: SSD1306_128X64
+    cs_pin: GPIO15
+    dc_pin: GPIO4
+    id: oled
+    update_interval: never
+    pages:
+      - id: page_blank
+        lambda: |-
+          id(is_volume_page) = false;
+          it.clear();
+      - id: page_volume
+        lambda: |-
+          float displayVolume = id(volume).state;
+          short oldIconId = id(last_volume_icon);
+          short newIconId = 0;
+          bool alreadyOnPage = id(is_volume_page);
+          
+          if (!alreadyOnPage) {
+            it.clear();
+            // bar outline
+            // top
+            it.horizontal_line(2, 50, 124);
+            // bottom
+            it.horizontal_line(2, 56, 124);
+            // left
+            it.vertical_line(0, 52, 3);
+            // right
+            it.vertical_line(127, 52, 3);
+          }
+
+          if (displayVolume > 66) {
+            newIconId = 3;
+          } else if (displayVolume > 33) {
+            newIconId = 2;
+          } else {
+            newIconId = 1;
+          }
+
+          if (!alreadyOnPage || oldIconId != newIconId) {
+            std::string iconText;
+            switch (newIconId) {
+              case 3:
+                iconText = "󰕾";
+                break;
+              case 2:
+                iconText = "󰖀";
+                break;
+              default:
+                iconText = "󰕿";
+            }
+
+            if (alreadyOnPage) {
+              // clear out old icon
+              it.filled_rectangle(45, 5, 40, 40, Color::BLACK);
+            }
+          
+            it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", iconText.c_str());
+          }
+
+          if (alreadyOnPage) {
+            // clear out bar background
+            it.filled_rectangle(1, 51, 126, 5, Color::BLACK);
+          }
+
+          // corners
+          it.draw_pixel_at(1, 51);
+          it.draw_pixel_at(1, 55);
+          it.draw_pixel_at(126, 51);
+          it.draw_pixel_at(126, 55);
+
+          // fill bar
+          it.filled_rectangle(1, 51, 126 * displayVolume / 100, 5);
+
+          id(is_volume_page) = true;
+          id(last_volume_icon) = newIconId;
+      - id: page_mute
+        lambda: |-
+          it.clear();
+          
+          id(last_volume_icon) = 0;
+          // bar outline
+          // top
+          it.horizontal_line(2, 50, 124);
+          // bottom
+          it.horizontal_line(2, 56, 124);
+          // left
+          it.vertical_line(0, 52, 3);
+          // right
+          it.vertical_line(127, 52, 3);
+          // corners
+          it.draw_pixel_at(1, 51);
+          it.draw_pixel_at(1, 55);
+          it.draw_pixel_at(126, 51);
+          it.draw_pixel_at(126, 55);
+          
+          it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "󰖁");
+      - id: page_input
+        lambda: |-
+          id(is_volume_page) = false;
+          it.clear();
+          std::string icon;
+          std::string input = id(text_input).state;
+          int hyphenIndex = input.find(" - ");
+          
+          if (input == "CRT TV") {
+            icon = "󰟴";
+          } else if (hyphenIndex >= 0) {
+            icon = "󰐹";
+            std:: string channel = input.substr(0, hyphenIndex);
+            input = input.substr(hyphenIndex + 3);
+            it.printf(64, 58, id(tiny), Color::WHITE, Color::BLACK, TextAlign::CENTER, "SiriusXM ch. %s", channel.c_str());
+          } else {
+            icon = "󱡫";
+          } 
+          
+          it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", icon.c_str());
+          it.printf(64, 44, id(sans), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", input.c_str());
+      - id: page_song_a
+        lambda: |-
+          id(is_volume_page) = false;
+          it.clear();
+          it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "󰎄");
+          std::string songTitle = id(text_song_a).state;
+          if (songTitle.length() > 18) {
+            songTitle = songTitle.substr(0, 18) + "…";
+          }
+          it.printf(64, 44, id(small), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", songTitle.c_str());
+          it.printf(64, 58, id(tiny), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", id(text_artist_a).state.c_str());
+      - id: page_song_b
+        lambda: |-
+          id(is_volume_page) = false;
+          it.clear();
+          it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "󰎄");
+          std::string songTitle = id(text_song_b).state;
+          if (songTitle.length() > 18) {
+            songTitle = songTitle.substr(0, 18) + "…";
+          }
+          it.printf(64, 44, id(small), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", songTitle.c_str());
+          it.printf(64, 58, id(tiny), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", id(text_artist_b).state.c_str());
+      - id: page_button
+        lambda: |-
+          id(is_volume_page) = false;
+          it.clear();
+          it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s", id(last_button_icon).c_str());
+    on_page_change:
+      - then:
+          - if:
+              condition:
+                not:
+                  display.is_displaying_page:
+                    id: oled
+                    page_id: page_blank
+              then:
+                - script.execute: screen_timeout
+    reset_pin: GPIO5
+    auto_clear_enabled: false
+number:
+  - platform: homeassistant
+    name: Volume
+    id: volume
+    device_class: volume
+    entity_id: input_number.office_amp_volume
+    internal: false
+    unit_of_measurement: "%"
+    icon: "mdi:volume-high"
+    mode: SLIDER
+    on_value:
+      - then:
+          - display.page.show: !lambda return id(page_volume);
+          - component.update: oled
+
+font:
+  - id: sans
+    file:
+      type: gfonts
+      family: Open Sans
+    size: 18
+  - id: small
+    file:
+      type: gfonts
+      family: Open Sans
+    size: 12
+  - id: tiny
+    file:
+      type: gfonts
+      family: Tiny5
+    size: 8
+  - file: "font/materialdesignicons.ttf"
+    id: icons
+    size: 38
+    glyphs: [
+      "󱡫", #input
+      "󰟴", #tv
+      "󰐹", #radio
+      "󰾌", #scart
+      "󰡀", #component
+      "󰕿", #volume low
+      "󰖀", #volume medium
+      "󰕾", #volume high
+      "󰖁", #volume mute
+      "󰐊", #play
+      "󰏤", #pause
+      "󰓛", #stop
+      "󰈑", #fastforward
+      "󰑟", #rewind
+      "󰎄", #music
+    ]
+
+web_server:
+
+binary_sensor:
+  - platform: remote_receiver
+    name: Volume Up
+    id: binary_sensor_volume_up
+    pronto:
+      data: 0000 006D 000D 0000 005C 0018 0016 0018 002D 0018 0016 0018 0016 0018 002D 0018 0016 0018 0016 0018 002D 0018 0016 0018 0016 0018 0016 0018 0016 0180
+    on_press:
+      - then:
+          - number.increment:
+              id: volume
+              cycle: false
+    icon: "mdi:volume-plus"
+    internal: true
+  - platform: remote_receiver
+    name: Volume Down
+    id: binary_sensor_volume_down
+    pronto:
+      data: 0000 006D 000D 0000 005C 0018 002D 0018 002D 0018 0016 0018 0016 0018 002D 0018 0016 0018 0016 0018 002D 0018 0016 0018 0016 0018 0016 0018 0016 0180
+    on_press:
+      - then:
+          - number.decrement:
+              id: volume
+              cycle: false
+    icon: "mdi:volume-minus"
+    internal: true
+  - platform: remote_receiver
+    name: Muting
+    id: binary_sensor_mute
+    pronto:
+      data: 0000 006D 000D 0000 005C 0018 0016 0018 0016 0018 002D 0018 0016 0018 002D 0018 0016 0018 0016 0018 002D 0018 0016 0018 0016 0018 0016 0018 0016 0180
+    icon: "mdi:volume-mute"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: D-Pad Up
+    id: binary_sensor_dpad_up
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 002F 0016 0018 0016 0018 0016 002F 0016 002F 0016 002F 0016 002F 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 01CA
+    icon: "mdi:gamepad-round-up"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: D-Pad Down
+    id: binary_sensor_dpad_down
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 002F 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 01C9
+    icon: "mdi:gamepad-round-down"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: D-Pad Left
+    id: binary_sensor_dpad_left
+    pronto:
+      data: 0000 006D 0015 0000 005C 0017 002F 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 002F 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0180
+    icon: "mdi:gamepad-round-left"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: D-Pad Right
+    id: binary_sensor_dpad_right
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 0018 0016 0018 0016 002F 0016 002F 0016 002F 0016 002F 0016 002F 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 01C9
+    icon: "mdi:gamepad-round-right"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: D-Pad OK
+    id: binary_sensor_dpad_ok
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 002F 0016 002F 0016 0018 0016 002F 0016 0018 0016 0018 0016 0018 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0017 0017 0017 0017 0017 002E 0017 0017 0180
+    icon: "mdi:circle-outline"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: Play
+    id: binary_sensor_play
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0180
+    icon: "mdi:play"
+    filters:
+      - delayed_off: 100ms
+    on_press:
+      - then:
+          - globals.set:
+              id: last_button_icon
+              value: !lambda return "󰐊";
+          - display.page.show: !lambda return id(page_button);
+          - component.update: oled
+  - platform: remote_receiver
+    name: Pause
+    id: binary_sensor_pause
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 002F 0016 0018 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0180
+    icon: "mdi:pause"
+    filters:
+      - delayed_off: 100ms
+    on_press:
+      - then:
+          - globals.set:
+              id: last_button_icon
+              value: !lambda return "󰏤";
+          - display.page.show: !lambda return id(page_button);
+          - component.update: oled
+  - platform: remote_receiver
+    name: Stop
+    id: binary_sensor_stop
+    pronto:
+      data: 0000 006D 0015 0000 005D 0017 0017 0017 0017 0017 0017 0017 002E 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 002E 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0180
+    icon: "mdi:stop"
+    filters:
+      - delayed_off: 100ms
+    on_press:
+      - then:
+          - globals.set:
+              id: last_button_icon
+              value: !lambda return "󰓛";
+          - display.page.show: !lambda return id(page_button);
+          - component.update: oled
+  - platform: remote_receiver
+    name: Rewind
+    id: binary_sensor_rew
+    pronto:
+      data: 0000 006D 0015 0000 005D 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 002E 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0180
+    icon: "mdi:rewind"
+    filters:
+      - delayed_off: 100ms
+    on_press:
+      - then:
+          - globals.set:
+              id: last_button_icon
+              value: !lambda return "󰑟";
+          - display.page.show: !lambda return id(page_button);
+          - component.update: oled
+  - platform: remote_receiver
+    name: Menu
+    id: binary_sensor_reset
+    pronto:
+      data: 0000 006D 0015 0000 005D 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 002E 0017 0017 0017 002E 0017 0017 0017 002E 0017 002E 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0017 0017 0017 002E 0017 0017 0180
+    icon: "mdi:menu"
+    filters:
+      - delayed_off: 100ms
+  - platform: remote_receiver
+    name: Fast-Forward
+    id: binary_sensor_ffwd
+    pronto:
+      data: 0000 006D 0015 0000 005D 0016 0018 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 002F 0016 002F 0016 002F 0016 0018 0016 0018 0016 002F 0016 0018 0016 0018 0016 002F 0017 0017 0180
+    icon: "mdi:fast-forward"
+    filters:
+      - delayed_off: 100ms
+    on_press:
+      - then:
+          - globals.set:
+              id: last_button_icon
+              value: !lambda return "󰈑";
+          - display.page.show: !lambda return id(page_button);
+          - component.update: oled
+  - platform: homeassistant
+    name: Is Muted
+    id: is_amp_muted
+    attribute: is_volume_muted
+    entity_id: media_player.office
+    internal: false
+    on_state_change:
+      - then:
+          - if:
+              condition:
+                binary_sensor.is_on: is_amp_muted
+              then:
+                - display.page.show: !lambda return id(page_mute);
+              else:
+                - display.page.show: !lambda return id(page_volume);
+          - component.update: oled
+
+script:
+  - id: screen_timeout
+    mode: restart
+    then:
+      - delay: 10s
+      - display.page.show: !lambda return id(page_blank);
+      - component.update: oled
+
+text_sensor:
+  - platform: homeassistant
+    name: Input
+    id: text_input
+    attribute: source
+    entity_id: media_player.office
+    on_value:
+      - then:
+          - if:
+              condition:
+                lambda: |
+                  return id(text_input).state.length() > 0;
+              then:
+                - display.page.show: !lambda return id(page_input);
+                - component.update: oled
+  - platform: homeassistant
+    name: Input
+    id: text_song_b
+    attribute: media_title
+    entity_id: media_player.heos_amp_2
+    on_value:
+      - then:
+          - if:
+              condition:
+                script.is_running: screen_timeout
+              then:
+                - wait_until:
+                    condition:
+                      not:
+                        script.is_running: screen_timeout
+                    timeout: 5s
+          - if:
+              condition:
+                lambda: |
+                  return id(text_song_b).state.length() > 0;
+              then:
+                - display.page.show: !lambda return id(page_song_b);
+                - component.update: oled
+  - platform: homeassistant
+    name: Input
+    id: text_artist_b
+    attribute: media_artist
+    entity_id: media_player.heos_amp_2
+  - platform: homeassistant
+    name: Input
+    id: text_song_a
+    attribute: media_title
+    entity_id: media_player.office
+    on_value:
+      - then:
+          - if:
+              condition:
+                script.is_running: screen_timeout
+              then:
+                - wait_until:
+                    condition:
+                      not:
+                        script.is_running: screen_timeout
+                    timeout: 5s
+          - if:
+              condition:
+                lambda: |
+                  return id(text_song_a).state.length() > 0;
+              then:
+                - display.page.show: !lambda return id(page_song_a);
+                - component.update: oled
+  - platform: homeassistant
+    name: Input
+    id: text_artist_a
+    attribute: media_artist
+    entity_id: media_player.office
+
+globals:
+  - id: last_button_icon
+    type: "std::string"
+  - id: is_volume_page
+    type: bool
+  - id: last_volume_icon
+    type: short
+
+spi:
+  - id: spi_1
+    clk_pin: GPIO14
+    mosi_pin: 13

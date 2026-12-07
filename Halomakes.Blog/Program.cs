@@ -30,6 +30,7 @@ public class Program
             codecs.UseLibpng();
         });
         builder.Services.AddScoped<FilamentTrackerService>();
+        builder.Services.AddScoped<HeadingService>();
 
         var app = builder.Build();
 

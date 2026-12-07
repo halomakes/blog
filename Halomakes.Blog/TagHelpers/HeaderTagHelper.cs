@@ -1,3 +1,4 @@
+using Halomakes.Blog.Services;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
@@ -10,7 +11,7 @@ namespace Halomakes.Blog.TagHelpers;
 [HtmlTargetElement("h3", Attributes = nameof(Linkable))]
 [HtmlTargetElement("h4", Attributes = nameof(Linkable))]
 [HtmlTargetElement("h5", Attributes = nameof(Linkable))]
-public class HeaderTagHelper(IWebHostEnvironment environment) : TagHelper
+public class HeaderTagHelper(IWebHostEnvironment environment, HeadingService headings) : TagHelper
 {
     public string? Slug { get; set; }
 
@@ -30,6 +31,8 @@ public class HeaderTagHelper(IWebHostEnvironment environment) : TagHelper
         link.Attributes.Add("href", $"#{slug}");
         link.InnerHtml.SetHtmlContent(this.GetIcon("link", environment, context));
         link.AddCssClass("header-link");
+        if (slug is not null)
+            headings.Add(new(output.TagName, content.GetContent(), slug));
         content.AppendHtml(link);
         output.Content = content;
     }

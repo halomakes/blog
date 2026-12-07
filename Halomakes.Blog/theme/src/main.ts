@@ -2,6 +2,7 @@ import './theme.scss'
 import {CodeSnippet} from "./components/code-snippet.ts";
 import {Selector} from "./components/selector..ts";
 import {ImmichGallery} from "./components/immich-gallery.ts";
+import {Jumplist} from "./components/jumplist.ts";
 
 declare let window: { components: any[] };
 
@@ -32,6 +33,7 @@ ready(() => {
     window.components = [
         ...initializeComponent(CodeSnippet),
         ...initializeComponent(Selector),
-        ...initializeComponent(ImmichGallery)
+        ...initializeComponent(ImmichGallery),
+        ...initializeComponent(Jumplist)
     ];
 });
