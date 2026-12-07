@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en" style="background-color:#1c154f;color:white;">
 <head>
+    <link rel="preload" href="~/dist/theme.css" asp-append-version="true" as="style">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
     <meta name="theme-color" content="#1d1d2b"/>
@@ -9,8 +10,7 @@
             asp-append-version="true" async></script>
     <script type="application/javascript" crossorigin src="~/dist/particles.es.js"
             asp-append-version="true" async></script>
-    <link rel="stylesheet" crossorigin href="~/dist/theme.css" asp-append-version="true" media="print"
-          onload="this.media='all'" id="mainStyles">
+    <link rel="stylesheet" href="~/dist/theme.css" asp-append-version="true" id="mainStyles">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/@@fontsource/maple-mono@5.3.1/index.css"
@@ -35,7 +35,7 @@
 
 </head>
 <body>
-<canvas id="tsparticles" style="display:none;"></canvas>
+<canvas id="mesh"></canvas>
 <header>
     <nav>
         <span class="title">

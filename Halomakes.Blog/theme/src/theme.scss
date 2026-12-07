@@ -49,15 +49,8 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
-canvas#tsparticles {
-  transition: opacity 5s ease;
-  opacity: 0.2;
-  background-color: #201D38 !important;
-
-  &:not([data-generated]) {
-    display: none;
-    opacity: 0;
-  }
+canvas#mesh {
+  position: fixed;
 }
 
 p {

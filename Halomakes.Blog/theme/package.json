@@ -10,7 +10,6 @@
     "watch": "vite build --watch"
   },
   "devDependencies": {
-    "@tsparticles/preset-triangles": "^3.2.0",
     "@types/lodash": "^4.17.28",
     "@types/node": "^25.5.2",
     "lodash": "^4.18.1",

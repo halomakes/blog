@@ -29,4 +29,8 @@
       <PackageReference Include="Sidio.Sitemap.AspNetCore" Version="3.1.2" />
       <PackageReference Include="Slugify.Core" Version="5.2.0" />
     </ItemGroup>
+
+    <ItemGroup>
+      <None Include="wwwroot\particle.html" />
+    </ItemGroup>
 </Project>

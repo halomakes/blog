@@ -7,7 +7,6 @@ export class Jumplist {
 
     constructor(element: HTMLElement) {
         this.registerNodes(element);
-        console.log('setup');
         window.addEventListener('scroll', throttle(() => this.updatePosition(), 200, {
             leading: false,
             trailing: true
