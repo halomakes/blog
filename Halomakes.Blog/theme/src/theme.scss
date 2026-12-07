@@ -2,6 +2,7 @@
 @use 'sass/mixins/typography' as typography;
 @use "sass:map";
 @use 'sass:color';
+@use 'sass/mixins/hover' as hover;
 
 @forward 'normalize.css/normalize.css';
 @forward 'sass/code-snippet';
@@ -37,7 +38,7 @@ html {
   }
 
   &:before {
-    background: url('/perlin.png') repeat;
+    background: url('/perlin.webp') repeat;
     opacity: .3;
   }
 }
@@ -47,16 +48,19 @@ body {
 }
 
 canvas#tsparticles {
+  transition: opacity 5s ease;
   opacity: 0.2;
   background-color: #201D38 !important;
 
   &:not([data-generated]) {
     display: none;
+    opacity: 0;
   }
 }
 
 p {
-  a {
+  a:not([class]) {
     color: inherit;
+    @include hover.shimmer();
   }
 }

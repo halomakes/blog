@@ -1,13 +1,10 @@
 using System.Text.Encodings.Web;
 using Halomakes.Blog.Models;
-using Halomakes.Blog.Services;
 using Jering.Web.SyntaxHighlighters.HighlightJS;
-using Lucide.Icons.TagHelper.TagHelpers;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.TagHelpers;
 using Microsoft.AspNetCore.Razor.TagHelpers;
-using Microsoft.Extensions.FileProviders;
 
 namespace Halomakes.Blog.TagHelpers;
 
@@ -15,71 +12,103 @@ namespace Halomakes.Blog.TagHelpers;
  * Formats a code bock for use with highlight.js
  */
 [HtmlTargetElement("code-snippet")]
+[HtmlTargetElement("pre", Attributes = "code")]
 [HtmlTargetElement("code", Attributes = "file")]
 public class CodeSnippetTagHelper(IWebHostEnvironment environment, IHighlightJSService highlighter) : TagHelper
 {
     [HtmlAttributeName("file")]
-    public required string Filename { get; set; }
+    public string? Filename { get; set; }
+
+    public string? Title { get; set; }
 
     [HtmlAttributeName("lang")]
     public CodeLanguage? Language { get; set; }
 
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var filePath = $"snippets/{Filename}";
-        var file = environment.WebRootFileProvider.GetFileInfo(filePath);
-        if (file.Exists)
+        string? code = null;
+        var title = Title ?? Filename ?? null;
+        string? path = null;
+
+        if (string.IsNullOrWhiteSpace(Filename))
         {
-            output.TagName = "div";
-            output.AddClass("code-snippet", HtmlEncoder.Default);
-
-            var toolbarDiv = new TagBuilder("div");
-
-            var labelDiv = new TagBuilder("label");
-            labelDiv.InnerHtml.SetContent(Filename);
-
-            var downloadButton = new TagBuilder("a");
-            downloadButton.MergeAttribute("href", $"/{filePath}");
-            downloadButton.MergeAttribute("target", "_blank");
-            downloadButton.Attributes.Add("title", "Download");
-            downloadButton.InnerHtml.SetHtmlContent(this.GetIcon("download", environment, context));
-
-            var copyButton = new TagBuilder("a");
-            copyButton.MergeAttribute("href", "#");
-            copyButton.MergeAttribute("data-action", "copy");
-            copyButton.MergeAttribute("title", "Copy to Clipboard");
-            copyButton.InnerHtml.SetHtmlContent(this.GetIcon("clipboard-copy", environment, context));
-
-            toolbarDiv.InnerHtml.AppendHtml(labelDiv);
-            toolbarDiv.InnerHtml.AppendHtml(downloadButton);
-            toolbarDiv.InnerHtml.AppendHtml(copyButton);
-
-            var contentDiv = new TagBuilder("code");
-            var language = GetLanguage(file);
-            await using var stream = file.CreateReadStream();
-            using var reader = new StreamReader(stream);
-            var content = await reader.ReadToEndAsync();
-
-            var highlighted = await highlighter.HighlightAsync(content, language.ToString().ToLower());
-
-            var display = highlighted?.Replace(Environment.NewLine, "<br/>") ?? content;
-            contentDiv.InnerHtml.SetHtmlContent(display);
-
-            output.Content.AppendHtml(toolbarDiv);
-            output.Content.AppendHtml(contentDiv);
+            code = (await output.GetChildContentAsync())?.GetContent().Trim();
         }
         else
         {
-            output.Content.SetContent("Couldn't load this code snippet, sorry.");
+            var filePath = $"snippets/{Filename}";
+            var file = environment.WebRootFileProvider.GetFileInfo(filePath);
+            if (file.Exists)
+            {
+                await using var stream = file.CreateReadStream();
+                using var reader = new StreamReader(stream);
+                code = await reader.ReadToEndAsync();
+
+                path = file.PhysicalPath;
+            }
         }
+
+        if (code is null)
+        {
+            output.Content.SetContent("Couldn't load this code snippet, sorry.");
+            return;
+        }
+
+        await WriteContent(context, output, code, title, path);
     }
 
-    private static CodeLanguage GetLanguage(IFileInfo file)
+    private async Task WriteContent(TagHelperContext context, TagHelperOutput output, string content, string? title,
+        string? path)
     {
-        var extension = file.Name[(file.Name.LastIndexOf('.') + 1)..];
+        output.TagName = "div";
+        output.AddClass("code-snippet", HtmlEncoder.Default);
+
+        var toolbarDiv = new TagBuilder("div");
+
+        var labelDiv = new TagBuilder("label");
+        if (!string.IsNullOrEmpty(title))
+            labelDiv.InnerHtml.SetContent(title);
+        toolbarDiv.InnerHtml.AppendHtml(labelDiv);
+
+        if (!string.IsNullOrWhiteSpace(path))
+        {
+            var downloadButton = new TagBuilder("a");
+            downloadButton.MergeAttribute("href", $"/{path}");
+            downloadButton.MergeAttribute("target", "_blank");
+            downloadButton.Attributes.Add("title", "Download");
+            downloadButton.InnerHtml.SetHtmlContent(this.GetIcon("download", environment, context));
+            toolbarDiv.InnerHtml.AppendHtml(downloadButton);
+        }
+
+        var copyButton = new TagBuilder("a");
+        copyButton.MergeAttribute("href", "#");
+        copyButton.MergeAttribute("data-action", "copy");
+        copyButton.MergeAttribute("title", "Copy to Clipboard");
+        copyButton.InnerHtml.SetHtmlContent(this.GetIcon("clipboard-copy", environment, context));
+        toolbarDiv.InnerHtml.AppendHtml(copyButton);
+
+        var contentDiv = new TagBuilder("code");
+        var language = GetLanguage(path);
+
+
+        var highlighted = await highlighter.HighlightAsync(content, language.ToString().ToLowerInvariant());
+
+        var display = highlighted?.Replace(Environment.NewLine, "<br/>") ?? content;
+        contentDiv.InnerHtml.SetHtmlContent(display);
+
+        output.Content.AppendHtml(toolbarDiv);
+        output.Content.AppendHtml(contentDiv);
+    }
+
+    private CodeLanguage GetLanguage(string? fileName)
+    {
+        if (Language.HasValue)
+            return Language.Value;
+
+        var extension = fileName?[(fileName.LastIndexOf('.') + 1)..];
         if (Enum.TryParse<CodeLanguage>(extension, ignoreCase: true, out var lang))
             return lang;
-        return extension?.ToLower() switch
+        return extension?.ToLowerInvariant() switch
         {
             "ps1" => CodeLanguage.PowerShell,
             "js" => CodeLanguage.JavaScript,
