@@ -1,8 +1,9 @@
 @attribute [Post("Forget Thread, I'm Controlling My Smart Home With a 30-Year-Old TV Remote", 2026, 12, 6)]
 @attribute [Tags("crt", "home-assistant", "esphome", "smart-home")]
 @attribute [Slug("crt-repair-rgb-mod")]
-@attribute [OpenGraph("I use a remote from a CRT TV to control smart devices with an ESP8266", "/images/2026-11-CrtRgb/DSC03125.jpg", "CRT remote control")]
+@attribute [OpenGraph("I use a remote from a CRT TV to control smart devices with an ESP8266", "/images/2026-12-CrtRemote/result.png", "CRT remote control")]
 
+<h2 linkable>Introduction</h2>
 <p>
   I came across a pair of Boston HD-8 speakers at a thrift shop and patched them up for use alongside my Trinitron
   XBR. I decided to pair them with a HEOS HS-2 amp I had sitting around so that I could stream music to them instead
@@ -10,14 +11,14 @@
 </p>
 
 <p>
-  It sounded great but this left me wanting a more seamless way to use the setup than pulling my phone out to set the
-  input and adjust volume. The remote for my TV is able to control multiple devices with some toggles up top but the
-  codes are specific to a handful of devices from the 90s and I’m not sure if the HEOS amp even has an infrared
+  It sounded great, but this left me wanting a more seamless way to use the setup than pulling my phone out to set the
+  input and adjust volume. The remote for my TV is able to control multiple devices with some toggles up top, but the
+  codes are specific to a handful of devices from the 90s - and I’m not sure if the HEOS amp even has an infrared
   receiver in the first place. I ended up landing on setting up an Espressif board to read commands from the remote
   and control relevant devices via Home Assistant.
 </p>
 
-<h2>
+<h2 linkable>
   Controlling the Amp
 </h2>
 
@@ -67,10 +68,10 @@ sequence:
       is_volume_muted: false
 </pre>
 
-<h2>Controlling my Media Player Pi</h2>
+<h2 linkable>Controlling my Media Player Pi</h2>
 <p>
   I have a Pi 3 set up running <a href="https://github.com/anthonycaccese/240-MP" target="_blank">240-MP</a> and
-  wanted to be able to seamlessly control that from the TV remote as well. This was a bit trickier to set up as I
+  wanted to be able to seamlessly control that from the TV remote as well. This was a bit trickier to set up, as I
   needed to simulate key presses on a separate machine. With a more expensive ESP32, I could just emulate an HID
   device, but I wanted to look for alternatives that would work with my ESP8266. I had a pack of IR receivers so I
   could have connected one directly to the Pi and just had two receivers sitting out. I decided to try to find a way
@@ -79,9 +80,9 @@ sequence:
 <p>
   I initially tried with
   <a href="https://github.com/bkbilly/lnxlink" target="_blank">LNXlink</a>
-  with little success then ended up building
+  with little success, then ended up building
   <a href="https://github.com/geo-stark/virtualkeyboard-mqtt" target="_blank">virtualkeyboard-mqtt</a>
-  for the device. This tool did not have support for authentication to my Home Assistant MQTT server so I had to add
+  for the device. This tool did not have support for authentication to my Home Assistant MQTT server, so I had to add
   it. If you want to use this, you can see
   <a href="https://github.com/geo-stark/virtualkeyboard-mqtt" target="_blank"> my fork here</a>
   until my pull requests are merged into the upstream repository. With that in place, I could use MQTT messaging in my
@@ -118,12 +119,12 @@ sequence:
   <img scaled basis="1/2" src="/images/2026-12-CrtRemote/crticon.png" alt="Display showing CRT icon and label">
 </gallery>
 
-<h2>Adding a Display</h2>
+<h2 linkable>Adding a Display</h2>
 <p>
   I had some 128x64 OLED displays left over from building AirGradient sensors and wanted to add a little volume
   display. I needed to be able to get the current volume level instead of just calling increment and decrement
   services on the media player. This has the added snag of needing to separate target and actual volume levels so that
-  the level doesn't keep jumping back down when an updated value comes in from home assistant in the middle of
+  the level doesn't keep jumping back down when an updated value comes in from Home Assistant in the middle of
   adjusting the volume.
 </p>
 <pre code lang="CodeLanguage.Yaml" title="Sync target volume after changes stabilize / changed via app/other">
@@ -171,10 +172,10 @@ sequence:
       volume_level: '{{states(''number.office_crt_ir_receiver_volume'') | float / 100}}'
 </pre>
 <p>
-  Then I got to the actual fun part of making the graphics. I reused a material icon font from several years ago making
-  AirGradients. You need to pick out which icons to include for this so you don't waste a bunch of space on unused font
-  elements. I use <a href="https://pictogrammers.github.io/@@mdi/font/5.3.45/" target="_blank">this utility page</a> to
-  find the relevant character codes to use here.
+  Then I got to the actual fun part of making the graphics. I reused a material icon font from making AirGradients
+  several years ago . You need to pick out which icons to include for this so you don't waste a bunch of space on unused
+  font elements. I use <a href="https://pictogrammers.github.io/@@mdi/font/5.3.45/" target="_blank">this utility
+    page</a> to find the relevant character codes to use here.
 </p>
 <pre code lang="CodeLanguage.Yaml" title="ESPHome font configuration">
 font:
@@ -214,6 +215,7 @@ font:
       "󰎄", #music
     ]
 </pre>
+
 <p>
   I made some optimizations for the code that draws the volume bar to improve performance, so I'll save the full
   snippet for further below.
@@ -246,7 +248,7 @@ if (displayVolume > 66) {
 // fill bar
 it.filled_rectangle(1, 51, 126 * displayVolume / 100, 5);
 </pre>
-<h2>Showing Media Information</h2>
+<h2 linkable>Showing Media Information</h2>
 <p>
   When I'm listening to music over HEOS, I have it show the song title and artist (with some tweaks for SiriusXM
   streaming). I still need to clean this up a little bit, but you get more detailed information from either the Denon
@@ -342,7 +344,7 @@ it.printf(64, 19, id(icons), Color::WHITE, Color::BLACK, TextAlign::CENTER, "%s"
   iteration of this project.
 </p>
 
-<h2>Performance Improvements</h2>
+<h2 linkable>Performance Improvements</h2>
 <p>
   The screen was pretty laggy at first. I got a bigger screen that connects over SPI instead of I²C. It was still really
   slow. By default, ESPHome refreshes these displays once per second and clears the screen between each draw.
@@ -367,9 +369,9 @@ display:
 </pre>
 <p>
   Disabling this means that I can make it update exactly when I need to update something to reduce input latency as well
-  as do partial redraws for small animations. This made a big impact in the responsiveness of the volume control page as
-  I could now have it only redraw the areas of the screen that were actually changing. I added global variables to help
-  track things between pages.
+  as do partial redraws for small animations. This made a big impact on the responsiveness of the volume control page,
+  as I could now have it only redraw the areas of the screen that were actually changing. I added global variables to
+  help track things between pages.
 </p>
 <pre code lang="CodeLanguage.Yaml" title="Globals config">
 globals:
@@ -469,7 +471,7 @@ script:
       - component.update: oled
 </pre>
 
-<h2>Next Steps</h2>
+<h2 linkable>Next Steps</h2>
 <p>
   I'm pretty happy with the way that this works now but want to make some improvements. My TV has some 3.5mm jacks on
   the back for communicating with other appliances via Sony's S-Link protocol. I want to convert between the TV's 9V bus
@@ -479,7 +481,9 @@ script:
 </p>
 <p>
   I also need to create an enclosure for this, but this post is way too long already. So I'll save that for next time.
-  Full ESPHome configuration below for anyone who needs it.
+  See full ESPHome configuration below for anyone who needs it.
 </p>
 <img scaled src="/images/2026-12-CrtRemote/result.png" alt="Sensor sitting in front of CRT TV">
+
+<h3 linkable>Full Sample</h3>
 <code file="2026_12_EspHome.yaml"></code>

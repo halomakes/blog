@@ -18,10 +18,12 @@
 @forward 'sass/filament-tracker';
 @forward 'sass/header-link';
 @forward 'sass/external-link';
+@forward 'sass/jumplist';
 
 html {
   background: #201D38 linear-gradient(125deg, colors.$light 0%, colors.$tertiary 17%, colors.$dark 60%, colors.$dark-bg 100%);
   color: colors.$white;
+  scroll-behavior: smooth;
 
   &:after, &:before {
     position: fixed;
