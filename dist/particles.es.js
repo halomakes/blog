@@ -8,37 +8,37 @@ var e = "generated", t = "pointerdown", n = "pointerup", r = "pointerleave", i =
 	b: 0,
 	c: 0,
 	d: 1
-}, _ = "random", v = Math.PI * 2, y = "true", b = "false", x = "canvas", S = .25, ee = p + S, te = -S, ne = 1.5, C;
+}, _ = "random", v = Math.PI * 2, y = "true", b = "false", x = "canvas", ee = .25, te = p + ee, ne = -ee, re = 1.5, S;
 (function(e) {
 	e.bottom = "bottom", e.bottomLeft = "bottom-left", e.bottomRight = "bottom-right", e.left = "left", e.none = "none", e.right = "right", e.top = "top", e.topLeft = "top-left", e.topRight = "top-right", e.outside = "outside", e.inside = "inside";
-})(C ||= {});
+})(S ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Utils/TypeUtils.js
-function re(e) {
+function ie(e) {
 	return typeof e == "boolean";
 }
-function w(e) {
+function C(e) {
 	return typeof e == "string";
 }
-function T(e) {
+function w(e) {
 	return typeof e == "number";
 }
-function E(e) {
+function T(e) {
 	return typeof e == "object" && !!e;
 }
-function D(e) {
+function E(e) {
 	return Array.isArray(e);
 }
-function O(e) {
+function D(e) {
 	return e == null;
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Utils/Vectors.js
-var ie = class e {
+var ae = class e {
 	constructor(e, t, n) {
 		if (this._updateFromAngle = (e, t) => {
 			this.x = Math.cos(e) * t, this.y = Math.sin(e) * t;
-		}, !T(e) && e) {
+		}, !w(e) && e) {
 			this.x = e.x, this.y = e.y;
 			let t = e;
 			this.z = t.z ? t.z : h.z;
@@ -114,7 +114,7 @@ var ie = class e {
 	subFrom(e) {
 		this.x -= e.x, this.y -= e.y, this.z -= e.z;
 	}
-}, k = class e extends ie {
+}, O = class e extends ae {
 	constructor(e, t) {
 		super(e, t, h.z);
 	}
@@ -127,47 +127,47 @@ var ie = class e {
 	static create(t, n) {
 		return new e(t, n);
 	}
-}, ae = Math.random, oe = {
+}, oe = Math.random, se = {
 	nextFrame: (e) => requestAnimationFrame(e),
 	cancel: (e) => cancelAnimationFrame(e)
 };
-function A() {
-	return j(ae(), 0, 1 - 2 ** -52);
-}
-function se(e) {
-	return oe.nextFrame(e);
+function k() {
+	return A(oe(), 0, 1 - 2 ** -52);
 }
 function ce(e) {
-	oe.cancel(e);
+	return se.nextFrame(e);
 }
-function j(e, t, n) {
+function le(e) {
+	se.cancel(e);
+}
+function A(e, t, n) {
 	return Math.min(Math.max(e, t), n);
 }
-function le(e, t, n, r) {
+function ue(e, t, n, r) {
 	return Math.floor((e * n + t * r) / (n + r));
 }
+function j(e) {
+	let t = fe(e), n = de(e);
+	return t === n && (n = 0), k() * (t - n) + n;
+}
 function M(e) {
-	let t = de(e), n = ue(e);
-	return t === n && (n = 0), A() * (t - n) + n;
-}
-function N(e) {
-	return T(e) ? e : M(e);
-}
-function ue(e) {
-	return T(e) ? e : e.min;
+	return w(e) ? e : j(e);
 }
 function de(e) {
-	return T(e) ? e : e.max;
+	return w(e) ? e : e.min;
 }
-function P(e, t) {
-	if (e === t || t === void 0 && T(e)) return e;
-	let n = ue(e), r = de(e);
-	return t === void 0 ? P(n, r) : {
+function fe(e) {
+	return w(e) ? e : e.max;
+}
+function N(e, t) {
+	if (e === t || t === void 0 && w(e)) return e;
+	let n = de(e), r = fe(e);
+	return t === void 0 ? N(n, r) : {
 		min: Math.min(n, t),
 		max: Math.max(r, t)
 	};
 }
-function F(e, t) {
+function P(e, t) {
 	let n = e.x - t.x, r = e.y - t.y;
 	return {
 		dx: n,
@@ -175,80 +175,80 @@ function F(e, t) {
 		distance: Math.sqrt(n ** 2 + r ** 2)
 	};
 }
-function I(e, t) {
-	return F(e, t).distance;
+function F(e, t) {
+	return P(e, t).distance;
 }
-function fe(e) {
+function pe(e) {
 	return e * Math.PI / 180;
 }
-function pe(e, t, n) {
-	if (T(e)) return fe(e);
+function me(e, t, n) {
+	if (w(e)) return pe(e);
 	switch (e) {
-		case C.top: return -Math.PI * p;
-		case C.topRight: return -Math.PI * S;
-		case C.right: return 0;
-		case C.bottomRight: return Math.PI * S;
-		case C.bottom: return Math.PI * p;
-		case C.bottomLeft: return Math.PI * ee;
-		case C.left: return Math.PI;
-		case C.topLeft: return -Math.PI * ee;
-		case C.inside: return Math.atan2(n.y - t.y, n.x - t.x);
-		case C.outside: return Math.atan2(t.y - n.y, t.x - n.x);
-		default: return A() * v;
+		case S.top: return -Math.PI * p;
+		case S.topRight: return -Math.PI * ee;
+		case S.right: return 0;
+		case S.bottomRight: return Math.PI * ee;
+		case S.bottom: return Math.PI * p;
+		case S.bottomLeft: return Math.PI * te;
+		case S.left: return Math.PI;
+		case S.topLeft: return -Math.PI * te;
+		case S.inside: return Math.atan2(n.y - t.y, n.x - t.x);
+		case S.outside: return Math.atan2(t.y - n.y, t.x - n.x);
+		default: return k() * v;
 	}
 }
-function me(e) {
-	let t = k.origin;
+function he(e) {
+	let t = O.origin;
 	return t.length = 1, t.angle = e, t;
 }
-function he(e) {
+function ge(e) {
 	return {
-		x: e.position?.x ?? A() * e.size.width,
-		y: e.position?.y ?? A() * e.size.height
+		x: e.position?.x ?? k() * e.size.width,
+		y: e.position?.y ?? k() * e.size.height
 	};
 }
-function ge(e) {
+function _e(e) {
 	return e ? e.endsWith("%") ? parseFloat(e) / 100 : parseFloat(e) : 1;
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Enums/Modes/AnimationMode.js
-var _e;
-(function(e) {
-	e.auto = "auto", e.increase = "increase", e.decrease = "decrease", e.random = "random";
-})(_e ||= {});
-//#endregion
-//#region node_modules/@tsparticles/engine/browser/Enums/AnimationStatus.js
-var L;
-(function(e) {
-	e.increasing = "increasing", e.decreasing = "decreasing";
-})(L ||= {});
-//#endregion
-//#region node_modules/@tsparticles/engine/browser/Enums/Types/DestroyType.js
 var ve;
 (function(e) {
-	e.none = "none", e.max = "max", e.min = "min";
+	e.auto = "auto", e.increase = "increase", e.decrease = "decrease", e.random = "random";
 })(ve ||= {});
 //#endregion
-//#region node_modules/@tsparticles/engine/browser/Enums/Directions/OutModeDirection.js
-var R;
+//#region node_modules/@tsparticles/engine/browser/Enums/AnimationStatus.js
+var I;
 (function(e) {
-	e.bottom = "bottom", e.left = "left", e.right = "right", e.top = "top";
-})(R ||= {});
+	e.increasing = "increasing", e.decreasing = "decreasing";
+})(I ||= {});
 //#endregion
-//#region node_modules/@tsparticles/engine/browser/Enums/Modes/PixelMode.js
+//#region node_modules/@tsparticles/engine/browser/Enums/Types/DestroyType.js
 var ye;
 (function(e) {
-	e.precise = "precise", e.percent = "percent";
+	e.none = "none", e.max = "max", e.min = "min";
 })(ye ||= {});
 //#endregion
-//#region node_modules/@tsparticles/engine/browser/Enums/Types/StartValueType.js
+//#region node_modules/@tsparticles/engine/browser/Enums/Directions/OutModeDirection.js
+var L;
+(function(e) {
+	e.bottom = "bottom", e.left = "left", e.right = "right", e.top = "top";
+})(L ||= {});
+//#endregion
+//#region node_modules/@tsparticles/engine/browser/Enums/Modes/PixelMode.js
 var be;
 (function(e) {
-	e.max = "max", e.min = "min", e.random = "random";
+	e.precise = "precise", e.percent = "percent";
 })(be ||= {});
 //#endregion
+//#region node_modules/@tsparticles/engine/browser/Enums/Types/StartValueType.js
+var xe;
+(function(e) {
+	e.max = "max", e.min = "min", e.random = "random";
+})(xe ||= {});
+//#endregion
 //#region node_modules/@tsparticles/engine/browser/Utils/Utils.js
-var xe = {
+var Se = {
 	debug: console.debug,
 	error: console.error,
 	info: console.info,
@@ -256,10 +256,10 @@ var xe = {
 	verbose: console.log,
 	warning: console.warn
 };
-function Se() {
-	return xe;
+function Ce() {
+	return Se;
 }
-function Ce(e) {
+function we(e) {
 	let t = /* @__PURE__ */ new Map();
 	return (...n) => {
 		let r = JSON.stringify(n);
@@ -268,38 +268,38 @@ function Ce(e) {
 		return t.set(r, i), i;
 	};
 }
-function we() {
+function Te() {
 	return typeof window > "u" || !window || window.document === void 0 || !window.document;
 }
-function Te() {
-	return !we() && typeof matchMedia < "u";
-}
-function Ee(e) {
-	if (Te()) return matchMedia(e);
+function Ee() {
+	return !Te() && typeof matchMedia < "u";
 }
 function De(e) {
-	if (!(we() || typeof IntersectionObserver > "u")) return new IntersectionObserver(e);
+	if (Ee()) return matchMedia(e);
 }
 function Oe(e) {
-	if (!(we() || typeof MutationObserver > "u")) return new MutationObserver(e);
+	if (!(Te() || typeof IntersectionObserver > "u")) return new IntersectionObserver(e);
 }
-function ke(e, t) {
-	return e === t || D(t) && t.indexOf(e) > -1;
+function ke(e) {
+	if (!(Te() || typeof MutationObserver > "u")) return new MutationObserver(e);
 }
-function Ae(e) {
-	return Math.floor(A() * e.length);
+function Ae(e, t) {
+	return e === t || E(t) && t.indexOf(e) > -1;
 }
-function je(e, t, n = !0) {
-	return e[t !== void 0 && n ? t % e.length : Ae(e)];
+function je(e) {
+	return Math.floor(k() * e.length);
 }
-function Me(e, t, n, r, i) {
-	return Ne(Pe(e, r ?? 0), t, n, i);
+function Me(e, t, n = !0) {
+	return e[t !== void 0 && n ? t % e.length : je(e)];
 }
-function Ne(e, t, n, r) {
+function Ne(e, t, n, r, i) {
+	return Pe(Fe(e, r ?? 0), t, n, i);
+}
+function Pe(e, t, n, r) {
 	let i = !0;
-	return (!r || r === R.bottom) && (i = e.top < t.height + n.x), i && (!r || r === R.left) && (i = e.right > n.x), i && (!r || r === R.right) && (i = e.left < t.width + n.y), i && (!r || r === R.top) && (i = e.bottom > n.y), i;
+	return (!r || r === L.bottom) && (i = e.top < t.height + n.x), i && (!r || r === L.left) && (i = e.right > n.x), i && (!r || r === L.right) && (i = e.left < t.width + n.y), i && (!r || r === L.top) && (i = e.bottom > n.y), i;
 }
-function Pe(e, t) {
+function Fe(e, t) {
 	return {
 		bottom: e.y + t,
 		left: e.x - t,
@@ -307,70 +307,70 @@ function Pe(e, t) {
 		top: e.y - t
 	};
 }
-function z(e, ...t) {
+function R(e, ...t) {
 	for (let n of t) {
 		if (n == null) continue;
-		if (!E(n)) {
+		if (!T(n)) {
 			e = n;
 			continue;
 		}
 		let t = Array.isArray(n);
-		t && (E(e) || !e || !Array.isArray(e)) ? e = [] : !t && (E(e) || !e || Array.isArray(e)) && (e = {});
+		t && (T(e) || !e || !Array.isArray(e)) ? e = [] : !t && (T(e) || !e || Array.isArray(e)) && (e = {});
 		for (let t in n) {
 			if (t === "__proto__") continue;
 			let r = n[t], i = e;
-			i[t] = E(r) && Array.isArray(r) ? r.map((e) => z(i[t], e)) : z(i[t], r);
+			i[t] = T(r) && Array.isArray(r) ? r.map((e) => R(i[t], e)) : R(i[t], r);
 		}
 	}
 	return e;
 }
-function Fe(e, t) {
-	return D(e) ? e.map((e, n) => t(e, n)) : t(e, 0);
-}
-function B(e, t, n) {
-	return D(e) ? je(e, t, n) : e;
-}
 function Ie(e, t) {
+	return E(e) ? e.map((e, n) => t(e, n)) : t(e, 0);
+}
+function z(e, t, n) {
+	return E(e) ? Me(e, t, n) : e;
+}
+function Le(e, t) {
 	let n = e.value, r = e.animation, i = {
-		delayTime: N(r.delay) * m,
+		delayTime: M(r.delay) * m,
 		enable: r.enable,
-		value: N(e.value) * t,
-		max: de(n) * t,
-		min: ue(n) * t,
+		value: M(e.value) * t,
+		max: fe(n) * t,
+		min: de(n) * t,
 		loops: 0,
-		maxLoops: N(r.count),
+		maxLoops: M(r.count),
 		time: 0
 	};
 	if (r.enable) {
-		switch (i.decay = 1 - N(r.decay), r.mode) {
-			case _e.increase:
-				i.status = L.increasing;
+		switch (i.decay = 1 - M(r.decay), r.mode) {
+			case ve.increase:
+				i.status = I.increasing;
 				break;
-			case _e.decrease:
-				i.status = L.decreasing;
+			case ve.decrease:
+				i.status = I.decreasing;
 				break;
-			case _e.random:
-				i.status = A() >= .5 ? L.increasing : L.decreasing;
+			case ve.random:
+				i.status = k() >= .5 ? I.increasing : I.decreasing;
 				break;
 		}
-		let e = r.mode === _e.auto;
+		let e = r.mode === ve.auto;
 		switch (r.startValue) {
-			case be.min:
-				i.value = i.min, e && (i.status = L.increasing);
+			case xe.min:
+				i.value = i.min, e && (i.status = I.increasing);
 				break;
-			case be.max:
-				i.value = i.max, e && (i.status = L.decreasing);
+			case xe.max:
+				i.value = i.max, e && (i.status = I.decreasing);
 				break;
-			case be.random:
+			case xe.random:
 			default:
-				i.value = M(i), e && (i.status = A() >= .5 ? L.increasing : L.decreasing);
+				i.value = j(i), e && (i.status = k() >= .5 ? I.increasing : I.decreasing);
 				break;
 		}
 	}
 	return i.initialValue = i.value, i;
 }
-function Le(e, t) {
-	if (e.mode !== ye.percent) {
+function Re(e, t) {
+	if (e.mode !== be.percent) {
 		let { mode: t, ...n } = e;
 		return n;
 	}
@@ -382,38 +382,38 @@ function Le(e, t) {
 		height: e.height / 100 * t.height
 	};
 }
-function Re(e, t) {
-	return Le(e, t);
+function ze(e, t) {
+	return Re(e, t);
 }
-function ze(e, t, n, r, i) {
+function Be(e, t, n, r, i) {
 	switch (t) {
-		case ve.max:
+		case ye.max:
 			n >= i && e.destroy();
 			break;
-		case ve.min:
+		case ye.min:
 			n <= r && e.destroy();
 			break;
 	}
 }
-function Be(e, t, n, r, i) {
+function Ve(e, t, n, r, i) {
 	if (e.destroyed || !t || !t.enable || (t.maxLoops ?? 0) > 0 && (t.loops ?? 0) > (t.maxLoops ?? 0)) return;
 	let a = (t.velocity ?? 0) * i.factor, o = t.min, s = t.max, c = t.decay ?? 1;
 	if (t.time ||= 0, (t.delayTime ?? 0) > 0 && t.time < (t.delayTime ?? 0) && (t.time += i.value), !((t.delayTime ?? 0) > 0 && t.time < (t.delayTime ?? 0))) {
 		switch (t.status) {
-			case L.increasing:
-				t.value >= s ? (n ? t.status = L.decreasing : t.value -= s, t.loops ||= 0, t.loops++) : t.value += a;
+			case I.increasing:
+				t.value >= s ? (n ? t.status = I.decreasing : t.value -= s, t.loops ||= 0, t.loops++) : t.value += a;
 				break;
-			case L.decreasing: t.value <= o ? (n ? t.status = L.increasing : t.value += s, t.loops ||= 0, t.loops++) : t.value -= a;
+			case I.decreasing: t.value <= o ? (n ? t.status = I.increasing : t.value += s, t.loops ||= 0, t.loops++) : t.value -= a;
 		}
-		t.velocity && c !== 1 && (t.velocity *= c), ze(e, r, t.value, o, s), e.destroyed || (t.value = j(t.value, o, s));
+		t.velocity && c !== 1 && (t.velocity *= c), Be(e, r, t.value, o, s), e.destroyed || (t.value = A(t.value, o, s));
 	}
 }
-function Ve(e) {
+function He(e) {
 	let t = document.createElement("div").style;
 	if (!e) return t;
 	for (let n in e) {
 		let r = e[n];
-		if (!Object.prototype.hasOwnProperty.call(e, n) || O(r)) continue;
+		if (!Object.prototype.hasOwnProperty.call(e, n) || D(r)) continue;
 		let i = e.getPropertyValue?.(r);
 		if (!i) continue;
 		let a = e.getPropertyPriority?.(r);
@@ -421,7 +421,7 @@ function Ve(e) {
 	}
 	return t;
 }
-function He(e) {
+function Ue(e) {
 	let t = document.createElement("div").style, n = {
 		width: "100%",
 		height: "100%",
@@ -440,42 +440,42 @@ function He(e) {
 	}
 	return t;
 }
-var Ue = Ce(He), We;
+var We = we(Ue), Ge;
 (function(e) {
 	e.darken = "darken", e.enlighten = "enlighten";
-})(We ||= {});
+})(Ge ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Utils/ColorUtils.js
-function Ge(e, t) {
+function Ke(e, t) {
 	if (t) {
 		for (let n of e.colorManagers.values()) if (t.startsWith(n.stringPrefix)) return n.parseString(t);
 	}
 }
-function V(e, t, n, r = !0) {
+function B(e, t, n, r = !0) {
 	if (!t) return;
-	let i = w(t) ? { value: t } : t;
-	if (w(i.value)) return Ke(e, i.value, n, r);
-	if (D(i.value)) return V(e, { value: je(i.value, n, r) });
+	let i = C(t) ? { value: t } : t;
+	if (C(i.value)) return qe(e, i.value, n, r);
+	if (E(i.value)) return B(e, { value: Me(i.value, n, r) });
 	for (let t of e.colorManagers.values()) {
 		let e = t.handleRangeColor(i);
 		if (e) return e;
 	}
 }
-function Ke(e, t, n, r = !0) {
+function qe(e, t, n, r = !0) {
 	if (!t) return;
-	let i = w(t) ? { value: t } : t;
-	if (w(i.value)) return i.value === "random" ? Ze() : Ye(e, i.value);
-	if (D(i.value)) return Ke(e, { value: je(i.value, n, r) });
+	let i = C(t) ? { value: t } : t;
+	if (C(i.value)) return i.value === "random" ? Qe() : Xe(e, i.value);
+	if (E(i.value)) return qe(e, { value: Me(i.value, n, r) });
 	for (let t of e.colorManagers.values()) {
 		let e = t.handleColor(i);
 		if (e) return e;
 	}
 }
-function qe(e, t, n, r = !0) {
-	let i = V(e, t, n, r);
-	return i ? Je(i) : void 0;
+function Je(e, t, n, r = !0) {
+	let i = B(e, t, n, r);
+	return i ? Ye(i) : void 0;
 }
-function Je(e) {
+function Ye(e) {
 	let t = e.r / 255, n = e.g / 255, r = e.b / 255, i = Math.max(t, n, r), a = Math.min(t, n, r), o = {
 		h: 0,
 		l: (i + a) * p,
@@ -483,10 +483,10 @@ function Je(e) {
 	};
 	return i !== a && (o.s = o.l < .5 ? (i - a) / (i + a) : (i - a) / (2 - i - a), o.h = t === i ? (n - r) / (i - a) : o.h = n === i ? 2 + (r - t) / (i - a) : 4 + (t - n) / (i - a)), o.l *= 100, o.s *= 100, o.h *= 60, o.h < 0 && (o.h += 360), o.h >= 360 && (o.h -= 360), o;
 }
-function Ye(e, t) {
-	return Ge(e, t);
+function Xe(e, t) {
+	return Ke(e, t);
 }
-function H(e) {
+function V(e) {
 	let t = (e.h % 360 + 360) % 360, n = Math.max(0, Math.min(100, e.s)), r = Math.max(0, Math.min(100, e.l)), i = t / 360, a = n / 100, o = r / 100;
 	if (n === 0) {
 		let e = Math.round(o * 255);
@@ -503,8 +503,8 @@ function H(e) {
 		b: Math.round(p)
 	};
 }
-function Xe(e) {
-	let t = H(e);
+function Ze(e) {
+	let t = V(e);
 	return {
 		a: e.a,
 		b: t.b,
@@ -512,51 +512,51 @@ function Xe(e) {
 		r: t.r
 	};
 }
-function Ze(e) {
+function Qe(e) {
 	let t = e ?? 0;
 	return {
-		b: Math.floor(M(P(t, 256))),
-		g: Math.floor(M(P(t, 256))),
-		r: Math.floor(M(P(t, 256)))
+		b: Math.floor(j(N(t, 256))),
+		g: Math.floor(j(N(t, 256))),
+		r: Math.floor(j(N(t, 256)))
 	};
 }
-function U(e, t) {
+function H(e, t) {
 	return `rgba(${e.r}, ${e.g}, ${e.b}, ${t ?? 1})`;
 }
-function Qe(e, t) {
+function $e(e, t) {
 	return `hsla(${e.h}, ${e.s}%, ${e.l}%, ${t ?? 1})`;
 }
-function $e(e, t, n, r) {
+function et(e, t, n, r) {
 	let i = e, a = t;
-	return i.r === void 0 && (i = H(e)), a.r === void 0 && (a = H(t)), {
-		b: le(i.b, a.b, n, r),
-		g: le(i.g, a.g, n, r),
-		r: le(i.r, a.r, n, r)
+	return i.r === void 0 && (i = V(e)), a.r === void 0 && (a = V(t)), {
+		b: ue(i.b, a.b, n, r),
+		g: ue(i.g, a.g, n, r),
+		r: ue(i.r, a.r, n, r)
 	};
 }
-function et(e, t, n) {
-	if (n === "random") return Ze();
+function tt(e, t, n) {
+	if (n === "random") return Qe();
 	if (n === "mid") {
 		let n = e.getFillColor() ?? e.getStrokeColor(), r = t?.getFillColor() ?? t?.getStrokeColor();
-		if (n && r && t) return $e(n, r, e.getRadius(), t.getRadius());
+		if (n && r && t) return et(n, r, e.getRadius(), t.getRadius());
 		{
 			let e = n ?? r;
-			if (e) return H(e);
+			if (e) return V(e);
 		}
 	} else return n;
 }
-function tt(e, t, n, r) {
-	let i = w(t) ? t : t.value;
-	return i === "random" ? r ? V(e, { value: i }) : n ? _ : "mid" : i === "mid" ? "mid" : V(e, { value: i });
+function nt(e, t, n, r) {
+	let i = C(t) ? t : t.value;
+	return i === "random" ? r ? B(e, { value: i }) : n ? _ : "mid" : i === "mid" ? "mid" : B(e, { value: i });
 }
-function nt(e) {
+function rt(e) {
 	return e === void 0 ? void 0 : {
 		h: e.h.value,
 		s: e.s.value,
 		l: e.l.value
 	};
 }
-function rt(e, t, n) {
+function it(e, t, n) {
 	let r = {
 		h: {
 			enable: !1,
@@ -571,17 +571,17 @@ function rt(e, t, n) {
 			value: e.l
 		}
 	};
-	return t && (it(r.h, t.h, n), it(r.s, t.s, n), it(r.l, t.l, n)), r;
+	return t && (at(r.h, t.h, n), at(r.s, t.s, n), at(r.l, t.l, n)), r;
 }
-function it(e, t, n) {
-	e.enable = t.enable, e.enable ? (e.velocity = N(t.speed) / 100 * n, e.decay = 1 - N(t.decay), e.status = L.increasing, e.loops = 0, e.maxLoops = N(t.count), e.time = 0, e.delayTime = N(t.delay) * m, t.sync || (e.velocity *= A(), e.value *= A()), e.initialValue = e.value, e.offset = P(t.offset)) : e.velocity = 0;
+function at(e, t, n) {
+	e.enable = t.enable, e.enable ? (e.velocity = M(t.speed) / 100 * n, e.decay = 1 - M(t.decay), e.status = I.increasing, e.loops = 0, e.maxLoops = M(t.count), e.time = 0, e.delayTime = M(t.delay) * m, t.sync || (e.velocity *= k(), e.value *= k()), e.initialValue = e.value, e.offset = N(t.offset)) : e.velocity = 0;
 }
-function at(e, t, n, r) {
+function ot(e, t, n, r) {
 	if (!e || !e.enable || (e.maxLoops ?? 0) > 0 && (e.loops ?? 0) > (e.maxLoops ?? 0) || (e.time ||= 0, (e.delayTime ?? 0) > 0 && e.time < (e.delayTime ?? 0) && (e.time += r.value), (e.delayTime ?? 0) > 0 && e.time < (e.delayTime ?? 0))) return;
-	let i = e.offset ? M(e.offset) : 0, a = (e.velocity ?? 0) * r.factor + i * 3.6, o = e.decay ?? 1, s = de(t), c = ue(t);
-	!n || e.status === L.increasing ? (e.value += a, e.value > s && (e.loops ||= 0, e.loops++, n ? e.status = L.decreasing : e.value -= s)) : (e.value -= a, e.value < 0 && (e.loops ||= 0, e.loops++, e.status = L.increasing)), e.velocity && o !== 1 && (e.velocity *= o), e.value = j(e.value, c, s);
+	let i = e.offset ? j(e.offset) : 0, a = (e.velocity ?? 0) * r.factor + i * 3.6, o = e.decay ?? 1, s = fe(t), c = de(t);
+	!n || e.status === I.increasing ? (e.value += a, e.value > s && (e.loops ||= 0, e.loops++, n ? e.status = I.decreasing : e.value -= s)) : (e.value -= a, e.value < 0 && (e.loops ||= 0, e.loops++, e.status = I.increasing)), e.velocity && o !== 1 && (e.velocity *= o), e.value = A(e.value, c, s);
 }
-function ot(e, t) {
+function st(e, t) {
 	if (!e) return;
 	let { h: n, s: r, l: i } = e, a = {
 		h: {
@@ -597,23 +597,23 @@ function ot(e, t) {
 			max: 100
 		}
 	};
-	n && at(n, a.h, !1, t), r && at(r, a.s, !0, t), i && at(i, a.l, !0, t);
+	n && ot(n, a.h, !1, t), r && ot(r, a.s, !0, t), i && ot(i, a.l, !0, t);
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Utils/CanvasUtils.js
-function st(e, t, n) {
+function ct(e, t, n) {
 	e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(n.x, n.y), e.closePath();
 }
-function ct(e, t, n) {
+function lt(e, t, n) {
 	e.fillStyle = n ?? "rgba(0,0,0,0)", e.fillRect(h.x, h.y, t.width, t.height);
 }
-function lt(e, t, n, r) {
+function ut(e, t, n, r) {
 	n && (e.globalAlpha = r, e.drawImage(n, h.x, h.y, t.width, t.height), e.globalAlpha = 1);
 }
-function ut(e, t) {
+function dt(e, t) {
 	e.clearRect(h.x, h.y, t.width, t.height);
 }
-function dt(e) {
+function ft(e) {
 	let { container: t, context: n, particle: r, delta: i, colorStyles: a, backgroundMask: o, composite: s, radius: c, opacity: l, shadow: u, transform: d } = e, f = r.getPosition(), p = r.rotation + (r.pathRotation ? r.velocity.angle : 0), m = {
 		sin: Math.sin(p),
 		cos: Math.cos(p)
@@ -625,7 +625,7 @@ function dt(e) {
 	};
 	n.setTransform(_.a, _.b, _.c, _.d, f.x, f.y), o && (n.globalCompositeOperation = s);
 	let v = r.shadowColor;
-	u.enable && v && (n.shadowBlur = u.blur, n.shadowColor = U(v), n.shadowOffsetX = u.offset.x, n.shadowOffsetY = u.offset.y), a.fill && (n.fillStyle = a.fill);
+	u.enable && v && (n.shadowBlur = u.blur, n.shadowColor = H(v), n.shadowOffsetX = u.offset.x, n.shadowOffsetY = u.offset.y), a.fill && (n.fillStyle = a.fill);
 	let y = r.strokeWidth ?? 0;
 	n.lineWidth = y, a.stroke && (n.strokeStyle = a.stroke);
 	let b = {
@@ -638,9 +638,9 @@ function dt(e) {
 		transformData: _,
 		strokeWidth: y
 	};
-	pt(b), mt(b), ft(b), n.globalCompositeOperation = "source-over", n.resetTransform();
+	mt(b), ht(b), pt(b), n.globalCompositeOperation = "source-over", n.resetTransform();
 }
-function ft(e) {
+function pt(e) {
 	let { container: t, context: n, particle: r, radius: i, opacity: a, delta: o, transformData: s } = e;
 	if (!r.effect) return;
 	let c = t.effectDrawers.get(r.effect);
@@ -654,7 +654,7 @@ function ft(e) {
 		transformData: { ...s }
 	});
 }
-function pt(e) {
+function mt(e) {
 	let { container: t, context: n, particle: r, radius: i, opacity: a, delta: o, strokeWidth: s, transformData: c } = e;
 	if (!r.shape) return;
 	let l = t.shapeDrawers.get(r.shape);
@@ -668,7 +668,7 @@ function pt(e) {
 		transformData: { ...c }
 	}), r.shapeClose && n.closePath(), s > 0 && n.stroke(), r.shapeFill && n.fill());
 }
-function mt(e) {
+function ht(e) {
 	let { container: t, context: n, particle: r, radius: i, opacity: a, delta: o, transformData: s } = e;
 	if (!r.shape) return;
 	let c = t.shapeDrawers.get(r.shape);
@@ -682,26 +682,26 @@ function mt(e) {
 		transformData: { ...s }
 	});
 }
-function ht(e, t, n) {
+function gt(e, t, n) {
 	t.draw && t.draw(e, n);
 }
-function gt(e, t, n, r) {
+function _t(e, t, n, r) {
 	t.drawParticle && t.drawParticle(e, n, r);
 }
-function _t(e, t, n) {
+function vt(e, t, n) {
 	return {
 		h: e.h,
 		s: e.s,
-		l: e.l + (t === We.darken ? -1 : 1) * n
+		l: e.l + (t === Ge.darken ? -1 : 1) * n
 	};
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Canvas.js
-function vt(e, t, n) {
+function yt(e, t, n) {
 	let r = t[n];
 	r !== void 0 && (e[n] = (e[n] ?? 1) * r);
 }
-function yt(e, t, n = !1) {
+function bt(e, t, n = !1) {
 	if (!t) return;
 	let r = e;
 	if (!r) return;
@@ -715,7 +715,7 @@ function yt(e, t, n = !1) {
 		r ? i.setProperty(e, r, n ? "important" : "") : i.removeProperty(e);
 	}
 }
-var bt = class {
+var xt = class {
 	constructor(e, t) {
 		this.container = e, this._applyPostDrawUpdaters = (e) => {
 			for (let t of this._postDrawUpdaters) t.afterDraw?.(e);
@@ -727,7 +727,7 @@ var bt = class {
 				}
 				if (o.getTransformValues) {
 					let e = o.getTransformValues(t);
-					for (let t in e) vt(a, e, t);
+					for (let t in e) yt(a, e, t);
 				}
 				o.beforeDraw?.(t);
 			}
@@ -735,18 +735,18 @@ var bt = class {
 			for (let e of this._resizePlugins) e.resize?.();
 		}, this._getPluginParticleColors = (e) => {
 			let t, n;
-			for (let r of this._colorPlugins) if (!t && r.particleFillColor && (t = qe(this._engine, r.particleFillColor(e))), !n && r.particleStrokeColor && (n = qe(this._engine, r.particleStrokeColor(e))), t && n) break;
+			for (let r of this._colorPlugins) if (!t && r.particleFillColor && (t = Je(this._engine, r.particleFillColor(e))), !n && r.particleStrokeColor && (n = Je(this._engine, r.particleStrokeColor(e))), t && n) break;
 			return [t, n];
 		}, this._initCover = async () => {
 			let e = this.container.actualOptions.backgroundMask.cover, t = e.color;
 			if (t) {
-				let n = V(this._engine, t);
+				let n = B(this._engine, t);
 				if (n) {
 					let t = {
 						...n,
 						a: e.opacity
 					};
-					this._coverColorStyle = U(t, t.a);
+					this._coverColorStyle = H(t, t.a);
 				}
 			} else await new Promise((t, n) => {
 				if (!e.image) return;
@@ -775,7 +775,7 @@ var bt = class {
 			if (!e.enable) return;
 			let n = 1 / e.length;
 			if (t.color) {
-				let e = V(this._engine, t.color);
+				let e = B(this._engine, t.color);
 				if (!e) return;
 				this._trailFill = {
 					color: { ...e },
@@ -794,9 +794,9 @@ var bt = class {
 				}), i.src = t.image;
 			});
 		}, this._paintBase = (e) => {
-			this.draw((t) => ct(t, this.size, e));
+			this.draw((t) => lt(t, this.size, e));
 		}, this._paintImage = (e, t) => {
-			this.draw((n) => lt(n, this.size, e, t));
+			this.draw((n) => ut(n, this.size, e, t));
 		}, this._repairStyle = () => {
 			let e = this.element;
 			if (!e) return;
@@ -807,12 +807,12 @@ var bt = class {
 			});
 		}, this._resetOriginalStyle = () => {
 			let e = this.element, t = this._originalStyle;
-			!e || !t || yt(e, t, !0);
+			!e || !t || bt(e, t, !0);
 		}, this._safeMutationObserver = (e) => {
 			this._mutationObserver && e(this._mutationObserver);
 		}, this._setFullScreenStyle = () => {
 			let e = this.element;
-			e && yt(e, Ue(this.container.actualOptions.fullScreen.zIndex), !0);
+			e && bt(e, We(this.container.actualOptions.fullScreen.zIndex), !0);
 		}, this._engine = t, this._standardSize = {
 			height: 0,
 			width: 0
@@ -828,8 +828,8 @@ var bt = class {
 	}
 	clear() {
 		let e = this.container.actualOptions, t = e.particles.move.trail, n = this._trailFill;
-		e.backgroundMask.enable ? this.paint() : t.enable && t.length > 0 && n ? n.color ? this._paintBase(U(n.color, n.opacity)) : n.image && this._paintImage(n.image, n.opacity) : e.clear && this.draw((e) => {
-			ut(e, this.size);
+		e.backgroundMask.enable ? this.paint() : t.enable && t.length > 0 && n ? n.color ? this._paintBase(H(n.color, n.opacity)) : n.image && this._paintImage(n.image, n.opacity) : e.clear && this.draw((e) => {
+			dt(e, this.size);
 		});
 	}
 	destroy() {
@@ -849,8 +849,8 @@ var bt = class {
 		if (n <= 0) return;
 		let r = e.getFillColor(), i = e.getStrokeColor() ?? r, [a, o] = this._getPluginParticleColors(e);
 		a ||= r, o ||= i, !(!a && !o) && this.draw((r) => {
-			let i = this.container, s = i.actualOptions, c = e.options.zIndex, l = 1 - e.zIndexFactor, u = l ** c.opacityRate, d = e.bubble.opacity ?? e.opacity?.value ?? 1, f = e.strokeOpacity ?? d, p = d * u, m = f * u, h = {}, g = { fill: a ? Qe(a, p) : void 0 };
-			g.stroke = o ? Qe(o, m) : g.fill, this._applyPreDrawUpdaters(r, e, n, p, g, h), dt({
+			let i = this.container, s = i.actualOptions, c = e.options.zIndex, l = 1 - e.zIndexFactor, u = l ** c.opacityRate, d = e.bubble.opacity ?? e.opacity?.value ?? 1, f = e.strokeOpacity ?? d, p = d * u, m = f * u, h = {}, g = { fill: a ? $e(a, p) : void 0 };
+			g.stroke = o ? $e(o, m) : g.fill, this._applyPreDrawUpdaters(r, e, n, p, g, h), ft({
 				container: i,
 				context: r,
 				particle: e,
@@ -866,19 +866,19 @@ var bt = class {
 		});
 	}
 	drawParticlePlugin(e, t, n) {
-		this.draw((r) => gt(r, e, t, n));
+		this.draw((r) => _t(r, e, t, n));
 	}
 	drawPlugin(e, t) {
-		this.draw((n) => ht(n, e, t));
+		this.draw((n) => gt(n, e, t));
 	}
 	async init() {
-		this._safeMutationObserver((e) => e.disconnect()), this._mutationObserver = Oe((e) => {
+		this._safeMutationObserver((e) => e.disconnect()), this._mutationObserver = ke((e) => {
 			for (let t of e) t.type === "attributes" && t.attributeName === "style" && this._repairStyle();
 		}), this.resize(), this._initStyle(), await this._initCover();
 		try {
 			await this._initTrail();
 		} catch (e) {
-			Se().error(e);
+			Ce().error(e);
 		}
 		this.initBackground(), this._safeMutationObserver((e) => {
 			!this.element || !(this.element instanceof Node) || e.observe(this.element, { attributes: !0 });
@@ -890,8 +890,8 @@ var bt = class {
 		let n = t.style;
 		if (n) {
 			if (e.color) {
-				let t = V(this._engine, e.color);
-				n.backgroundColor = t ? U(t, e.opacity) : "";
+				let t = B(this._engine, e.color);
+				n.backgroundColor = t ? H(t, e.opacity) : "";
 			} else n.backgroundColor = "";
 			n.backgroundImage = e.image || "", n.backgroundPosition = e.position || "", n.backgroundRepeat = e.repeat || "", n.backgroundSize = e.size || "";
 		}
@@ -905,7 +905,7 @@ var bt = class {
 		for (let e of this.container.particles.updaters) e.afterDraw && this._postDrawUpdaters.push(e), (e.getColorStyles ?? e.getTransformValues ?? e.beforeDraw) && this._preDrawUpdaters.push(e);
 	}
 	loadCanvas(t) {
-		this._generated && this.element && this.element.remove(), this._generated = t.dataset && "generated" in t.dataset ? t.dataset[e] === "true" : this._generated, this.element = t, this.element.ariaHidden = "true", this._originalStyle = Ve(this.element.style);
+		this._generated && this.element && this.element.remove(), this._generated = t.dataset && "generated" in t.dataset ? t.dataset[e] === "true" : this._generated, this.element = t, this.element.ariaHidden = "true", this._originalStyle = He(this.element.style);
 		let n = this._standardSize;
 		n.height = t.offsetHeight, n.width = t.offsetWidth;
 		let r = this.container.retina.pixelRatio, i = this.size;
@@ -916,7 +916,7 @@ var bt = class {
 	paint() {
 		let e = this.container.actualOptions;
 		this.draw((t) => {
-			e.backgroundMask.enable && e.backgroundMask.cover ? (ut(t, this.size), this._coverImage ? this._paintImage(this._coverImage.image, this._coverImage.opacity) : this._coverColorStyle ? this._paintBase(this._coverColorStyle) : this._paintBase()) : this._paintBase();
+			e.backgroundMask.enable && e.backgroundMask.cover ? (dt(t, this.size), this._coverImage ? this._paintImage(this._coverImage.image, this._coverImage.opacity) : this._coverColorStyle ? this._paintBase(this._coverColorStyle) : this._paintBase()) : this._paintBase();
 		});
 	}
 	resize() {
@@ -941,29 +941,29 @@ var bt = class {
 		this.element && (this._pointerEvents = e, this._repairStyle());
 	}
 	stop() {
-		this._safeMutationObserver((e) => e.disconnect()), this._mutationObserver = void 0, this.draw((e) => ut(e, this.size));
+		this._safeMutationObserver((e) => e.disconnect()), this._mutationObserver = void 0, this.draw((e) => dt(e, this.size));
 	}
 	async windowResize() {
 		if (!this.element || !this.resize()) return;
 		let e = this.container, t = e.updateActualOptions();
 		e.particles.setDensity(), this._applyResizePlugins(), t && await e.refresh();
 	}
-}, xt;
+}, St;
 (function(e) {
 	e.canvas = "canvas", e.parent = "parent", e.window = "window";
-})(xt ||= {});
+})(St ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Utils/EventListeners.js
-function W(e, t, n, r, i) {
+function U(e, t, n, r, i) {
 	if (r) {
 		let r = { passive: !0 };
-		re(i) ? r.capture = i : i !== void 0 && (r = i), e.addEventListener(t, n, r);
+		ie(i) ? r.capture = i : i !== void 0 && (r = i), e.addEventListener(t, n, r);
 	} else {
 		let r = i;
 		e.removeEventListener(t, n, r);
 	}
 }
-var St = class {
+var Ct = class {
 	constructor(e) {
 		this.container = e, this._doMouseTouchClick = (e) => {
 			let t = this.container, n = t.actualOptions;
@@ -972,7 +972,7 @@ var St = class {
 				if (!r) return;
 				e.clickPosition = { ...r }, e.clickTime = (/* @__PURE__ */ new Date()).getTime();
 				let i = n.interactivity.events.onClick;
-				Fe(i.mode, (e) => this.container.handleClickMode(e));
+				Ie(i.mode, (e) => this.container.handleClickMode(e));
 			}
 			e.type === "touchend" && setTimeout(() => this._mouseTouchFinish(), 500);
 		}, this._handleThemeChange = (e) => {
@@ -991,15 +991,15 @@ var St = class {
 			let i = this._handlers, u = this.container, d = u.actualOptions, f = u.interactivity.element;
 			if (!f) return;
 			let p = f, m = u.canvas;
-			m.setPointerEvents(p === m.element ? "initial" : "none"), (d.interactivity.events.onHover.enable || d.interactivity.events.onClick.enable) && (W(f, a, i.mouseMove, r), W(f, o, i.touchStart, r), W(f, c, i.touchMove, r), d.interactivity.events.onClick.enable ? (W(f, s, i.touchEndClick, r), W(f, n, i.mouseUp, r), W(f, t, i.mouseDown, r)) : W(f, s, i.touchEnd, r), W(f, e, i.mouseLeave, r), W(f, l, i.touchCancel, r));
+			m.setPointerEvents(p === m.element ? "initial" : "none"), (d.interactivity.events.onHover.enable || d.interactivity.events.onClick.enable) && (U(f, a, i.mouseMove, r), U(f, o, i.touchStart, r), U(f, c, i.touchMove, r), d.interactivity.events.onClick.enable ? (U(f, s, i.touchEndClick, r), U(f, n, i.mouseUp, r), U(f, t, i.mouseDown, r)) : U(f, s, i.touchEnd, r), U(f, e, i.mouseLeave, r), U(f, l, i.touchCancel, r));
 		}, this._manageListeners = (e) => {
 			let t = this._handlers, n = this.container, a = n.actualOptions.interactivity.detectsOn, o = n.canvas.element, s = r;
-			a === xt.window ? (n.interactivity.element = window, s = i) : a === xt.parent && o ? n.interactivity.element = o.parentElement ?? o.parentNode : n.interactivity.element = o, this._manageMediaMatch(e), this._manageResize(e), this._manageInteractivityListeners(s, e), document && W(document, d, t.visibilityChange, e, !1);
+			a === St.window ? (n.interactivity.element = window, s = i) : a === St.parent && o ? n.interactivity.element = o.parentElement ?? o.parentNode : n.interactivity.element = o, this._manageMediaMatch(e), this._manageResize(e), this._manageInteractivityListeners(s, e), document && U(document, d, t.visibilityChange, e, !1);
 		}, this._manageMediaMatch = (e) => {
-			let t = this._handlers, n = Ee("(prefers-color-scheme: dark)");
+			let t = this._handlers, n = De("(prefers-color-scheme: dark)");
 			if (n) {
 				if (n.addEventListener !== void 0) {
-					W(n, "change", t.themeChange, e);
+					U(n, "change", t.themeChange, e);
 					return;
 				}
 				n.addListener !== void 0 && (e ? n.addListener(t.oldThemeChange) : n.removeListener(t.oldThemeChange));
@@ -1008,7 +1008,7 @@ var St = class {
 			let t = this._handlers, n = this.container;
 			if (!n.actualOptions.interactivity.events.resize) return;
 			if (typeof ResizeObserver > "u") {
-				W(window, u, t.resize, e);
+				U(window, u, t.resize, e);
 				return;
 			}
 			let r = n.canvas.element;
@@ -1049,7 +1049,7 @@ var St = class {
 							y: t.clientY - e.top
 						};
 					}
-				} else if (n.interactivity.detectsOn === xt.parent) {
+				} else if (n.interactivity.detectsOn === St.parent) {
 					let e = t.target, n = t.currentTarget;
 					if (e && n && i) {
 						let r = e.getBoundingClientRect(), a = n.getBoundingClientRect(), s = i.getBoundingClientRect();
@@ -1110,293 +1110,293 @@ var St = class {
 	removeListeners() {
 		this._manageListeners(!1);
 	}
-}, G;
+}, W;
 (function(e) {
 	e.configAdded = "configAdded", e.containerInit = "containerInit", e.particlesSetup = "particlesSetup", e.containerStarted = "containerStarted", e.containerStopped = "containerStopped", e.containerDestroyed = "containerDestroyed", e.containerPaused = "containerPaused", e.containerPlay = "containerPlay", e.containerBuilt = "containerBuilt", e.particleAdded = "particleAdded", e.particleDestroyed = "particleDestroyed", e.particleRemoved = "particleRemoved";
-})(G ||= {});
+})(W ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/OptionsColor.js
-var K = class e {
+var G = class e {
 	constructor() {
 		this.value = "";
 	}
 	static create(t, n) {
 		let r = new e();
-		return r.load(t), n !== void 0 && (w(n) || D(n) ? r.load({ value: n }) : r.load(n)), r;
+		return r.load(t), n !== void 0 && (C(n) || E(n) ? r.load({ value: n }) : r.load(n)), r;
 	}
 	load(e) {
-		O(e) || O(e.value) || (this.value = e.value);
-	}
-}, Ct = class {
-	constructor() {
-		this.color = new K(), this.color.value = "", this.image = "", this.position = "", this.repeat = "", this.size = "", this.opacity = 1;
-	}
-	load(e) {
-		O(e) || (e.color !== void 0 && (this.color = K.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image), e.position !== void 0 && (this.position = e.position), e.repeat !== void 0 && (this.repeat = e.repeat), e.size !== void 0 && (this.size = e.size), e.opacity !== void 0 && (this.opacity = e.opacity));
+		D(e) || D(e.value) || (this.value = e.value);
 	}
 }, wt = class {
+	constructor() {
+		this.color = new G(), this.color.value = "", this.image = "", this.position = "", this.repeat = "", this.size = "", this.opacity = 1;
+	}
+	load(e) {
+		D(e) || (e.color !== void 0 && (this.color = G.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image), e.position !== void 0 && (this.position = e.position), e.repeat !== void 0 && (this.repeat = e.repeat), e.size !== void 0 && (this.size = e.size), e.opacity !== void 0 && (this.opacity = e.opacity));
+	}
+}, Tt = class {
 	constructor() {
 		this.opacity = 1;
 	}
 	load(e) {
-		O(e) || (e.color !== void 0 && (this.color = K.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image), e.opacity !== void 0 && (this.opacity = e.opacity));
+		D(e) || (e.color !== void 0 && (this.color = G.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image), e.opacity !== void 0 && (this.opacity = e.opacity));
 	}
-}, Tt = class {
+}, Et = class {
 	constructor() {
-		this.composite = "destination-out", this.cover = new wt(), this.enable = !1;
+		this.composite = "destination-out", this.cover = new Tt(), this.enable = !1;
 	}
 	load(e) {
-		if (!O(e)) {
+		if (!D(e)) {
 			if (e.composite !== void 0 && (this.composite = e.composite), e.cover !== void 0) {
-				let t = e.cover, n = w(e.cover) ? { color: e.cover } : e.cover;
+				let t = e.cover, n = C(e.cover) ? { color: e.cover } : e.cover;
 				this.cover.load(t.color !== void 0 || t.image !== void 0 ? t : { color: n });
 			}
 			e.enable !== void 0 && (this.enable = e.enable);
 		}
 	}
-}, Et = class {
+}, Dt = class {
 	constructor() {
 		this.enable = !0, this.zIndex = 0;
 	}
 	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.zIndex !== void 0 && (this.zIndex = e.zIndex));
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.zIndex !== void 0 && (this.zIndex = e.zIndex));
 	}
-}, Dt = class {
+}, Ot = class {
 	constructor() {
 		this.enable = !1, this.mode = [];
 	}
 	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode));
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode));
 	}
-}, Ot;
+}, kt;
 (function(e) {
 	e.circle = "circle", e.rectangle = "rectangle";
-})(Ot ||= {});
+})(kt ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Interactivity/Events/DivEvent.js
-var kt = class {
+var At = class {
 	constructor() {
-		this.selectors = [], this.enable = !1, this.mode = [], this.type = Ot.circle;
+		this.selectors = [], this.enable = !1, this.mode = [], this.type = kt.circle;
 	}
 	load(e) {
-		O(e) || (e.selectors !== void 0 && (this.selectors = e.selectors), e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode), e.type !== void 0 && (this.type = e.type));
+		D(e) || (e.selectors !== void 0 && (this.selectors = e.selectors), e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode), e.type !== void 0 && (this.type = e.type));
 	}
-}, At = class {
+}, jt = class {
 	constructor() {
 		this.enable = !1, this.force = 2, this.smooth = 10;
 	}
 	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.force !== void 0 && (this.force = e.force), e.smooth !== void 0 && (this.smooth = e.smooth));
-	}
-}, jt = class {
-	constructor() {
-		this.enable = !1, this.mode = [], this.parallax = new At();
-	}
-	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode), this.parallax.load(e.parallax));
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.force !== void 0 && (this.force = e.force), e.smooth !== void 0 && (this.smooth = e.smooth));
 	}
 }, Mt = class {
+	constructor() {
+		this.enable = !1, this.mode = [], this.parallax = new jt();
+	}
+	load(e) {
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.mode !== void 0 && (this.mode = e.mode), this.parallax.load(e.parallax));
+	}
+}, Nt = class {
 	constructor() {
 		this.delay = .5, this.enable = !0;
 	}
 	load(e) {
-		O(e) || (e.delay !== void 0 && (this.delay = e.delay), e.enable !== void 0 && (this.enable = e.enable));
+		D(e) || (e.delay !== void 0 && (this.delay = e.delay), e.enable !== void 0 && (this.enable = e.enable));
 	}
-}, Nt = class {
+}, Pt = class {
 	constructor() {
-		this.onClick = new Dt(), this.onDiv = new kt(), this.onHover = new jt(), this.resize = new Mt();
+		this.onClick = new Ot(), this.onDiv = new At(), this.onHover = new Mt(), this.resize = new Nt();
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		this.onClick.load(e.onClick);
 		let t = e.onDiv;
-		t !== void 0 && (this.onDiv = Fe(t, (e) => {
-			let t = new kt();
+		t !== void 0 && (this.onDiv = Ie(t, (e) => {
+			let t = new At();
 			return t.load(e), t;
 		})), this.onHover.load(e.onHover), this.resize.load(e.resize);
 	}
-}, Pt = class {
+}, Ft = class {
 	constructor(e, t) {
 		this._engine = e, this._container = t;
 	}
 	load(e) {
-		if (O(e) || !this._container) return;
+		if (D(e) || !this._container) return;
 		let t = this._engine.interactors.get(this._container);
 		if (t) for (let n of t) n.loadModeOptions && n.loadModeOptions(this, e);
 	}
-}, Ft = class {
+}, It = class {
 	constructor(e, t) {
-		this.detectsOn = xt.window, this.events = new Nt(), this.modes = new Pt(e, t);
+		this.detectsOn = St.window, this.events = new Pt(), this.modes = new Ft(e, t);
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		let t = e.detectsOn;
 		t !== void 0 && (this.detectsOn = t), this.events.load(e.events), this.modes.load(e.modes);
 	}
-}, It = class {
+}, Lt = class {
 	load(e) {
-		O(e) || (e.position && (this.position = {
+		D(e) || (e.position && (this.position = {
 			x: e.position.x ?? 50,
 			y: e.position.y ?? 50,
-			mode: e.position.mode ?? ye.percent
-		}), e.options && (this.options = z({}, e.options)));
+			mode: e.position.mode ?? be.percent
+		}), e.options && (this.options = R({}, e.options)));
 	}
-}, Lt;
+}, Rt;
 (function(e) {
 	e.screen = "screen", e.canvas = "canvas";
-})(Lt ||= {});
+})(Rt ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Responsive.js
-var Rt = class {
-	constructor() {
-		this.maxWidth = Infinity, this.options = {}, this.mode = Lt.canvas;
-	}
-	load(e) {
-		O(e) || (O(e.maxWidth) || (this.maxWidth = e.maxWidth), O(e.mode) || (e.mode === Lt.screen ? this.mode = Lt.screen : this.mode = Lt.canvas), O(e.options) || (this.options = z({}, e.options)));
-	}
-}, q;
-(function(e) {
-	e.any = "any", e.dark = "dark", e.light = "light";
-})(q ||= {});
-//#endregion
-//#region node_modules/@tsparticles/engine/browser/Options/Classes/Theme/ThemeDefault.js
 var zt = class {
 	constructor() {
-		this.auto = !1, this.mode = q.any, this.value = !1;
+		this.maxWidth = Infinity, this.options = {}, this.mode = Rt.canvas;
 	}
 	load(e) {
-		O(e) || (e.auto !== void 0 && (this.auto = e.auto), e.mode !== void 0 && (this.mode = e.mode), e.value !== void 0 && (this.value = e.value));
+		D(e) || (D(e.maxWidth) || (this.maxWidth = e.maxWidth), D(e.mode) || (e.mode === Rt.screen ? this.mode = Rt.screen : this.mode = Rt.canvas), D(e.options) || (this.options = R({}, e.options)));
 	}
-}, Bt = class {
+}, K;
+(function(e) {
+	e.any = "any", e.dark = "dark", e.light = "light";
+})(K ||= {});
+//#endregion
+//#region node_modules/@tsparticles/engine/browser/Options/Classes/Theme/ThemeDefault.js
+var Bt = class {
 	constructor() {
-		this.name = "", this.default = new zt();
+		this.auto = !1, this.mode = K.any, this.value = !1;
 	}
 	load(e) {
-		O(e) || (e.name !== void 0 && (this.name = e.name), this.default.load(e.default), e.options !== void 0 && (this.options = z({}, e.options)));
+		D(e) || (e.auto !== void 0 && (this.auto = e.auto), e.mode !== void 0 && (this.mode = e.mode), e.value !== void 0 && (this.value = e.value));
 	}
 }, Vt = class {
+	constructor() {
+		this.name = "", this.default = new Bt();
+	}
+	load(e) {
+		D(e) || (e.name !== void 0 && (this.name = e.name), this.default.load(e.default), e.options !== void 0 && (this.options = R({}, e.options)));
+	}
+}, Ht = class {
 	constructor() {
 		this.count = 0, this.enable = !1, this.speed = 1, this.decay = 0, this.delay = 0, this.sync = !1;
 	}
 	load(e) {
-		O(e) || (e.count !== void 0 && (this.count = P(e.count)), e.enable !== void 0 && (this.enable = e.enable), e.speed !== void 0 && (this.speed = P(e.speed)), e.decay !== void 0 && (this.decay = P(e.decay)), e.delay !== void 0 && (this.delay = P(e.delay)), e.sync !== void 0 && (this.sync = e.sync));
+		D(e) || (e.count !== void 0 && (this.count = N(e.count)), e.enable !== void 0 && (this.enable = e.enable), e.speed !== void 0 && (this.speed = N(e.speed)), e.decay !== void 0 && (this.decay = N(e.decay)), e.delay !== void 0 && (this.delay = N(e.delay)), e.sync !== void 0 && (this.sync = e.sync));
 	}
-}, Ht = class extends Vt {
+}, Ut = class extends Ht {
 	constructor() {
-		super(), this.mode = _e.auto, this.startValue = be.random;
+		super(), this.mode = ve.auto, this.startValue = xe.random;
 	}
 	load(e) {
-		super.load(e), !O(e) && (e.mode !== void 0 && (this.mode = e.mode), e.startValue !== void 0 && (this.startValue = e.startValue));
+		super.load(e), !D(e) && (e.mode !== void 0 && (this.mode = e.mode), e.startValue !== void 0 && (this.startValue = e.startValue));
 	}
-}, Ut = class extends Vt {
+}, Wt = class extends Ht {
 	constructor() {
 		super(), this.offset = 0, this.sync = !0;
 	}
 	load(e) {
-		super.load(e), !O(e) && e.offset !== void 0 && (this.offset = P(e.offset));
+		super.load(e), !D(e) && e.offset !== void 0 && (this.offset = N(e.offset));
 	}
-}, Wt = class {
+}, Gt = class {
 	constructor() {
-		this.h = new Ut(), this.s = new Ut(), this.l = new Ut();
+		this.h = new Wt(), this.s = new Wt(), this.l = new Wt();
 	}
 	load(e) {
-		O(e) || (this.h.load(e.h), this.s.load(e.s), this.l.load(e.l));
+		D(e) || (this.h.load(e.h), this.s.load(e.s), this.l.load(e.l));
 	}
-}, Gt = class e extends K {
+}, Kt = class e extends G {
 	constructor() {
-		super(), this.animation = new Wt();
+		super(), this.animation = new Gt();
 	}
 	static create(t, n) {
 		let r = new e();
-		return r.load(t), n !== void 0 && (w(n) || D(n) ? r.load({ value: n }) : r.load(n)), r;
+		return r.load(t), n !== void 0 && (C(n) || E(n) ? r.load({ value: n }) : r.load(n)), r;
 	}
 	load(e) {
-		if (super.load(e), O(e)) return;
+		if (super.load(e), D(e)) return;
 		let t = e.animation;
 		t !== void 0 && (t.enable === void 0 ? this.animation.load(e.animation) : this.animation.h.load(t));
 	}
-}, Kt;
+}, qt;
 (function(e) {
 	e.absorb = "absorb", e.bounce = "bounce", e.destroy = "destroy";
-})(Kt ||= {});
+})(qt ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Particles/Collisions/CollisionsAbsorb.js
-var qt = class {
+var Jt = class {
 	constructor() {
 		this.speed = 2;
 	}
 	load(e) {
-		O(e) || e.speed !== void 0 && (this.speed = e.speed);
+		D(e) || e.speed !== void 0 && (this.speed = e.speed);
 	}
-}, Jt = class {
+}, Yt = class {
 	constructor() {
 		this.enable = !0, this.retries = 0;
 	}
 	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.retries !== void 0 && (this.retries = e.retries));
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.retries !== void 0 && (this.retries = e.retries));
 	}
-}, Yt = class {
+}, Xt = class {
 	constructor() {
 		this.value = 0;
 	}
 	load(e) {
-		O(e) || O(e.value) || (this.value = P(e.value));
-	}
-}, Xt = class extends Yt {
-	constructor() {
-		super(), this.animation = new Vt();
-	}
-	load(e) {
-		if (super.load(e), O(e)) return;
-		let t = e.animation;
-		t !== void 0 && this.animation.load(t);
+		D(e) || D(e.value) || (this.value = N(e.value));
 	}
 }, Zt = class extends Xt {
 	constructor() {
 		super(), this.animation = new Ht();
 	}
 	load(e) {
+		if (super.load(e), D(e)) return;
+		let t = e.animation;
+		t !== void 0 && this.animation.load(t);
+	}
+}, Qt = class extends Zt {
+	constructor() {
+		super(), this.animation = new Ut();
+	}
+	load(e) {
 		super.load(e);
 	}
-}, Qt = class extends Yt {
+}, $t = class extends Xt {
 	constructor() {
 		super(), this.value = 1;
 	}
-}, $t = class {
-	constructor() {
-		this.horizontal = new Qt(), this.vertical = new Qt();
-	}
-	load(e) {
-		O(e) || (this.horizontal.load(e.horizontal), this.vertical.load(e.vertical));
-	}
 }, en = class {
 	constructor() {
-		this.absorb = new qt(), this.bounce = new $t(), this.enable = !1, this.maxSpeed = 50, this.mode = Kt.bounce, this.overlap = new Jt();
+		this.horizontal = new $t(), this.vertical = new $t();
 	}
 	load(e) {
-		O(e) || (this.absorb.load(e.absorb), this.bounce.load(e.bounce), e.enable !== void 0 && (this.enable = e.enable), e.maxSpeed !== void 0 && (this.maxSpeed = P(e.maxSpeed)), e.mode !== void 0 && (this.mode = e.mode), this.overlap.load(e.overlap));
+		D(e) || (this.horizontal.load(e.horizontal), this.vertical.load(e.vertical));
 	}
 }, tn = class {
+	constructor() {
+		this.absorb = new Jt(), this.bounce = new en(), this.enable = !1, this.maxSpeed = 50, this.mode = qt.bounce, this.overlap = new Yt();
+	}
+	load(e) {
+		D(e) || (this.absorb.load(e.absorb), this.bounce.load(e.bounce), e.enable !== void 0 && (this.enable = e.enable), e.maxSpeed !== void 0 && (this.maxSpeed = N(e.maxSpeed)), e.mode !== void 0 && (this.mode = e.mode), this.overlap.load(e.overlap));
+	}
+}, nn = class {
 	constructor() {
 		this.close = !0, this.fill = !0, this.options = {}, this.type = [];
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		let t = e.options;
 		if (t !== void 0) for (let e in t) {
 			let n = t[e];
-			n && (this.options[e] = z(this.options[e] ?? {}, n));
+			n && (this.options[e] = R(this.options[e] ?? {}, n));
 		}
 		e.close !== void 0 && (this.close = e.close), e.fill !== void 0 && (this.fill = e.fill), e.type !== void 0 && (this.type = e.type);
 	}
-}, nn = class {
+}, rn = class {
 	constructor() {
 		this.offset = 0, this.value = 90;
 	}
 	load(e) {
-		O(e) || (e.offset !== void 0 && (this.offset = P(e.offset)), e.value !== void 0 && (this.value = P(e.value)));
+		D(e) || (e.offset !== void 0 && (this.offset = N(e.offset)), e.value !== void 0 && (this.value = N(e.value)));
 	}
-}, rn = class {
+}, an = class {
 	constructor() {
 		this.distance = 200, this.enable = !1, this.rotate = {
 			x: 3e3,
@@ -1404,195 +1404,195 @@ var qt = class {
 		};
 	}
 	load(e) {
-		if (!O(e) && (e.distance !== void 0 && (this.distance = P(e.distance)), e.enable !== void 0 && (this.enable = e.enable), e.rotate)) {
+		if (!D(e) && (e.distance !== void 0 && (this.distance = N(e.distance)), e.enable !== void 0 && (this.enable = e.enable), e.rotate)) {
 			let t = e.rotate.x;
 			t !== void 0 && (this.rotate.x = t);
 			let n = e.rotate.y;
 			n !== void 0 && (this.rotate.y = n);
 		}
 	}
-}, an = class {
+}, on = class {
 	constructor() {
-		this.x = 50, this.y = 50, this.mode = ye.percent, this.radius = 0;
+		this.x = 50, this.y = 50, this.mode = be.percent, this.radius = 0;
 	}
 	load(e) {
-		O(e) || (e.x !== void 0 && (this.x = e.x), e.y !== void 0 && (this.y = e.y), e.mode !== void 0 && (this.mode = e.mode), e.radius !== void 0 && (this.radius = e.radius));
+		D(e) || (e.x !== void 0 && (this.x = e.x), e.y !== void 0 && (this.y = e.y), e.mode !== void 0 && (this.mode = e.mode), e.radius !== void 0 && (this.radius = e.radius));
 	}
-}, on = class {
+}, sn = class {
 	constructor() {
 		this.acceleration = 9.81, this.enable = !1, this.inverse = !1, this.maxSpeed = 50;
 	}
 	load(e) {
-		O(e) || (e.acceleration !== void 0 && (this.acceleration = P(e.acceleration)), e.enable !== void 0 && (this.enable = e.enable), e.inverse !== void 0 && (this.inverse = e.inverse), e.maxSpeed !== void 0 && (this.maxSpeed = P(e.maxSpeed)));
-	}
-}, sn = class {
-	constructor() {
-		this.clamp = !0, this.delay = new Yt(), this.enable = !1, this.options = {};
-	}
-	load(e) {
-		O(e) || (e.clamp !== void 0 && (this.clamp = e.clamp), this.delay.load(e.delay), e.enable !== void 0 && (this.enable = e.enable), this.generator = e.generator, e.options && (this.options = z(this.options, e.options)));
+		D(e) || (e.acceleration !== void 0 && (this.acceleration = N(e.acceleration)), e.enable !== void 0 && (this.enable = e.enable), e.inverse !== void 0 && (this.inverse = e.inverse), e.maxSpeed !== void 0 && (this.maxSpeed = N(e.maxSpeed)));
 	}
 }, cn = class {
+	constructor() {
+		this.clamp = !0, this.delay = new Xt(), this.enable = !1, this.options = {};
+	}
 	load(e) {
-		O(e) || (e.color !== void 0 && (this.color = K.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image));
+		D(e) || (e.clamp !== void 0 && (this.clamp = e.clamp), this.delay.load(e.delay), e.enable !== void 0 && (this.enable = e.enable), this.generator = e.generator, e.options && (this.options = R(this.options, e.options)));
 	}
 }, ln = class {
+	load(e) {
+		D(e) || (e.color !== void 0 && (this.color = G.create(this.color, e.color)), e.image !== void 0 && (this.image = e.image));
+	}
+}, un = class {
 	constructor() {
-		this.enable = !1, this.length = 10, this.fill = new cn();
+		this.enable = !1, this.length = 10, this.fill = new ln();
 	}
 	load(e) {
-		O(e) || (e.enable !== void 0 && (this.enable = e.enable), e.fill !== void 0 && this.fill.load(e.fill), e.length !== void 0 && (this.length = e.length));
+		D(e) || (e.enable !== void 0 && (this.enable = e.enable), e.fill !== void 0 && this.fill.load(e.fill), e.length !== void 0 && (this.length = e.length));
 	}
-}, J;
+}, q;
 (function(e) {
 	e.bounce = "bounce", e.none = "none", e.out = "out", e.destroy = "destroy", e.split = "split";
-})(J ||= {});
+})(q ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Particles/Move/OutModes.js
-var un = class {
+var dn = class {
 	constructor() {
-		this.default = J.out;
+		this.default = q.out;
 	}
 	load(e) {
-		O(e) || (e.default !== void 0 && (this.default = e.default), this.bottom = e.bottom ?? e.default, this.left = e.left ?? e.default, this.right = e.right ?? e.default, this.top = e.top ?? e.default);
+		D(e) || (e.default !== void 0 && (this.default = e.default), this.bottom = e.bottom ?? e.default, this.left = e.left ?? e.default, this.right = e.right ?? e.default, this.top = e.top ?? e.default);
 	}
-}, dn = class {
+}, fn = class {
 	constructor() {
 		this.acceleration = 0, this.enable = !1;
 	}
 	load(e) {
-		O(e) || (e.acceleration !== void 0 && (this.acceleration = P(e.acceleration)), e.enable !== void 0 && (this.enable = e.enable), e.position && (this.position = z({}, e.position)));
+		D(e) || (e.acceleration !== void 0 && (this.acceleration = N(e.acceleration)), e.enable !== void 0 && (this.enable = e.enable), e.position && (this.position = R({}, e.position)));
 	}
-}, fn = class {
+}, pn = class {
 	constructor() {
-		this.angle = new nn(), this.attract = new rn(), this.center = new an(), this.decay = 0, this.distance = {}, this.direction = C.none, this.drift = 0, this.enable = !1, this.gravity = new on(), this.path = new sn(), this.outModes = new un(), this.random = !1, this.size = !1, this.speed = 2, this.spin = new dn(), this.straight = !1, this.trail = new ln(), this.vibrate = !1, this.warp = !1;
+		this.angle = new rn(), this.attract = new an(), this.center = new on(), this.decay = 0, this.distance = {}, this.direction = S.none, this.drift = 0, this.enable = !1, this.gravity = new sn(), this.path = new cn(), this.outModes = new dn(), this.random = !1, this.size = !1, this.speed = 2, this.spin = new fn(), this.straight = !1, this.trail = new un(), this.vibrate = !1, this.warp = !1;
 	}
 	load(e) {
-		if (O(e)) return;
-		this.angle.load(T(e.angle) ? { value: e.angle } : e.angle), this.attract.load(e.attract), this.center.load(e.center), e.decay !== void 0 && (this.decay = P(e.decay)), e.direction !== void 0 && (this.direction = e.direction), e.distance !== void 0 && (this.distance = T(e.distance) ? {
+		if (D(e)) return;
+		this.angle.load(w(e.angle) ? { value: e.angle } : e.angle), this.attract.load(e.attract), this.center.load(e.center), e.decay !== void 0 && (this.decay = N(e.decay)), e.direction !== void 0 && (this.direction = e.direction), e.distance !== void 0 && (this.distance = w(e.distance) ? {
 			horizontal: e.distance,
 			vertical: e.distance
-		} : { ...e.distance }), e.drift !== void 0 && (this.drift = P(e.drift)), e.enable !== void 0 && (this.enable = e.enable), this.gravity.load(e.gravity);
+		} : { ...e.distance }), e.drift !== void 0 && (this.drift = N(e.drift)), e.enable !== void 0 && (this.enable = e.enable), this.gravity.load(e.gravity);
 		let t = e.outModes;
-		t !== void 0 && (E(t) ? this.outModes.load(t) : this.outModes.load({ default: t })), this.path.load(e.path), e.random !== void 0 && (this.random = e.random), e.size !== void 0 && (this.size = e.size), e.speed !== void 0 && (this.speed = P(e.speed)), this.spin.load(e.spin), e.straight !== void 0 && (this.straight = e.straight), this.trail.load(e.trail), e.vibrate !== void 0 && (this.vibrate = e.vibrate), e.warp !== void 0 && (this.warp = e.warp);
+		t !== void 0 && (T(t) ? this.outModes.load(t) : this.outModes.load({ default: t })), this.path.load(e.path), e.random !== void 0 && (this.random = e.random), e.size !== void 0 && (this.size = e.size), e.speed !== void 0 && (this.speed = N(e.speed)), this.spin.load(e.spin), e.straight !== void 0 && (this.straight = e.straight), this.trail.load(e.trail), e.vibrate !== void 0 && (this.vibrate = e.vibrate), e.warp !== void 0 && (this.warp = e.warp);
 	}
-}, pn = class extends Ht {
+}, mn = class extends Ut {
 	constructor() {
-		super(), this.destroy = ve.none, this.speed = 2;
+		super(), this.destroy = ye.none, this.speed = 2;
 	}
 	load(e) {
-		super.load(e), !O(e) && e.destroy !== void 0 && (this.destroy = e.destroy);
+		super.load(e), !D(e) && e.destroy !== void 0 && (this.destroy = e.destroy);
 	}
-}, mn = class extends Zt {
+}, hn = class extends Qt {
 	constructor() {
-		super(), this.animation = new pn(), this.value = 1;
+		super(), this.animation = new mn(), this.value = 1;
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		super.load(e);
 		let t = e.animation;
 		t !== void 0 && this.animation.load(t);
 	}
-}, hn = class {
+}, gn = class {
 	constructor() {
 		this.enable = !1, this.width = 1920, this.height = 1080;
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		e.enable !== void 0 && (this.enable = e.enable);
 		let t = e.width;
 		t !== void 0 && (this.width = t);
 		let n = e.height;
 		n !== void 0 && (this.height = n);
 	}
-}, gn;
+}, _n;
 (function(e) {
 	e.delete = "delete", e.wait = "wait";
-})(gn ||= {});
+})(_n ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Particles/Number/ParticlesNumberLimit.js
-var _n = class {
+var vn = class {
 	constructor() {
-		this.mode = gn.delete, this.value = 0;
+		this.mode = _n.delete, this.value = 0;
 	}
 	load(e) {
-		O(e) || (e.mode !== void 0 && (this.mode = e.mode), e.value !== void 0 && (this.value = e.value));
-	}
-}, vn = class {
-	constructor() {
-		this.density = new hn(), this.limit = new _n(), this.value = 0;
-	}
-	load(e) {
-		O(e) || (this.density.load(e.density), this.limit.load(e.limit), e.value !== void 0 && (this.value = e.value));
+		D(e) || (e.mode !== void 0 && (this.mode = e.mode), e.value !== void 0 && (this.value = e.value));
 	}
 }, yn = class {
 	constructor() {
-		this.blur = 0, this.color = new K(), this.enable = !1, this.offset = {
+		this.density = new gn(), this.limit = new vn(), this.value = 0;
+	}
+	load(e) {
+		D(e) || (this.density.load(e.density), this.limit.load(e.limit), e.value !== void 0 && (this.value = e.value));
+	}
+}, bn = class {
+	constructor() {
+		this.blur = 0, this.color = new G(), this.enable = !1, this.offset = {
 			x: 0,
 			y: 0
 		}, this.color.value = "#000";
 	}
 	load(e) {
-		O(e) || (e.blur !== void 0 && (this.blur = e.blur), this.color = K.create(this.color, e.color), e.enable !== void 0 && (this.enable = e.enable), e.offset !== void 0 && (e.offset.x !== void 0 && (this.offset.x = e.offset.x), e.offset.y !== void 0 && (this.offset.y = e.offset.y)));
+		D(e) || (e.blur !== void 0 && (this.blur = e.blur), this.color = G.create(this.color, e.color), e.enable !== void 0 && (this.enable = e.enable), e.offset !== void 0 && (e.offset.x !== void 0 && (this.offset.x = e.offset.x), e.offset.y !== void 0 && (this.offset.y = e.offset.y)));
 	}
-}, bn = class {
+}, xn = class {
 	constructor() {
 		this.close = !0, this.fill = !0, this.options = {}, this.type = "circle";
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		let t = e.options;
 		if (t !== void 0) for (let e in t) {
 			let n = t[e];
-			n && (this.options[e] = z(this.options[e] ?? {}, n));
+			n && (this.options[e] = R(this.options[e] ?? {}, n));
 		}
 		e.close !== void 0 && (this.close = e.close), e.fill !== void 0 && (this.fill = e.fill), e.type !== void 0 && (this.type = e.type);
 	}
-}, xn = class extends Ht {
+}, Sn = class extends Ut {
 	constructor() {
-		super(), this.destroy = ve.none, this.speed = 5;
+		super(), this.destroy = ye.none, this.speed = 5;
 	}
 	load(e) {
-		super.load(e), !O(e) && e.destroy !== void 0 && (this.destroy = e.destroy);
+		super.load(e), !D(e) && e.destroy !== void 0 && (this.destroy = e.destroy);
 	}
-}, Sn = class extends Zt {
+}, Cn = class extends Qt {
 	constructor() {
-		super(), this.animation = new xn(), this.value = 3;
+		super(), this.animation = new Sn(), this.value = 3;
 	}
 	load(e) {
-		if (super.load(e), O(e)) return;
+		if (super.load(e), D(e)) return;
 		let t = e.animation;
 		t !== void 0 && this.animation.load(t);
 	}
-}, Cn = class {
+}, wn = class {
 	constructor() {
 		this.width = 0;
 	}
 	load(e) {
-		O(e) || (e.color !== void 0 && (this.color = Gt.create(this.color, e.color)), e.width !== void 0 && (this.width = P(e.width)), e.opacity !== void 0 && (this.opacity = P(e.opacity)));
+		D(e) || (e.color !== void 0 && (this.color = Kt.create(this.color, e.color)), e.width !== void 0 && (this.width = N(e.width)), e.opacity !== void 0 && (this.opacity = N(e.opacity)));
 	}
-}, wn = class extends Yt {
+}, Tn = class extends Xt {
 	constructor() {
 		super(), this.opacityRate = 1, this.sizeRate = 1, this.velocityRate = 1;
 	}
 	load(e) {
-		super.load(e), !O(e) && (e.opacityRate !== void 0 && (this.opacityRate = e.opacityRate), e.sizeRate !== void 0 && (this.sizeRate = e.sizeRate), e.velocityRate !== void 0 && (this.velocityRate = e.velocityRate));
+		super.load(e), !D(e) && (e.opacityRate !== void 0 && (this.opacityRate = e.opacityRate), e.sizeRate !== void 0 && (this.sizeRate = e.sizeRate), e.velocityRate !== void 0 && (this.velocityRate = e.velocityRate));
 	}
-}, Tn = class {
+}, En = class {
 	constructor(e, t) {
-		this._engine = e, this._container = t, this.bounce = new $t(), this.collisions = new en(), this.color = new Gt(), this.color.value = "#fff", this.effect = new tn(), this.groups = {}, this.move = new fn(), this.number = new vn(), this.opacity = new mn(), this.reduceDuplicates = !1, this.shadow = new yn(), this.shape = new bn(), this.size = new Sn(), this.stroke = new Cn(), this.zIndex = new wn();
+		this._engine = e, this._container = t, this.bounce = new en(), this.collisions = new tn(), this.color = new Kt(), this.color.value = "#fff", this.effect = new nn(), this.groups = {}, this.move = new pn(), this.number = new yn(), this.opacity = new hn(), this.reduceDuplicates = !1, this.shadow = new bn(), this.shape = new xn(), this.size = new Cn(), this.stroke = new wn(), this.zIndex = new Tn();
 	}
 	load(e) {
-		if (O(e)) return;
+		if (D(e)) return;
 		if (e.groups !== void 0) for (let t of Object.keys(e.groups)) {
 			if (!Object.hasOwn(e.groups, t)) continue;
 			let n = e.groups[t];
-			n !== void 0 && (this.groups[t] = z(this.groups[t] ?? {}, n));
+			n !== void 0 && (this.groups[t] = R(this.groups[t] ?? {}, n));
 		}
-		e.reduceDuplicates !== void 0 && (this.reduceDuplicates = e.reduceDuplicates), this.bounce.load(e.bounce), this.color.load(Gt.create(this.color, e.color)), this.effect.load(e.effect), this.move.load(e.move), this.number.load(e.number), this.opacity.load(e.opacity), this.shape.load(e.shape), this.size.load(e.size), this.shadow.load(e.shadow), this.zIndex.load(e.zIndex), this.collisions.load(e.collisions), e.interactivity !== void 0 && (this.interactivity = z({}, e.interactivity));
+		e.reduceDuplicates !== void 0 && (this.reduceDuplicates = e.reduceDuplicates), this.bounce.load(e.bounce), this.color.load(Kt.create(this.color, e.color)), this.effect.load(e.effect), this.move.load(e.move), this.number.load(e.number), this.opacity.load(e.opacity), this.shape.load(e.shape), this.size.load(e.size), this.shadow.load(e.shadow), this.zIndex.load(e.zIndex), this.collisions.load(e.collisions), e.interactivity !== void 0 && (this.interactivity = R({}, e.interactivity));
 		let t = e.stroke;
-		if (t && (this.stroke = Fe(t, (e) => {
-			let t = new Cn();
+		if (t && (this.stroke = Ie(t, (e) => {
+			let t = new wn();
 			return t.load(e), t;
 		})), this._container) {
 			let t = this._engine.updaters.get(this._container);
@@ -1604,52 +1604,52 @@ var _n = class {
 };
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Utils/OptionsUtils.js
-function En(e, ...t) {
+function Dn(e, ...t) {
 	for (let n of t) e.load(n);
 }
-function Dn(e, t, ...n) {
-	let r = new Tn(e, t);
-	return En(r, ...n), r;
+function On(e, t, ...n) {
+	let r = new En(e, t);
+	return Dn(r, ...n), r;
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Options/Classes/Options.js
-var On = class {
+var kn = class {
 	constructor(e, t) {
-		this._findDefaultTheme = (e) => this.themes.find((t) => t.default.value && t.default.mode === e) ?? this.themes.find((e) => e.default.value && e.default.mode === q.any), this._importPreset = (e) => {
+		this._findDefaultTheme = (e) => this.themes.find((t) => t.default.value && t.default.mode === e) ?? this.themes.find((e) => e.default.value && e.default.mode === K.any), this._importPreset = (e) => {
 			this.load(this._engine.getPreset(e));
-		}, this._engine = e, this._container = t, this.autoPlay = !0, this.background = new Ct(), this.backgroundMask = new Tt(), this.clear = !0, this.defaultThemes = {}, this.delay = 0, this.fullScreen = new Et(), this.detectRetina = !0, this.duration = 0, this.fpsLimit = 120, this.interactivity = new Ft(e, t), this.manualParticles = [], this.particles = Dn(this._engine, this._container), this.pauseOnBlur = !0, this.pauseOnOutsideViewport = !0, this.responsive = [], this.smooth = !1, this.style = {}, this.themes = [], this.zLayers = 100;
+		}, this._engine = e, this._container = t, this.autoPlay = !0, this.background = new wt(), this.backgroundMask = new Et(), this.clear = !0, this.defaultThemes = {}, this.delay = 0, this.fullScreen = new Dt(), this.detectRetina = !0, this.duration = 0, this.fpsLimit = 120, this.interactivity = new It(e, t), this.manualParticles = [], this.particles = On(this._engine, this._container), this.pauseOnBlur = !0, this.pauseOnOutsideViewport = !0, this.responsive = [], this.smooth = !1, this.style = {}, this.themes = [], this.zLayers = 100;
 	}
 	load(e) {
-		if (O(e)) return;
-		e.preset !== void 0 && Fe(e.preset, (e) => this._importPreset(e)), e.autoPlay !== void 0 && (this.autoPlay = e.autoPlay), e.clear !== void 0 && (this.clear = e.clear), e.key !== void 0 && (this.key = e.key), e.name !== void 0 && (this.name = e.name), e.delay !== void 0 && (this.delay = P(e.delay));
+		if (D(e)) return;
+		e.preset !== void 0 && Ie(e.preset, (e) => this._importPreset(e)), e.autoPlay !== void 0 && (this.autoPlay = e.autoPlay), e.clear !== void 0 && (this.clear = e.clear), e.key !== void 0 && (this.key = e.key), e.name !== void 0 && (this.name = e.name), e.delay !== void 0 && (this.delay = N(e.delay));
 		let t = e.detectRetina;
-		t !== void 0 && (this.detectRetina = t), e.duration !== void 0 && (this.duration = P(e.duration));
+		t !== void 0 && (this.detectRetina = t), e.duration !== void 0 && (this.duration = N(e.duration));
 		let n = e.fpsLimit;
 		n !== void 0 && (this.fpsLimit = n), e.pauseOnBlur !== void 0 && (this.pauseOnBlur = e.pauseOnBlur), e.pauseOnOutsideViewport !== void 0 && (this.pauseOnOutsideViewport = e.pauseOnOutsideViewport), e.zLayers !== void 0 && (this.zLayers = e.zLayers), this.background.load(e.background);
 		let r = e.fullScreen;
-		re(r) ? this.fullScreen.enable = r : this.fullScreen.load(r), this.backgroundMask.load(e.backgroundMask), this.interactivity.load(e.interactivity), e.manualParticles && (this.manualParticles = e.manualParticles.map((e) => {
-			let t = new It();
+		ie(r) ? this.fullScreen.enable = r : this.fullScreen.load(r), this.backgroundMask.load(e.backgroundMask), this.interactivity.load(e.interactivity), e.manualParticles && (this.manualParticles = e.manualParticles.map((e) => {
+			let t = new Lt();
 			return t.load(e), t;
-		})), this.particles.load(e.particles), this.style = z(this.style, e.style), this._engine.loadOptions(this, e), e.smooth !== void 0 && (this.smooth = e.smooth);
+		})), this.particles.load(e.particles), this.style = R(this.style, e.style), this._engine.loadOptions(this, e), e.smooth !== void 0 && (this.smooth = e.smooth);
 		let i = this._engine.interactors.get(this._container);
 		if (i) for (let t of i) t.loadOptions && t.loadOptions(this, e);
 		if (e.responsive !== void 0) for (let t of e.responsive) {
-			let e = new Rt();
+			let e = new zt();
 			e.load(t), this.responsive.push(e);
 		}
 		if (this.responsive.sort((e, t) => e.maxWidth - t.maxWidth), e.themes !== void 0) for (let t of e.themes) {
 			let e = this.themes.find((e) => e.name === t.name);
 			if (e) e.load(t);
 			else {
-				let e = new Bt();
+				let e = new Vt();
 				e.load(t), this.themes.push(e);
 			}
 		}
-		this.defaultThemes.dark = this._findDefaultTheme(q.dark)?.name, this.defaultThemes.light = this._findDefaultTheme(q.light)?.name;
+		this.defaultThemes.dark = this._findDefaultTheme(K.dark)?.name, this.defaultThemes.light = this._findDefaultTheme(K.light)?.name;
 	}
 	setResponsive(e, t, n) {
 		this.load(n);
-		let r = this.responsive.find((n) => n.mode === Lt.screen && screen ? n.maxWidth > screen.availWidth : n.maxWidth * t > e);
+		let r = this.responsive.find((n) => n.mode === Rt.screen && screen ? n.maxWidth > screen.availWidth : n.maxWidth * t > e);
 		return this.load(r?.options), r?.maxWidth;
 	}
 	setTheme(e) {
@@ -1657,17 +1657,17 @@ var On = class {
 			let t = this.themes.find((t) => t.name === e);
 			t && this.load(t.options);
 		} else {
-			let e = Ee("(prefers-color-scheme: dark)")?.matches, t = this._findDefaultTheme(e ? q.dark : q.light);
+			let e = De("(prefers-color-scheme: dark)")?.matches, t = this._findDefaultTheme(e ? K.dark : K.light);
 			t && this.load(t.options);
 		}
 	}
-}, kn;
+}, An;
 (function(e) {
 	e.external = "external", e.particles = "particles";
-})(kn ||= {});
+})(An ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Utils/InteractionManager.js
-var An = class {
+var jn = class {
 	constructor(e, t) {
 		this.container = t, this._engine = e, this._interactors = [], this._externalInteractors = [], this._particleInteractors = [];
 	}
@@ -1681,10 +1681,10 @@ var An = class {
 		this._interactors = await this._engine.getInteractors(this.container, !0), this._externalInteractors = [], this._particleInteractors = [];
 		for (let e of this._interactors) {
 			switch (e.type) {
-				case kn.external:
+				case An.external:
 					this._externalInteractors.push(e);
 					break;
-				case kn.particles:
+				case An.particles:
 					this._particleInteractors.push(e);
 					break;
 			}
@@ -1699,54 +1699,54 @@ var An = class {
 		for (let t of this._externalInteractors) t.isEnabled() && t.reset(e);
 		for (let t of this._particleInteractors) t.isEnabled(e) && t.reset(e);
 	}
-}, Y;
+}, J;
 (function(e) {
 	e.normal = "normal", e.inside = "inside", e.outside = "outside";
-})(Y ||= {});
+})(J ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Particle.js
-function jn(e, t, n, r) {
-	let i = t.options[e];
-	if (i) return z({
-		close: t.close,
-		fill: t.fill
-	}, B(i, n, r));
-}
 function Mn(e, t, n, r) {
 	let i = t.options[e];
-	if (i) return z({
+	if (i) return R({
 		close: t.close,
 		fill: t.fill
-	}, B(i, n, r));
+	}, z(i, n, r));
 }
-function Nn(e) {
-	if (!ke(e.outMode, e.checkModes)) return;
+function Nn(e, t, n, r) {
+	let i = t.options[e];
+	if (i) return R({
+		close: t.close,
+		fill: t.fill
+	}, z(i, n, r));
+}
+function Pn(e) {
+	if (!Ae(e.outMode, e.checkModes)) return;
 	let t = e.radius * 2;
 	e.coord > e.maxCoord - t ? e.setCb(-e.radius) : e.coord < t && e.setCb(e.radius);
 }
-var Pn = class {
+var Fn = class {
 	constructor(e, t) {
 		this.container = t, this._calcPosition = (e, t, n, r = 0) => {
 			for (let r of e.plugins.values()) {
 				let e = r.particlePosition === void 0 ? void 0 : r.particlePosition(t, this);
-				if (e) return ie.create(e.x, e.y, n);
+				if (e) return ae.create(e.x, e.y, n);
 			}
-			let i = e.canvas.size, a = he({
+			let i = e.canvas.size, a = ge({
 				size: i,
 				position: t
-			}), o = ie.create(a.x, a.y, n), s = this.getRadius(), c = this.options.move.outModes, l = (t) => {
-				Nn({
+			}), o = ae.create(a.x, a.y, n), s = this.getRadius(), c = this.options.move.outModes, l = (t) => {
+				Pn({
 					outMode: t,
-					checkModes: [J.bounce],
+					checkModes: [q.bounce],
 					coord: o.x,
 					maxCoord: e.canvas.size.width,
 					setCb: (e) => o.x += e,
 					radius: s
 				});
 			}, u = (t) => {
-				Nn({
+				Pn({
 					outMode: t,
-					checkModes: [J.bounce],
+					checkModes: [q.bounce],
 					coord: o.y,
 					maxCoord: e.canvas.size.height,
 					setCb: (e) => o.y += e,
@@ -1755,13 +1755,13 @@ var Pn = class {
 			};
 			return l(c.left ?? c.default), l(c.right ?? c.default), u(c.top ?? c.default), u(c.bottom ?? c.default), this._checkOverlap(o, r) ? this._calcPosition(e, void 0, n, r + 1) : o;
 		}, this._calculateVelocity = () => {
-			let e = me(this.direction).copy(), t = this.options.move;
-			if (t.direction === C.inside || t.direction === C.outside) return e;
-			let n = fe(N(t.angle.value)), r = fe(N(t.angle.offset)), i = {
+			let e = he(this.direction).copy(), t = this.options.move;
+			if (t.direction === S.inside || t.direction === S.outside) return e;
+			let n = pe(M(t.angle.value)), r = pe(M(t.angle.offset)), i = {
 				left: r - n * p,
 				right: r + n * p
 			};
-			return t.straight || (e.angle += M(P(i.left, i.right))), t.random && typeof t.speed == "number" && (e.length *= A()), e;
+			return t.straight || (e.angle += j(N(i.left, i.right))), t.random && typeof t.speed == "number" && (e.length *= k()), e;
 		}, this._checkOverlap = (e, t = 0) => {
 			let n = this.options.collisions, r = this.getRadius();
 			if (!n.enable) return !1;
@@ -1769,28 +1769,28 @@ var Pn = class {
 			if (i.enable) return !1;
 			let a = i.retries;
 			if (a >= 0 && t > a) throw Error(`${f} particle is overlapping and can't be placed`);
-			return !!this.container.particles.find((t) => I(e, t.position) < r + t.getRadius());
+			return !!this.container.particles.find((t) => F(e, t.position) < r + t.getRadius());
 		}, this._getRollColor = (e) => {
 			if (!e || !this.roll || !this.backColor && !this.roll.alter) return e;
 			let t = this.roll.horizontal && this.roll.vertical ? 2 : 1, n = this.roll.horizontal ? Math.PI * p : 0;
-			return Math.floor(((this.roll.angle ?? 0) + n) / (Math.PI / t)) % 2 ? this.backColor ? this.backColor : this.roll.alter ? _t(e, this.roll.alter.type, this.roll.alter.value) : e : e;
+			return Math.floor(((this.roll.angle ?? 0) + n) / (Math.PI / t)) % 2 ? this.backColor ? this.backColor : this.roll.alter ? vt(e, this.roll.alter.type, this.roll.alter.value) : e : e;
 		}, this._initPosition = (e) => {
-			let t = this.container, n = N(this.options.zIndex.value);
-			this.position = this._calcPosition(t, e, j(n, 0, t.zLayers)), this.initialPosition = this.position.copy();
+			let t = this.container, n = M(this.options.zIndex.value);
+			this.position = this._calcPosition(t, e, A(n, 0, t.zLayers)), this.initialPosition = this.position.copy();
 			let r = t.canvas.size;
 			switch (this.moveCenter = {
-				...Re(this.options.move.center, r),
+				...ze(this.options.move.center, r),
 				radius: this.options.move.center.radius ?? 0,
-				mode: this.options.move.center.mode ?? ye.percent
-			}, this.direction = pe(this.options.move.direction, this.position, this.moveCenter), this.options.move.direction) {
-				case C.inside:
-					this.outType = Y.inside;
+				mode: this.options.move.center.mode ?? be.percent
+			}, this.direction = me(this.options.move.direction, this.position, this.moveCenter), this.options.move.direction) {
+				case S.inside:
+					this.outType = J.inside;
 					break;
-				case C.outside:
-					this.outType = Y.outside;
+				case S.outside:
+					this.outType = J.outside;
 					break;
 			}
-			this.offset = k.origin;
+			this.offset = O.origin;
 		}, this._engine = e;
 	}
 	destroy(e) {
@@ -1800,7 +1800,7 @@ var Pn = class {
 		t.shapeDrawers.get(this.shape)?.particleDestroy?.(this);
 		for (let n of t.plugins.values()) n.particleDestroyed?.(this, e);
 		for (let n of t.particles.updaters) n.particleDestroyed?.(this, e);
-		n?.reset(this), this._engine.dispatchEvent(G.particleDestroyed, {
+		n?.reset(this), this._engine.dispatchEvent(W.particleDestroyed, {
 			container: this.container,
 			data: { particle: this }
 		});
@@ -1811,7 +1811,7 @@ var Pn = class {
 		n.drawParticle(this, e);
 	}
 	getFillColor() {
-		return this._getRollColor(this.bubble.color ?? nt(this.color));
+		return this._getRollColor(this.bubble.color ?? rt(this.color));
 	}
 	getMass() {
 		return this.getRadius() ** 2 * Math.PI * p;
@@ -1827,52 +1827,52 @@ var Pn = class {
 		return this.bubble.radius ?? this.size.value;
 	}
 	getStrokeColor() {
-		return this._getRollColor(this.bubble.color ?? nt(this.strokeColor));
+		return this._getRollColor(this.bubble.color ?? rt(this.strokeColor));
 	}
 	init(e, t, n, r) {
 		let i = this.container, a = this._engine;
-		this.id = e, this.group = r, this.effectClose = !0, this.effectFill = !0, this.shapeClose = !0, this.shapeFill = !0, this.pathRotation = !1, this.lastPathTime = 0, this.destroyed = !1, this.unbreakable = !1, this.isRotating = !1, this.rotation = 0, this.misplaced = !1, this.retina = { maxDistance: {} }, this.outType = Y.normal, this.ignoresResizeRatio = !0;
-		let o = i.retina.pixelRatio, s = i.actualOptions, c = Dn(this._engine, i, s.particles), { reduceDuplicates: l } = c, u = c.effect.type, d = c.shape.type;
-		this.effect = B(u, this.id, l), this.shape = B(d, this.id, l);
+		this.id = e, this.group = r, this.effectClose = !0, this.effectFill = !0, this.shapeClose = !0, this.shapeFill = !0, this.pathRotation = !1, this.lastPathTime = 0, this.destroyed = !1, this.unbreakable = !1, this.isRotating = !1, this.rotation = 0, this.misplaced = !1, this.retina = { maxDistance: {} }, this.outType = J.normal, this.ignoresResizeRatio = !0;
+		let o = i.retina.pixelRatio, s = i.actualOptions, c = On(this._engine, i, s.particles), { reduceDuplicates: l } = c, u = c.effect.type, d = c.shape.type;
+		this.effect = z(u, this.id, l), this.shape = z(d, this.id, l);
 		let f = c.effect, p = c.shape;
 		if (n) {
 			if (n.effect?.type) {
-				let e = n.effect.type, t = B(e, this.id, l);
+				let e = n.effect.type, t = z(e, this.id, l);
 				t && (this.effect = t, f.load(n.effect));
 			}
 			if (n.shape?.type) {
-				let e = n.shape.type, t = B(e, this.id, l);
+				let e = n.shape.type, t = z(e, this.id, l);
 				t && (this.shape = t, p.load(n.shape));
 			}
 		}
 		if (this.effect === "random") {
 			let e = [...this.container.effectDrawers.keys()];
-			this.effect = e[Math.floor(A() * e.length)];
+			this.effect = e[Math.floor(k() * e.length)];
 		}
 		if (this.shape === "random") {
 			let e = [...this.container.shapeDrawers.keys()];
-			this.shape = e[Math.floor(A() * e.length)];
+			this.shape = e[Math.floor(k() * e.length)];
 		}
-		this.effectData = jn(this.effect, f, this.id, l), this.shapeData = Mn(this.shape, p, this.id, l), c.load(n);
+		this.effectData = Mn(this.effect, f, this.id, l), this.shapeData = Nn(this.shape, p, this.id, l), c.load(n);
 		let h = this.effectData;
 		h && c.load(h.particles);
 		let g = this.shapeData;
 		g && c.load(g.particles);
-		let _ = new Ft(a, i);
+		let _ = new It(a, i);
 		_.load(i.actualOptions.interactivity), _.load(c.interactivity), this.interactivity = _, this.effectFill = h?.fill ?? c.effect.fill, this.effectClose = h?.close ?? c.effect.close, this.shapeFill = g?.fill ?? c.shape.fill, this.shapeClose = g?.close ?? c.shape.close, this.options = c;
 		let v = this.options.move.path;
-		this.pathDelay = N(v.delay.value) * m, v.generator && (this.pathGenerator = this._engine.getPathGenerator(v.generator), this.pathGenerator && i.addPath(v.generator, this.pathGenerator) && this.pathGenerator.init(i)), i.retina.initParticle(this), this.size = Ie(this.options.size, o), this.bubble = { inRange: !1 }, this.slow = {
+		this.pathDelay = M(v.delay.value) * m, v.generator && (this.pathGenerator = this._engine.getPathGenerator(v.generator), this.pathGenerator && i.addPath(v.generator, this.pathGenerator) && this.pathGenerator.init(i)), i.retina.initParticle(this), this.size = Le(this.options.size, o), this.bubble = { inRange: !1 }, this.slow = {
 			inRange: !1,
 			factor: 1
-		}, this._initPosition(t), this.initialVelocity = this._calculateVelocity(), this.velocity = this.initialVelocity.copy(), this.moveDecay = 1 - N(this.options.move.decay);
+		}, this._initPosition(t), this.initialVelocity = this._calculateVelocity(), this.velocity = this.initialVelocity.copy(), this.moveDecay = 1 - M(this.options.move.decay);
 		let y = i.particles;
 		y.setLastZIndex(this.position.z), this.zIndexFactor = this.position.z / i.zLayers, this.sides = 24;
 		let b = i.effectDrawers.get(this.effect);
 		b || (b = this._engine.getEffectDrawer(this.effect), b && i.effectDrawers.set(this.effect, b)), b?.loadEffect && b.loadEffect(this);
 		let x = i.shapeDrawers.get(this.shape);
 		x || (x = this._engine.getShapeDrawer(this.shape), x && i.shapeDrawers.set(this.shape, x)), x?.loadShape && x.loadShape(this);
-		let S = x?.getSidesCount;
-		S && (this.sides = S(this)), this.spawning = !1, this.shadowColor = V(this._engine, this.options.shadow.color);
+		let ee = x?.getSidesCount;
+		ee && (this.sides = ee(this)), this.spawning = !1, this.shadowColor = B(this._engine, this.options.shadow.color);
 		for (let e of y.updaters) e.init(this);
 		for (let e of y.movers) e.init?.(this);
 		b?.particleInit?.(i, this), x?.particleInit?.(i, this);
@@ -1888,45 +1888,45 @@ var Pn = class {
 	reset() {
 		for (let e of this.container.particles.updaters) e.reset?.(this);
 	}
-}, Fn = class {
+}, In = class {
 	constructor(e, t) {
 		this.position = e, this.particle = t;
 	}
-}, In;
+}, Ln;
 (function(e) {
 	e.circle = "circle", e.rectangle = "rectangle";
-})(In ||= {});
+})(Ln ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Utils/Ranges.js
-var Ln = class {
+var Rn = class {
 	constructor(e, t, n) {
 		this.position = {
 			x: e,
 			y: t
 		}, this.type = n;
 	}
-}, Rn = class e extends Ln {
+}, zn = class e extends Rn {
 	constructor(e, t, n) {
-		super(e, t, In.circle), this.radius = n;
+		super(e, t, Ln.circle), this.radius = n;
 	}
 	contains(e) {
-		return I(e, this.position) <= this.radius;
+		return F(e, this.position) <= this.radius;
 	}
 	intersects(t) {
 		let n = this.position, r = t.position, i = {
 			x: Math.abs(r.x - n.x),
 			y: Math.abs(r.y - n.y)
 		}, a = this.radius;
-		if (t instanceof e || t.type === In.circle) return a + t.radius > Math.sqrt(i.x ** 2 + i.y ** 2);
-		if (t instanceof zn || t.type === In.rectangle) {
+		if (t instanceof e || t.type === Ln.circle) return a + t.radius > Math.sqrt(i.x ** 2 + i.y ** 2);
+		if (t instanceof Bn || t.type === Ln.rectangle) {
 			let { width: e, height: n } = t.size;
 			return (i.x - e) ** 2 + (i.y - n) ** 2 <= a ** 2 || i.x <= a + e && i.y <= a + n || i.x <= e || i.y <= n;
 		}
 		return !1;
 	}
-}, zn = class e extends Ln {
+}, Bn = class e extends Rn {
 	constructor(e, t, n, r) {
-		super(e, t, In.rectangle), this.size = {
+		super(e, t, Ln.rectangle), this.size = {
 			height: r,
 			width: n
 		};
@@ -1936,20 +1936,20 @@ var Ln = class {
 		return e.x >= r.x && e.x <= r.x + t && e.y >= r.y && e.y <= r.y + n;
 	}
 	intersects(t) {
-		if (t instanceof Rn) return t.intersects(this);
+		if (t instanceof zn) return t.intersects(this);
 		let n = this.size.width, r = this.size.height, i = this.position, a = t.position, o = t instanceof e ? t.size : {
 			width: 0,
 			height: 0
 		}, s = o.width, c = o.height;
 		return a.x < i.x + n && a.x + s > i.x && a.y < i.y + r && a.y + c > i.y;
 	}
-}, Bn = class e {
+}, Vn = class e {
 	constructor(t, n) {
 		this.rectangle = t, this.capacity = n, this._subdivide = () => {
 			let { x: t, y: n } = this.rectangle.position, { width: r, height: i } = this.rectangle.size, { capacity: a } = this;
 			for (let o = 0; o < 4; o++) {
 				let s = o % 2;
-				this._subs.push(new e(new zn(t + r * p * s, n + i * p * (Math.round(o * p) - s), r * p, i * p), a));
+				this._subs.push(new e(new Bn(t + r * p * s, n + i * p * (Math.round(o * p) - s), r * p, i * p), a));
 			}
 			this._divided = !0;
 		}, this._points = [], this._divided = !1, this._subs = [];
@@ -1960,20 +1960,20 @@ var Ln = class {
 	query(e, t) {
 		let n = [];
 		if (!e.intersects(this.rectangle)) return [];
-		for (let r of this._points) !e.contains(r.position) && I(e.position, r.position) > r.particle.getRadius() && (!t || t(r.particle)) || n.push(r.particle);
+		for (let r of this._points) !e.contains(r.position) && F(e.position, r.position) > r.particle.getRadius() && (!t || t(r.particle)) || n.push(r.particle);
 		if (this._divided) for (let r of this._subs) n.push(...r.query(e, t));
 		return n;
 	}
 	queryCircle(e, t, n) {
-		return this.query(new Rn(e.x, e.y, t), n);
+		return this.query(new zn(e.x, e.y, t), n);
 	}
 	queryRectangle(e, t, n) {
-		return this.query(new zn(e.x, e.y, t.width, t.height), n);
+		return this.query(new Bn(e.x, e.y, t.width, t.height), n);
 	}
-}, Vn = (e) => {
+}, Hn = (e) => {
 	let { height: t, width: n } = e;
-	return new zn(te * n, te * t, ne * n, ne * t);
-}, Hn = class {
+	return new Bn(ne * n, ne * t, re * n, re * t);
+}, Un = class {
 	constructor(e, t) {
 		this._addToPool = (...e) => {
 			this._pool.push(...e);
@@ -1993,43 +1993,43 @@ var Ln = class {
 		}, this._pushParticle = (e, t, n, r) => {
 			try {
 				let i = this._pool.pop();
-				i ||= new Pn(this._engine, this._container), i.init(this._nextId, e, t, n);
+				i ||= new Fn(this._engine, this._container), i.init(this._nextId, e, t, n);
 				let a = !0;
-				return r && (a = r(i)), a ? (this._array.push(i), this._zArray.push(i), this._nextId++, this._engine.dispatchEvent(G.particleAdded, {
+				return r && (a = r(i)), a ? (this._array.push(i), this._zArray.push(i), this._nextId++, this._engine.dispatchEvent(W.particleAdded, {
 					container: this._container,
 					data: { particle: i }
 				}), i) : void 0;
 			} catch (e) {
-				Se().warning(`${f} adding particle: ${e}`);
+				Ce().warning(`${f} adding particle: ${e}`);
 			}
 		}, this._removeParticle = (e, t, n) => {
 			let r = this._array[e];
 			if (!r || r.group !== t) return !1;
 			let i = this._zArray.indexOf(r);
-			return this._array.splice(e, 1), this._zArray.splice(i, 1), r.destroy(n), this._engine.dispatchEvent(G.particleRemoved, {
+			return this._array.splice(e, 1), this._zArray.splice(i, 1), r.destroy(n), this._engine.dispatchEvent(W.particleRemoved, {
 				container: this._container,
 				data: { particle: r }
 			}), this._addToPool(r), !0;
-		}, this._engine = e, this._container = t, this._nextId = 0, this._array = [], this._zArray = [], this._pool = [], this._limit = 0, this._groupLimits = /* @__PURE__ */ new Map(), this._needsSort = !1, this._lastZIndex = 0, this._interactionManager = new An(e, t), this._pluginsInitialized = !1;
+		}, this._engine = e, this._container = t, this._nextId = 0, this._array = [], this._zArray = [], this._pool = [], this._limit = 0, this._groupLimits = /* @__PURE__ */ new Map(), this._needsSort = !1, this._lastZIndex = 0, this._interactionManager = new jn(e, t), this._pluginsInitialized = !1;
 		let n = t.canvas.size;
-		this.quadTree = new Bn(Vn(n), 4), this.movers = [], this.updaters = [];
+		this.quadTree = new Vn(Hn(n), 4), this.movers = [], this.updaters = [];
 	}
 	get count() {
 		return this._array.length;
 	}
 	addManualParticles() {
 		let e = this._container;
-		e.actualOptions.manualParticles.forEach((t) => this.addParticle(t.position ? Re(t.position, e.canvas.size) : void 0, t.options));
+		e.actualOptions.manualParticles.forEach((t) => this.addParticle(t.position ? ze(t.position, e.canvas.size) : void 0, t.options));
 	}
 	addParticle(e, t, n, r) {
 		let i = this._container.actualOptions.particles.number.limit.mode, a = n === void 0 ? this._limit : this._groupLimits.get(n) ?? this._limit, o = this.count;
 		if (a > 0) switch (i) {
-			case gn.delete: {
+			case _n.delete: {
 				let e = o + 1 - a;
 				e > 0 && this.removeQuantity(e);
 				break;
 			}
-			case gn.wait:
+			case _n.wait:
 				if (o >= a) return;
 				break;
 		}
@@ -2112,7 +2112,7 @@ var Ln = class {
 	}
 	update(e) {
 		let t = this._container, n = /* @__PURE__ */ new Set();
-		this.quadTree = new Bn(Vn(t.canvas.size), 4);
+		this.quadTree = new Vn(Hn(t.canvas.size), 4);
 		for (let e of t.pathGenerators.values()) e.update();
 		for (let n of t.plugins.values()) n.update?.(e);
 		let r = this._resizeFactor;
@@ -2127,12 +2127,12 @@ var Ln = class {
 				n.add(t);
 				continue;
 			}
-			this.quadTree.insert(new Fn(t.getPosition(), t));
+			this.quadTree.insert(new In(t.getPosition(), t));
 		}
 		if (n.size) {
 			let e = (e) => !n.has(e);
 			this._array = this.filter(e), this._zArray = this._zArray.filter(e);
-			for (let e of n) this._engine.dispatchEvent(G.particleRemoved, {
+			for (let e of n) this._engine.dispatchEvent(W.particleRemoved, {
 				container: this._container,
 				data: { particle: e }
 			});
@@ -2148,47 +2148,47 @@ var Ln = class {
 			e.sort((e, t) => t.position.z - e.position.z || e.id - t.id), this._lastZIndex = e[e.length - 1].position.z, this._needsSort = !1;
 		}
 	}
-}, Un = class {
+}, Wn = class {
 	constructor(e) {
 		this.container = e, this.pixelRatio = 1, this.reduceFactor = 1;
 	}
 	init() {
 		let e = this.container, t = e.actualOptions;
-		this.pixelRatio = !t.detectRetina || we() ? 1 : devicePixelRatio, this.reduceFactor = 1;
+		this.pixelRatio = !t.detectRetina || Te() ? 1 : devicePixelRatio, this.reduceFactor = 1;
 		let n = this.pixelRatio, r = e.canvas;
 		if (r.element) {
 			let e = r.element;
 			r.size.width = e.offsetWidth * n, r.size.height = e.offsetHeight * n;
 		}
 		let i = t.particles, a = i.move;
-		this.maxSpeed = N(a.gravity.maxSpeed) * n, this.sizeAnimationSpeed = N(i.size.animation.speed) * n;
+		this.maxSpeed = M(a.gravity.maxSpeed) * n, this.sizeAnimationSpeed = M(i.size.animation.speed) * n;
 	}
 	initParticle(e) {
 		let t = e.options, n = this.pixelRatio, r = t.move, i = r.distance, a = e.retina;
-		a.moveDrift = N(r.drift) * n, a.moveSpeed = N(r.speed) * n, a.sizeAnimationSpeed = N(t.size.animation.speed) * n;
+		a.moveDrift = M(r.drift) * n, a.moveSpeed = M(r.speed) * n, a.sizeAnimationSpeed = M(t.size.animation.speed) * n;
 		let o = a.maxDistance;
-		o.horizontal = i.horizontal === void 0 ? void 0 : i.horizontal * n, o.vertical = i.vertical === void 0 ? void 0 : i.vertical * n, a.maxSpeed = N(r.gravity.maxSpeed) * n;
+		o.horizontal = i.horizontal === void 0 ? void 0 : i.horizontal * n, o.vertical = i.vertical === void 0 ? void 0 : i.vertical * n, a.maxSpeed = M(r.gravity.maxSpeed) * n;
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Container.js
-function X(e) {
+function Y(e) {
 	return e && !e.destroyed;
 }
-function Wn(e, t = 60, n = !1) {
+function Gn(e, t = 60, n = !1) {
 	return {
 		value: e,
 		factor: n ? 60 / t : 60 * e / m
 	};
 }
-function Gn(e, t, ...n) {
-	let r = new On(e, t);
-	return En(r, ...n), r;
+function Kn(e, t, ...n) {
+	let r = new kn(e, t);
+	return Dn(r, ...n), r;
 }
-var Kn = class {
+var qn = class {
 	constructor(e, t, n) {
 		this._intersectionManager = (e) => {
-			if (!(!X(this) || !this.actualOptions.pauseOnOutsideViewport)) for (let t of e) t.target === this.interactivity.element && (t.isIntersecting ? this.play() : this.pause());
+			if (!(!Y(this) || !this.actualOptions.pauseOnOutsideViewport)) for (let t of e) t.target === this.interactivity.element && (t.isIntersecting ? this.play() : this.pause());
 		}, this._nextFrame = (e) => {
 			try {
 				if (!this._smooth && this._lastFrameTime !== void 0 && e < this._lastFrameTime + 1e3 / this.fpsLimit) {
@@ -2196,7 +2196,7 @@ var Kn = class {
 					return;
 				}
 				this._lastFrameTime ??= e;
-				let t = Wn(e - this._lastFrameTime, this.fpsLimit, this._smooth);
+				let t = Gn(e - this._lastFrameTime, this.fpsLimit, this._smooth);
 				if (this.addLifeTime(t.value), this._lastFrameTime = e, t.value > 1e3) {
 					this.draw(!1);
 					return;
@@ -2207,15 +2207,15 @@ var Kn = class {
 				}
 				this.animationStatus && this.draw(!1);
 			} catch (e) {
-				Se().error(`${f} in animation loop`, e);
+				Ce().error(`${f} in animation loop`, e);
 			}
-		}, this._engine = e, this.id = Symbol(t), this.fpsLimit = 120, this._smooth = !1, this._delay = 0, this._duration = 0, this._lifeTime = 0, this._firstStart = !0, this.started = !1, this.destroyed = !1, this._paused = !0, this._lastFrameTime = 0, this.zLayers = 100, this.pageHidden = !1, this._clickHandlers = /* @__PURE__ */ new Map(), this._sourceOptions = n, this._initialSourceOptions = n, this.retina = new Un(this), this.canvas = new bt(this, this._engine), this.particles = new Hn(this._engine, this), this.pathGenerators = /* @__PURE__ */ new Map(), this.interactivity = { mouse: {
+		}, this._engine = e, this.id = Symbol(t), this.fpsLimit = 120, this._smooth = !1, this._delay = 0, this._duration = 0, this._lifeTime = 0, this._firstStart = !0, this.started = !1, this.destroyed = !1, this._paused = !0, this._lastFrameTime = 0, this.zLayers = 100, this.pageHidden = !1, this._clickHandlers = /* @__PURE__ */ new Map(), this._sourceOptions = n, this._initialSourceOptions = n, this.retina = new Wn(this), this.canvas = new xt(this, this._engine), this.particles = new Un(this._engine, this), this.pathGenerators = /* @__PURE__ */ new Map(), this.interactivity = { mouse: {
 			clicking: !1,
 			inside: !1
-		} }, this.plugins = /* @__PURE__ */ new Map(), this.effectDrawers = /* @__PURE__ */ new Map(), this.shapeDrawers = /* @__PURE__ */ new Map(), this._options = Gn(this._engine, this), this.actualOptions = Gn(this._engine, this), this._eventListeners = new St(this), this._intersectionObserver = De((e) => this._intersectionManager(e)), this._engine.dispatchEvent(G.containerBuilt, { container: this });
+		} }, this.plugins = /* @__PURE__ */ new Map(), this.effectDrawers = /* @__PURE__ */ new Map(), this.shapeDrawers = /* @__PURE__ */ new Map(), this._options = Kn(this._engine, this), this.actualOptions = Kn(this._engine, this), this._eventListeners = new Ct(this), this._intersectionObserver = Oe((e) => this._intersectionManager(e)), this._engine.dispatchEvent(W.containerBuilt, { container: this });
 	}
 	get animationStatus() {
-		return !this._paused && !this.pageHidden && X(this);
+		return !this._paused && !this.pageHidden && Y(this);
 	}
 	get options() {
 		return this._options;
@@ -2224,29 +2224,29 @@ var Kn = class {
 		return this._sourceOptions;
 	}
 	addClickHandler(e) {
-		if (!X(this)) return;
+		if (!Y(this)) return;
 		let t = this.interactivity.element;
 		if (!t) return;
 		let n = (t, n, r) => {
-			if (!X(this)) return;
+			if (!Y(this)) return;
 			let i = this.retina.pixelRatio, a = {
 				x: n.x * i,
 				y: n.y * i
 			};
 			e(t, this.particles.quadTree.queryCircle(a, r * i));
 		}, r = (e) => {
-			if (!X(this)) return;
+			if (!Y(this)) return;
 			let t = e;
 			n(e, {
 				x: t.offsetX || t.clientX,
 				y: t.offsetY || t.clientY
 			}, 1);
 		}, i = () => {
-			X(this) && (c = !0, l = !1);
+			Y(this) && (c = !0, l = !1);
 		}, a = () => {
-			X(this) && (l = !0);
+			Y(this) && (l = !0);
 		}, o = (e) => {
-			if (X(this)) {
+			if (Y(this)) {
 				if (c && !l) {
 					let t = e, r = t.touches[t.touches.length - 1];
 					if (!r && (r = t.changedTouches[t.changedTouches.length - 1], !r)) return;
@@ -2259,7 +2259,7 @@ var Kn = class {
 				c = !1, l = !1;
 			}
 		}, s = () => {
-			X(this) && (c = !1, l = !1);
+			Y(this) && (c = !1, l = !1);
 		}, c = !1, l = !1;
 		this._clickHandlers.set("click", r), this._clickHandlers.set("touchstart", i), this._clickHandlers.set("touchmove", a), this._clickHandlers.set("touchend", o), this._clickHandlers.set("touchcancel", s);
 		for (let [e, n] of this._clickHandlers) t.addEventListener(e, n);
@@ -2268,19 +2268,19 @@ var Kn = class {
 		this._lifeTime += e;
 	}
 	addPath(e, t, n = !1) {
-		return !X(this) || !n && this.pathGenerators.has(e) ? !1 : (this.pathGenerators.set(e, t), !0);
+		return !Y(this) || !n && this.pathGenerators.has(e) ? !1 : (this.pathGenerators.set(e, t), !0);
 	}
 	alive() {
 		return !this._duration || this._lifeTime <= this._duration;
 	}
 	clearClickHandlers() {
-		if (X(this)) {
+		if (Y(this)) {
 			for (let [e, t] of this._clickHandlers) this.interactivity.element?.removeEventListener(e, t);
 			this._clickHandlers.clear();
 		}
 	}
 	destroy(e = !0) {
-		if (X(this)) {
+		if (Y(this)) {
 			this.stop(), this.clearClickHandlers(), this.particles.destroy(), this.canvas.destroy();
 			for (let e of this.effectDrawers.values()) e.destroy?.(this);
 			for (let e of this.shapeDrawers.values()) e.destroy?.(this);
@@ -2290,15 +2290,15 @@ var Kn = class {
 				let e = this._engine.items, t = e.findIndex((e) => e === this);
 				t >= 0 && e.splice(t, 1);
 			}
-			this._engine.dispatchEvent(G.containerDestroyed, { container: this });
+			this._engine.dispatchEvent(W.containerDestroyed, { container: this });
 		}
 	}
 	draw(e) {
-		if (!X(this)) return;
+		if (!Y(this)) return;
 		let t = e, n = (e) => {
 			t &&= (this._lastFrameTime = void 0, !1), this._nextFrame(e);
 		};
-		this._drawAnimationFrame = se((e) => n(e));
+		this._drawAnimationFrame = ce((e) => n(e));
 	}
 	async export(e, t = {}) {
 		for (let n of this.plugins.values()) {
@@ -2306,16 +2306,16 @@ var Kn = class {
 			let r = await n.export(e, t);
 			if (r.supported) return r.blob;
 		}
-		Se().error(`${f} - Export plugin with type ${e} not found`);
+		Ce().error(`${f} - Export plugin with type ${e} not found`);
 	}
 	handleClickMode(e) {
-		if (X(this)) {
+		if (Y(this)) {
 			this.particles.handleClickMode(e);
 			for (let t of this.plugins.values()) t.handleClickMode?.(e);
 		}
 	}
 	async init() {
-		if (!X(this)) return;
+		if (!Y(this)) return;
 		let e = this._engine.getSupportedEffects();
 		for (let t of e) {
 			let e = this._engine.getEffectDrawer(t);
@@ -2326,60 +2326,60 @@ var Kn = class {
 			let t = this._engine.getShapeDrawer(e);
 			t && this.shapeDrawers.set(e, t);
 		}
-		await this.particles.initPlugins(), this._options = Gn(this._engine, this, this._initialSourceOptions, this.sourceOptions), this.actualOptions = Gn(this._engine, this, this._options);
+		await this.particles.initPlugins(), this._options = Kn(this._engine, this, this._initialSourceOptions, this.sourceOptions), this.actualOptions = Kn(this._engine, this, this._options);
 		let n = await this._engine.getAvailablePlugins(this);
 		for (let [e, t] of n) this.plugins.set(e, t);
 		this.retina.init(), await this.canvas.init(), this.updateActualOptions(), this.canvas.initBackground(), this.canvas.resize();
 		let { zLayers: r, duration: i, delay: a, fpsLimit: o, smooth: s } = this.actualOptions;
-		this.zLayers = r, this._duration = N(i) * m, this._delay = N(a) * m, this._lifeTime = 0, this.fpsLimit = o > 0 ? o : 120, this._smooth = s;
+		this.zLayers = r, this._duration = M(i) * m, this._delay = M(a) * m, this._lifeTime = 0, this.fpsLimit = o > 0 ? o : 120, this._smooth = s;
 		for (let e of this.effectDrawers.values()) await e.init?.(this);
 		for (let e of this.shapeDrawers.values()) await e.init?.(this);
 		for (let e of this.plugins.values()) await e.init?.();
-		this._engine.dispatchEvent(G.containerInit, { container: this }), await this.particles.init(), this.particles.setDensity();
+		this._engine.dispatchEvent(W.containerInit, { container: this }), await this.particles.init(), this.particles.setDensity();
 		for (let e of this.plugins.values()) e.particlesSetup?.();
-		this._engine.dispatchEvent(G.particlesSetup, { container: this });
+		this._engine.dispatchEvent(W.particlesSetup, { container: this });
 	}
 	async loadTheme(e) {
-		X(this) && (this._currentTheme = e, await this.refresh());
+		Y(this) && (this._currentTheme = e, await this.refresh());
 	}
 	pause() {
-		if (X(this) && (this._drawAnimationFrame !== void 0 && (ce(this._drawAnimationFrame), delete this._drawAnimationFrame), !this._paused)) {
+		if (Y(this) && (this._drawAnimationFrame !== void 0 && (le(this._drawAnimationFrame), delete this._drawAnimationFrame), !this._paused)) {
 			for (let e of this.plugins.values()) e.pause?.();
-			this.pageHidden || (this._paused = !0), this._engine.dispatchEvent(G.containerPaused, { container: this });
+			this.pageHidden || (this._paused = !0), this._engine.dispatchEvent(W.containerPaused, { container: this });
 		}
 	}
 	play(e) {
-		if (!X(this)) return;
+		if (!Y(this)) return;
 		let t = this._paused || e;
 		if (this._firstStart && !this.actualOptions.autoPlay) {
 			this._firstStart = !1;
 			return;
 		}
 		if (this._paused &&= !1, t) for (let e of this.plugins.values()) e.play && e.play();
-		this._engine.dispatchEvent(G.containerPlay, { container: this }), this.draw(t ?? !1);
+		this._engine.dispatchEvent(W.containerPlay, { container: this }), this.draw(t ?? !1);
 	}
 	async refresh() {
-		if (X(this)) return this.stop(), this.start();
+		if (Y(this)) return this.stop(), this.start();
 	}
 	async reset(e) {
-		if (X(this)) return this._initialSourceOptions = e, this._sourceOptions = e, this._options = Gn(this._engine, this, this._initialSourceOptions, this.sourceOptions), this.actualOptions = Gn(this._engine, this, this._options), this.refresh();
+		if (Y(this)) return this._initialSourceOptions = e, this._sourceOptions = e, this._options = Kn(this._engine, this, this._initialSourceOptions, this.sourceOptions), this.actualOptions = Kn(this._engine, this, this._options), this.refresh();
 	}
 	async start() {
-		!X(this) || this.started || (await this.init(), this.started = !0, await new Promise((e) => {
+		!Y(this) || this.started || (await this.init(), this.started = !0, await new Promise((e) => {
 			let t = async () => {
 				this._eventListeners.addListeners(), this.interactivity.element instanceof HTMLElement && this._intersectionObserver && this._intersectionObserver.observe(this.interactivity.element);
 				for (let e of this.plugins.values()) await e.start?.();
-				this._engine.dispatchEvent(G.containerStarted, { container: this }), this.play(), e();
+				this._engine.dispatchEvent(W.containerStarted, { container: this }), this.play(), e();
 			};
 			this._delayTimeout = setTimeout(() => void t(), this._delay);
 		}));
 	}
 	stop() {
-		if (!(!X(this) || !this.started)) {
+		if (!(!Y(this) || !this.started)) {
 			this._delayTimeout && (clearTimeout(this._delayTimeout), delete this._delayTimeout), this._firstStart = !0, this.started = !1, this._eventListeners.removeListeners(), this.pause(), this.particles.clear(), this.canvas.stop(), this.interactivity.element instanceof HTMLElement && this._intersectionObserver && this._intersectionObserver.unobserve(this.interactivity.element);
 			for (let e of this.plugins.values()) e.stop?.();
 			for (let e of this.plugins.keys()) this.plugins.delete(e);
-			this._sourceOptions = this._options, this._engine.dispatchEvent(G.containerStopped, { container: this });
+			this._sourceOptions = this._options, this._engine.dispatchEvent(W.containerStopped, { container: this });
 		}
 	}
 	updateActualOptions() {
@@ -2387,7 +2387,7 @@ var Kn = class {
 		let e = this.actualOptions.setResponsive(this.canvas.size.width, this.retina.pixelRatio, this._options);
 		return this.actualOptions.setTheme(this._currentTheme), this._responsiveMaxWidth === e ? !1 : (this._responsiveMaxWidth = e, !0);
 	}
-}, qn = class {
+}, Jn = class {
 	constructor() {
 		this._listeners = /* @__PURE__ */ new Map();
 	}
@@ -2414,17 +2414,17 @@ var Kn = class {
 };
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Engine.js
-async function Jn(e, t, n, r = !1) {
+async function Yn(e, t, n, r = !1) {
 	let i = t.get(e);
 	return (!i || r) && (i = await Promise.all([...n.values()].map((t) => t(e))), t.set(e, i)), i;
 }
-async function Yn(e) {
-	let t = B(e.url, e.index);
+async function Xn(e) {
+	let t = z(e.url, e.index);
 	if (!t) return e.fallback;
 	let n = await fetch(t);
-	return n.ok ? await n.json() : (Se().error(`${f} ${n.status} while retrieving config file`), e.fallback);
+	return n.ok ? await n.json() : (Ce().error(`${f} ${n.status} while retrieving config file`), e.fallback);
 }
-var Xn = (t) => {
+var Zn = (t) => {
 	let n;
 	if (t instanceof HTMLCanvasElement || t.tagName.toLowerCase() === "canvas") n = t, n.dataset.generated || (n.dataset[e] = b);
 	else {
@@ -2433,12 +2433,12 @@ var Xn = (t) => {
 	}
 	let r = "100%";
 	return n.style.width || (n.style.width = r), n.style.height || (n.style.height = r), n;
-}, Zn = (t, n) => {
+}, Qn = (t, n) => {
 	let r = n ?? document.getElementById(t);
 	return r || (r = document.createElement("div"), r.id = t, r.dataset[e] = y, document.body.append(r), r);
-}, Qn = class {
+}, $n = class {
 	constructor() {
-		this._configs = /* @__PURE__ */ new Map(), this._domArray = [], this._eventDispatcher = new qn(), this._initialized = !1, this.plugins = [], this.colorManagers = /* @__PURE__ */ new Map(), this.easingFunctions = /* @__PURE__ */ new Map(), this._initializers = {
+		this._configs = /* @__PURE__ */ new Map(), this._domArray = [], this._eventDispatcher = new Jn(), this._initialized = !1, this.plugins = [], this.colorManagers = /* @__PURE__ */ new Map(), this.easingFunctions = /* @__PURE__ */ new Map(), this._initializers = {
 			interactors: /* @__PURE__ */ new Map(),
 			movers: /* @__PURE__ */ new Map(),
 			updaters: /* @__PURE__ */ new Map()
@@ -2460,7 +2460,7 @@ var Xn = (t) => {
 	}
 	addConfig(e) {
 		let t = e.key ?? e.name ?? "default";
-		this._configs.set(t, e), this._eventDispatcher.dispatchEvent(G.configAdded, { data: {
+		this._configs.set(t, e), this._eventDispatcher.dispatchEvent(W.configAdded, { data: {
 			name: t,
 			config: e
 		} });
@@ -2469,7 +2469,7 @@ var Xn = (t) => {
 		this.getEasing(e) || (this.easingFunctions.set(e, t), await this.refresh(n));
 	}
 	async addEffect(e, t, n = !0) {
-		Fe(e, (e) => {
+		Ie(e, (e) => {
 			this.getEffectDrawer(e) || this.effectDrawers.set(e, t);
 		}), await this.refresh(n);
 	}
@@ -2525,10 +2525,10 @@ var Xn = (t) => {
 		return this.effectDrawers.get(e);
 	}
 	async getInteractors(e, t = !1) {
-		return Jn(e, this.interactors, this._initializers.interactors, t);
+		return Yn(e, this.interactors, this._initializers.interactors, t);
 	}
 	async getMovers(e, t = !1) {
-		return Jn(e, this.movers, this._initializers.movers, t);
+		return Yn(e, this.movers, this._initializers.movers, t);
 	}
 	getPathGenerator(e) {
 		return this.pathGenerators.get(e);
@@ -2549,7 +2549,7 @@ var Xn = (t) => {
 		return this.shapeDrawers.keys();
 	}
 	async getUpdaters(e, t = !1) {
-		return Jn(e, this.updaters, this._initializers.updaters, t);
+		return Yn(e, this.updaters, this._initializers.updaters, t);
 	}
 	init() {
 		this._initialized ||= !0;
@@ -2563,16 +2563,16 @@ var Xn = (t) => {
 		return n;
 	}
 	async load(e) {
-		let t = e.id ?? e.element?.id ?? `tsparticles${Math.floor(A() * 1e4)}`, { index: n, url: r } = e, i = B(r ? await Yn({
+		let t = e.id ?? e.element?.id ?? `tsparticles${Math.floor(k() * 1e4)}`, { index: n, url: r } = e, i = z(r ? await Xn({
 			fallback: e.options,
 			url: r,
 			index: n
-		}) : e.options, n), { items: a } = this, o = a.findIndex((e) => e.id.description === t), s = new Kn(this, t, i);
+		}) : e.options, n), { items: a } = this, o = a.findIndex((e) => e.id.description === t), s = new qn(this, t, i);
 		if (o >= 0) {
 			let e = this.item(o), t = +!!e;
 			e && !e.destroyed && e.destroy(!1), a.splice(o, t, s);
 		} else a.push(s);
-		let c = Xn(Zn(t, e.element));
+		let c = Zn(Qn(t, e.element));
 		return s.canvas.loadCanvas(c), await s.start(), s;
 	}
 	loadOptions(e, t) {
@@ -2596,63 +2596,63 @@ var Xn = (t) => {
 };
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/init.js
-function $n() {
-	let e = new Qn();
+function er() {
+	let e = new $n();
 	return e.init(), e;
 }
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/Core/Utils/ParticlesInteractorBase.js
-var er = class {
+var tr = class {
 	constructor(e) {
-		this.type = kn.particles, this.container = e;
+		this.type = An.particles, this.container = e;
 	}
-}, tr;
+}, nr;
 (function(e) {
 	e.clockwise = "clockwise", e.counterClockwise = "counter-clockwise", e.random = "random";
-})(tr ||= {});
+})(nr ||= {});
 //#endregion
 //#region node_modules/@tsparticles/engine/browser/index.js
-var nr = $n();
-we() || (window.tsParticles = nr);
+var rr = er();
+Te() || (window.tsParticles = rr);
 //#endregion
 //#region node_modules/@tsparticles/move-base/browser/Utils.js
-var rr = .5, ir = 2, Z = 0, Q = 1, ar = 60, or = 0, sr = .01, cr = Math.PI * ir;
-function lr(e) {
-	let t = e.initialPosition, { dx: n, dy: r } = F(t, e.position), i = Math.abs(n), a = Math.abs(r), { maxDistance: o } = e.retina, s = o.horizontal, c = o.vertical;
+var ir = .5, ar = 2, X = 0, Z = 1, or = 60, sr = 0, cr = .01, lr = Math.PI * ar;
+function ur(e) {
+	let t = e.initialPosition, { dx: n, dy: r } = P(t, e.position), i = Math.abs(n), a = Math.abs(r), { maxDistance: o } = e.retina, s = o.horizontal, c = o.vertical;
 	if (!(!s && !c)) {
-		if ((((s && i >= s) ?? !1) || ((c && a >= c) ?? !1)) && !e.misplaced) e.misplaced = !!s && i > s || !!c && a > c, s && (e.velocity.x = e.velocity.y * rr - e.velocity.x), c && (e.velocity.y = e.velocity.x * rr - e.velocity.y);
+		if ((((s && i >= s) ?? !1) || ((c && a >= c) ?? !1)) && !e.misplaced) e.misplaced = !!s && i > s || !!c && a > c, s && (e.velocity.x = e.velocity.y * ir - e.velocity.x), c && (e.velocity.y = e.velocity.x * ir - e.velocity.y);
 		else if ((!s || i < s) && (!c || a < c) && e.misplaced) e.misplaced = !1;
 		else if (e.misplaced) {
 			let n = e.position, r = e.velocity;
-			s && (n.x < t.x && r.x < Z || n.x > t.x && r.x > Z) && (r.x *= -A()), c && (n.y < t.y && r.y < Z || n.y > t.y && r.y > Z) && (r.y *= -A());
+			s && (n.x < t.x && r.x < X || n.x > t.x && r.x > X) && (r.x *= -k()), c && (n.y < t.y && r.y < X || n.y > t.y && r.y > X) && (r.y *= -k());
 		}
 	}
 }
-function ur(e, t, n, r, i, a, o) {
-	fr(e, o);
-	let s = e.gravity, c = s?.enable && s.inverse ? -Q : Q;
-	i && n && (e.velocity.x += i * o.factor / (ar * n)), s?.enable && n && (e.velocity.y += c * (s.acceleration * o.factor) / (ar * n));
+function dr(e, t, n, r, i, a, o) {
+	pr(e, o);
+	let s = e.gravity, c = s?.enable && s.inverse ? -Z : Z;
+	i && n && (e.velocity.x += i * o.factor / (or * n)), s?.enable && n && (e.velocity.y += c * (s.acceleration * o.factor) / (or * n));
 	let l = e.moveDecay;
 	e.velocity.multTo(l);
 	let u = e.velocity.mult(n);
-	s?.enable && r > Z && (!s.inverse && u.y >= Z && u.y >= r || s.inverse && u.y <= Z && u.y <= -r) && (u.y = c * r, n && (e.velocity.y = u.y / n));
-	let d = e.options.zIndex, f = (Q - e.zIndexFactor) ** d.velocityRate;
+	s?.enable && r > X && (!s.inverse && u.y >= X && u.y >= r || s.inverse && u.y <= X && u.y <= -r) && (u.y = c * r, n && (e.velocity.y = u.y / n));
+	let d = e.options.zIndex, f = (Z - e.zIndexFactor) ** d.velocityRate;
 	u.multTo(f), u.multTo(a);
 	let { position: p } = e;
 	p.addTo(u), t.vibrate && (p.x += Math.sin(p.x * Math.cos(p.y)) * a, p.y += Math.cos(p.y * Math.sin(p.x)) * a);
 }
-function dr(e, t, n) {
+function fr(e, t, n) {
 	let r = e.container;
 	if (!e.spin) return;
-	let i = e.spin.direction === tr.clockwise, a = {
+	let i = e.spin.direction === nr.clockwise, a = {
 		x: i ? Math.cos : Math.sin,
 		y: i ? Math.sin : Math.cos
 	};
 	e.position.x = e.spin.center.x + e.spin.radius * a.x(e.spin.angle) * n, e.position.y = e.spin.center.y + e.spin.radius * a.y(e.spin.angle) * n, e.spin.radius += e.spin.acceleration * n;
-	let o = Math.max(r.canvas.size.width, r.canvas.size.height), s = o * rr;
-	e.spin.radius > s ? (e.spin.radius = s, e.spin.acceleration *= -Q) : e.spin.radius < or && (e.spin.radius = or, e.spin.acceleration *= -Q), e.spin.angle += t * sr * (Q - e.spin.radius / o);
+	let o = Math.max(r.canvas.size.width, r.canvas.size.height), s = o * ir;
+	e.spin.radius > s ? (e.spin.radius = s, e.spin.acceleration *= -Z) : e.spin.radius < sr && (e.spin.radius = sr, e.spin.acceleration *= -Z), e.spin.angle += t * cr * (Z - e.spin.radius / o);
 }
-function fr(e, t) {
+function pr(e, t) {
 	let n = e.options.move.path;
 	if (!n.enable) return;
 	if (e.lastPathTime <= e.pathDelay) {
@@ -2660,12 +2660,12 @@ function fr(e, t) {
 		return;
 	}
 	let r = e.pathGenerator?.generate(e, t);
-	r && e.velocity.addTo(r), n.clamp && (e.velocity.x = j(e.velocity.x, -Q, Q), e.velocity.y = j(e.velocity.y, -Q, Q)), e.lastPathTime -= e.pathDelay;
-}
-function pr(e) {
-	return e.slow.inRange ? e.slow.factor : Q;
+	r && e.velocity.addTo(r), n.clamp && (e.velocity.x = A(e.velocity.x, -Z, Z), e.velocity.y = A(e.velocity.y, -Z, Z)), e.lastPathTime -= e.pathDelay;
 }
 function mr(e) {
+	return e.slow.inRange ? e.slow.factor : Z;
+}
+function hr(e) {
 	let t = e.container, n = e.options.move.spin;
 	if (!n.enable) return;
 	let r = n.position ?? {
@@ -2674,25 +2674,25 @@ function mr(e) {
 	}, i = .01, a = {
 		x: r.x * i * t.canvas.size.width,
 		y: r.y * i * t.canvas.size.height
-	}, o = I(e.getPosition(), a), s = N(n.acceleration);
+	}, o = F(e.getPosition(), a), s = M(n.acceleration);
 	e.retina.spinAcceleration = s * t.retina.pixelRatio, e.spin = {
 		center: a,
-		direction: e.velocity.x >= Z ? tr.clockwise : tr.counterClockwise,
-		angle: A() * cr,
+		direction: e.velocity.x >= X ? nr.clockwise : nr.counterClockwise,
+		angle: k() * lr,
 		radius: o,
 		acceleration: e.retina.spinAcceleration
 	};
 }
 //#endregion
 //#region node_modules/@tsparticles/move-base/browser/BaseMover.js
-var hr = 2, gr = 1, _r = 1, vr = class {
+var gr = 2, _r = 1, vr = 1, yr = class {
 	init(e) {
 		let t = e.options.move.gravity;
 		e.gravity = {
 			enable: t.enable,
-			acceleration: N(t.acceleration),
+			acceleration: M(t.acceleration),
 			inverse: t.inverse
-		}, mr(e);
+		}, hr(e);
 	}
 	isEnabled(e) {
 		return !e.destroyed && e.options.move.enable;
@@ -2701,92 +2701,92 @@ var hr = 2, gr = 1, _r = 1, vr = class {
 		let n = e.options, r = n.move;
 		if (!r.enable) return;
 		let i = e.container, a = i.retina.pixelRatio;
-		e.retina.moveSpeed ??= N(r.speed) * a, e.retina.moveDrift ??= N(e.options.move.drift) * a;
-		let o = pr(e), s = i.retina.reduceFactor, c = e.retina.moveSpeed, l = e.retina.moveDrift, u = de(n.size.value) * a, d = r.size ? e.getRadius() / u : gr, f = t.factor || _r, p = c * d * o * f / hr, m = e.retina.maxSpeed ?? i.retina.maxSpeed;
-		r.spin.enable ? dr(e, p, s) : ur(e, r, p, m, l, s, t), lr(e);
+		e.retina.moveSpeed ??= M(r.speed) * a, e.retina.moveDrift ??= M(e.options.move.drift) * a;
+		let o = mr(e), s = i.retina.reduceFactor, c = e.retina.moveSpeed, l = e.retina.moveDrift, u = fe(n.size.value) * a, d = r.size ? e.getRadius() / u : _r, f = t.factor || vr, p = c * d * o * f / gr, m = e.retina.maxSpeed ?? i.retina.maxSpeed;
+		r.spin.enable ? fr(e, p, s) : dr(e, r, p, m, l, s, t), ur(e);
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/move-base/browser/index.js
-async function yr(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addMover("base", () => Promise.resolve(new vr()), t);
+async function br(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addMover("base", () => Promise.resolve(new yr()), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/shape-circle/browser/Utils.js
-var br = Math.PI * 2, xr = 0, Sr = {
+var xr = Math.PI * 2, Sr = 0, Cr = {
 	x: 0,
 	y: 0
 };
-function Cr(e) {
+function wr(e) {
 	let { context: t, particle: n, radius: r } = e;
 	n.circleRange ||= {
-		min: xr,
-		max: br
+		min: Sr,
+		max: xr
 	};
 	let i = n.circleRange;
-	t.arc(Sr.x, Sr.y, r, i.min, i.max, !1);
+	t.arc(Cr.x, Cr.y, r, i.min, i.max, !1);
 }
 //#endregion
 //#region node_modules/@tsparticles/shape-circle/browser/CircleDrawer.js
-var wr = 12, Tr = 360, Er = 0, Dr = class {
+var Tr = 12, Er = 360, Dr = 0, Or = class {
 	constructor() {
 		this.validTypes = ["circle"];
 	}
 	draw(e) {
-		Cr(e);
+		wr(e);
 	}
 	getSidesCount() {
-		return wr;
+		return Tr;
 	}
 	particleInit(e, t) {
 		let n = t.shapeData?.angle ?? {
-			max: Tr,
-			min: Er
+			max: Er,
+			min: Dr
 		};
-		t.circleRange = E(n) ? {
-			min: fe(n.min),
-			max: fe(n.max)
+		t.circleRange = T(n) ? {
+			min: pe(n.min),
+			max: pe(n.max)
 		} : {
-			min: Er,
-			max: fe(n)
+			min: Dr,
+			max: pe(n)
 		};
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/shape-circle/browser/index.js
-async function Or(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addShape(new Dr(), t);
+async function kr(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addShape(new Or(), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/updater-color/browser/ColorUpdater.js
-var kr = class {
+var Ar = class {
 	constructor(e, t) {
 		this._container = e, this._engine = t;
 	}
 	init(e) {
-		let t = qe(this._engine, e.options.color, e.id, e.options.reduceDuplicates);
-		t && (e.color = rt(t, e.options.color.animation, this._container.retina.reduceFactor));
+		let t = Je(this._engine, e.options.color, e.id, e.options.reduceDuplicates);
+		t && (e.color = it(t, e.options.color.animation, this._container.retina.reduceFactor));
 	}
 	isEnabled(e) {
 		let { h: t, s: n, l: r } = e.options.color.animation, { color: i } = e;
 		return !e.destroyed && !e.spawning && (i?.h.value !== void 0 && t.enable || i?.s.value !== void 0 && n.enable || i?.l.value !== void 0 && r.enable);
 	}
 	update(e, t) {
-		ot(e.color, t);
+		st(e.color, t);
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/updater-color/browser/index.js
-async function Ar(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addParticleUpdater("color", (t) => Promise.resolve(new kr(t, e)), t);
+async function jr(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addParticleUpdater("color", (t) => Promise.resolve(new Ar(t, e)), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/plugin-hex-color/browser/HexColorManager.js
-var jr;
+var Mr;
 (function(e) {
 	e[e.r = 1] = "r", e[e.g = 2] = "g", e[e.b = 3] = "b", e[e.a = 4] = "a";
-})(jr ||= {});
-var Mr = /^#?([a-f\d])([a-f\d])([a-f\d])([a-f\d])?$/i, Nr = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})?$/i, Pr = 16, Fr = 1, Ir = 255, Lr = class {
+})(Mr ||= {});
+var Nr = /^#?([a-f\d])([a-f\d])([a-f\d])([a-f\d])?$/i, Pr = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})?$/i, Fr = 16, Ir = 1, Lr = 255, Rr = class {
 	constructor() {
 		this.key = "hex", this.stringPrefix = "#";
 	}
@@ -2801,69 +2801,69 @@ var Mr = /^#?([a-f\d])([a-f\d])([a-f\d])([a-f\d])?$/i, Nr = /^#?([a-f\d]{2})([a-
 	}
 	_parseString(e) {
 		if (typeof e != "string" || !e?.startsWith(this.stringPrefix)) return;
-		let t = e.replace(Mr, (e, t, n, r, i) => t + t + n + n + r + r + (i === void 0 ? "" : i + i)), n = Nr.exec(t);
+		let t = e.replace(Nr, (e, t, n, r, i) => t + t + n + n + r + r + (i === void 0 ? "" : i + i)), n = Pr.exec(t);
 		return n ? {
-			a: n[jr.a] === void 0 ? Fr : parseInt(n[jr.a], Pr) / Ir,
-			b: parseInt(n[jr.b], Pr),
-			g: parseInt(n[jr.g], Pr),
-			r: parseInt(n[jr.r], Pr)
+			a: n[Mr.a] === void 0 ? Ir : parseInt(n[Mr.a], Fr) / Lr,
+			b: parseInt(n[Mr.b], Fr),
+			g: parseInt(n[Mr.g], Fr),
+			r: parseInt(n[Mr.r], Fr)
 		} : void 0;
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/plugin-hex-color/browser/index.js
-async function Rr(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addColorManager(new Lr(), t);
+async function zr(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addColorManager(new Rr(), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/plugin-hsl-color/browser/HslColorManager.js
-var zr;
+var Br;
 (function(e) {
 	e[e.h = 1] = "h", e[e.s = 2] = "s", e[e.l = 3] = "l", e[e.a = 5] = "a";
-})(zr ||= {});
-var Br = class {
+})(Br ||= {});
+var Vr = class {
 	constructor() {
 		this.key = "hsl", this.stringPrefix = "hsl";
 	}
 	handleColor(e) {
 		let t = e.value.hsl ?? e.value;
-		if (t.h !== void 0 && t.s !== void 0 && t.l !== void 0) return H(t);
+		if (t.h !== void 0 && t.s !== void 0 && t.l !== void 0) return V(t);
 	}
 	handleRangeColor(e) {
 		let t = e.value.hsl ?? e.value;
-		if (t.h !== void 0 && t.l !== void 0) return H({
-			h: N(t.h),
-			l: N(t.l),
-			s: N(t.s)
+		if (t.h !== void 0 && t.l !== void 0) return V({
+			h: M(t.h),
+			l: M(t.l),
+			s: M(t.s)
 		});
 	}
 	parseString(e) {
 		if (!e.startsWith("hsl")) return;
 		let t = /hsla?\(\s*(\d+)\s*[\s,]\s*(\d+)%\s*[\s,]\s*(\d+)%\s*([\s,]\s*(0|1|0?\.\d+|(\d{1,3})%)\s*)?\)/i.exec(e);
-		return t ? Xe({
-			a: t.length > 4 ? ge(t[zr.a]) : 1,
-			h: parseInt(t[zr.h], 10),
-			l: parseInt(t[zr.l], 10),
-			s: parseInt(t[zr.s], 10)
+		return t ? Ze({
+			a: t.length > 4 ? _e(t[Br.a]) : 1,
+			h: parseInt(t[Br.h], 10),
+			l: parseInt(t[Br.l], 10),
+			s: parseInt(t[Br.s], 10)
 		}) : void 0;
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/plugin-hsl-color/browser/index.js
-async function Vr(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addColorManager(new Br(), t);
+async function Hr(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addColorManager(new Vr(), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/updater-opacity/browser/OpacityUpdater.js
-var Hr = class {
+var Ur = class {
 	constructor(e) {
 		this.container = e;
 	}
 	init(e) {
 		let t = e.options.opacity;
-		e.opacity = Ie(t, 1);
+		e.opacity = Le(t, 1);
 		let n = t.animation;
-		n.enable && (e.opacity.velocity = N(n.speed) / 100 * this.container.retina.reduceFactor, n.sync || (e.opacity.velocity *= A()));
+		n.enable && (e.opacity.velocity = M(n.speed) / 100 * this.container.retina.reduceFactor, n.sync || (e.opacity.velocity *= k()));
 	}
 	isEnabled(e) {
 		return !e.destroyed && !e.spawning && !!e.opacity && e.opacity.enable && ((e.opacity.maxLoops ?? 0) <= 0 || (e.opacity.maxLoops ?? 0) > 0 && (e.opacity.loops ?? 0) < (e.opacity.maxLoops ?? 0));
@@ -2872,54 +2872,54 @@ var Hr = class {
 		e.opacity && (e.opacity.time = 0, e.opacity.loops = 0);
 	}
 	update(e, t) {
-		!this.isEnabled(e) || !e.opacity || Be(e, e.opacity, !0, e.options.opacity.animation.destroy, t);
+		!this.isEnabled(e) || !e.opacity || Ve(e, e.opacity, !0, e.options.opacity.animation.destroy, t);
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/updater-opacity/browser/index.js
-async function Ur(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addParticleUpdater("opacity", (e) => Promise.resolve(new Hr(e)), t);
+async function Wr(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addParticleUpdater("opacity", (e) => Promise.resolve(new Ur(e)), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/updater-out-modes/browser/Utils.js
-var Wr = 0, Gr = 0;
-function Kr(e) {
-	if (e.outMode !== J.bounce && e.outMode !== J.split || e.direction !== R.left && e.direction !== R.right) return;
-	e.bounds.right < Gr && e.direction === R.left ? e.particle.position.x = e.size + e.offset.x : e.bounds.left > e.canvasSize.width && e.direction === R.right && (e.particle.position.x = e.canvasSize.width - e.size - e.offset.x);
+var Gr = 0, Kr = 0;
+function qr(e) {
+	if (e.outMode !== q.bounce && e.outMode !== q.split || e.direction !== L.left && e.direction !== L.right) return;
+	e.bounds.right < Kr && e.direction === L.left ? e.particle.position.x = e.size + e.offset.x : e.bounds.left > e.canvasSize.width && e.direction === L.right && (e.particle.position.x = e.canvasSize.width - e.size - e.offset.x);
 	let t = e.particle.velocity.x, n = !1;
-	if (e.direction === R.right && e.bounds.right >= e.canvasSize.width && t > Wr || e.direction === R.left && e.bounds.left <= Gr && t < Wr) {
-		let t = N(e.particle.options.bounce.horizontal.value);
+	if (e.direction === L.right && e.bounds.right >= e.canvasSize.width && t > Gr || e.direction === L.left && e.bounds.left <= Kr && t < Gr) {
+		let t = M(e.particle.options.bounce.horizontal.value);
 		e.particle.velocity.x *= -t, n = !0;
 	}
 	if (!n) return;
 	let r = e.offset.x + e.size;
-	e.bounds.right >= e.canvasSize.width && e.direction === R.right ? e.particle.position.x = e.canvasSize.width - r : e.bounds.left <= Gr && e.direction === R.left && (e.particle.position.x = r), e.outMode === J.split && e.particle.destroy();
+	e.bounds.right >= e.canvasSize.width && e.direction === L.right ? e.particle.position.x = e.canvasSize.width - r : e.bounds.left <= Kr && e.direction === L.left && (e.particle.position.x = r), e.outMode === q.split && e.particle.destroy();
 }
-function qr(e) {
-	if (e.outMode !== J.bounce && e.outMode !== J.split || e.direction !== R.bottom && e.direction !== R.top) return;
-	e.bounds.bottom < Gr && e.direction === R.top ? e.particle.position.y = e.size + e.offset.y : e.bounds.top > e.canvasSize.height && e.direction === R.bottom && (e.particle.position.y = e.canvasSize.height - e.size - e.offset.y);
+function Jr(e) {
+	if (e.outMode !== q.bounce && e.outMode !== q.split || e.direction !== L.bottom && e.direction !== L.top) return;
+	e.bounds.bottom < Kr && e.direction === L.top ? e.particle.position.y = e.size + e.offset.y : e.bounds.top > e.canvasSize.height && e.direction === L.bottom && (e.particle.position.y = e.canvasSize.height - e.size - e.offset.y);
 	let t = e.particle.velocity.y, n = !1;
-	if (e.direction === R.bottom && e.bounds.bottom >= e.canvasSize.height && t > Wr || e.direction === R.top && e.bounds.top <= Gr && t < Wr) {
-		let t = N(e.particle.options.bounce.vertical.value);
+	if (e.direction === L.bottom && e.bounds.bottom >= e.canvasSize.height && t > Gr || e.direction === L.top && e.bounds.top <= Kr && t < Gr) {
+		let t = M(e.particle.options.bounce.vertical.value);
 		e.particle.velocity.y *= -t, n = !0;
 	}
 	if (!n) return;
 	let r = e.offset.y + e.size;
-	e.bounds.bottom >= e.canvasSize.height && e.direction === R.bottom ? e.particle.position.y = e.canvasSize.height - r : e.bounds.top <= Gr && e.direction === R.top && (e.particle.position.y = r), e.outMode === J.split && e.particle.destroy();
+	e.bounds.bottom >= e.canvasSize.height && e.direction === L.bottom ? e.particle.position.y = e.canvasSize.height - r : e.bounds.top <= Kr && e.direction === L.top && (e.particle.position.y = r), e.outMode === q.split && e.particle.destroy();
 }
 //#endregion
 //#region node_modules/@tsparticles/updater-out-modes/browser/BounceOutMode.js
-var Jr = class {
+var Yr = class {
 	constructor(e) {
-		this.container = e, this.modes = [J.bounce, J.split];
+		this.container = e, this.modes = [q.bounce, q.split];
 	}
 	update(e, t, n, r) {
 		if (!this.modes.includes(r)) return;
 		let i = this.container, a = !1;
 		for (let r of i.plugins.values()) if (r.particleBounce !== void 0 && (a = r.particleBounce(e, n, t)), a) break;
 		if (a) return;
-		let o = e.getPosition(), s = e.offset, c = e.getRadius(), l = Pe(o, c), u = i.canvas.size;
-		Kr({
+		let o = e.getPosition(), s = e.offset, c = e.getRadius(), l = Fe(o, c), u = i.canvas.size;
+		qr({
 			particle: e,
 			outMode: r,
 			direction: t,
@@ -2927,7 +2927,7 @@ var Jr = class {
 			canvasSize: u,
 			offset: s,
 			size: c
-		}), qr({
+		}), Jr({
 			particle: e,
 			outMode: r,
 			direction: t,
@@ -2937,126 +2937,126 @@ var Jr = class {
 			size: c
 		});
 	}
-}, Yr = 0, Xr = class {
+}, Xr = 0, Zr = class {
 	constructor(e) {
-		this.container = e, this.modes = [J.destroy];
+		this.container = e, this.modes = [q.destroy];
 	}
 	update(e, t, n, r) {
 		if (!this.modes.includes(r)) return;
 		let i = this.container;
 		switch (e.outType) {
-			case Y.normal:
-			case Y.outside:
-				if (Me(e.position, i.canvas.size, k.origin, e.getRadius(), t)) return;
+			case J.normal:
+			case J.outside:
+				if (Ne(e.position, i.canvas.size, O.origin, e.getRadius(), t)) return;
 				break;
-			case Y.inside: {
-				let { dx: t, dy: n } = F(e.position, e.moveCenter), { x: r, y: i } = e.velocity;
-				if (r < Yr && t > e.moveCenter.radius || i < Yr && n > e.moveCenter.radius || r >= Yr && t < -e.moveCenter.radius || i >= Yr && n < -e.moveCenter.radius) return;
+			case J.inside: {
+				let { dx: t, dy: n } = P(e.position, e.moveCenter), { x: r, y: i } = e.velocity;
+				if (r < Xr && t > e.moveCenter.radius || i < Xr && n > e.moveCenter.radius || r >= Xr && t < -e.moveCenter.radius || i >= Xr && n < -e.moveCenter.radius) return;
 				break;
 			}
 		}
 		i.particles.remove(e, e.group, !0);
 	}
-}, Zr = 0, Qr = class {
+}, Qr = 0, $r = class {
 	constructor(e) {
-		this.container = e, this.modes = [J.none];
+		this.container = e, this.modes = [q.none];
 	}
 	update(e, t, n, r) {
-		if (!this.modes.includes(r) || ((e.options.move.distance.horizontal && (t === R.left || t === R.right)) ?? (e.options.move.distance.vertical && (t === R.top || t === R.bottom)))) return;
+		if (!this.modes.includes(r) || ((e.options.move.distance.horizontal && (t === L.left || t === L.right)) ?? (e.options.move.distance.vertical && (t === L.top || t === L.bottom)))) return;
 		let i = e.options.move.gravity, a = this.container, o = a.canvas.size, s = e.getRadius();
 		if (i.enable) {
 			let n = e.position;
-			(!i.inverse && n.y > o.height + s && t === R.bottom || i.inverse && n.y < -s && t === R.top) && a.particles.remove(e);
+			(!i.inverse && n.y > o.height + s && t === L.bottom || i.inverse && n.y < -s && t === L.top) && a.particles.remove(e);
 		} else {
-			if (e.velocity.y > Zr && e.position.y <= o.height + s || e.velocity.y < Zr && e.position.y >= -s || e.velocity.x > Zr && e.position.x <= o.width + s || e.velocity.x < Zr && e.position.x >= -s) return;
-			Me(e.position, a.canvas.size, k.origin, s, t) || a.particles.remove(e);
+			if (e.velocity.y > Qr && e.position.y <= o.height + s || e.velocity.y < Qr && e.position.y >= -s || e.velocity.x > Qr && e.position.x <= o.width + s || e.velocity.x < Qr && e.position.x >= -s) return;
+			Ne(e.position, a.canvas.size, O.origin, s, t) || a.particles.remove(e);
 		}
 	}
-}, $r = 0, ei = 0, ti = class {
+}, ei = 0, ti = 0, ni = class {
 	constructor(e) {
-		this.container = e, this.modes = [J.out];
+		this.container = e, this.modes = [q.out];
 	}
 	update(e, t, n, r) {
 		if (!this.modes.includes(r)) return;
 		let i = this.container;
 		switch (e.outType) {
-			case Y.inside: {
-				let { x: t, y: n } = e.velocity, r = k.origin;
-				r.length = e.moveCenter.radius, r.angle = e.velocity.angle + Math.PI, r.addTo(k.create(e.moveCenter));
-				let { dx: a, dy: o } = F(e.position, r);
-				if (t <= $r && a >= ei || n <= $r && o >= ei || t >= $r && a <= ei || n >= $r && o <= ei) return;
-				e.position.x = Math.floor(M({
+			case J.inside: {
+				let { x: t, y: n } = e.velocity, r = O.origin;
+				r.length = e.moveCenter.radius, r.angle = e.velocity.angle + Math.PI, r.addTo(O.create(e.moveCenter));
+				let { dx: a, dy: o } = P(e.position, r);
+				if (t <= ei && a >= ti || n <= ei && o >= ti || t >= ei && a <= ti || n >= ei && o <= ti) return;
+				e.position.x = Math.floor(j({
 					min: 0,
 					max: i.canvas.size.width
-				})), e.position.y = Math.floor(M({
+				})), e.position.y = Math.floor(j({
 					min: 0,
 					max: i.canvas.size.height
 				}));
-				let { dx: s, dy: c } = F(e.position, e.moveCenter);
+				let { dx: s, dy: c } = P(e.position, e.moveCenter);
 				e.direction = Math.atan2(-c, -s), e.velocity.angle = e.direction;
 				break;
 			}
 			default:
-				if (Me(e.position, i.canvas.size, k.origin, e.getRadius(), t)) return;
+				if (Ne(e.position, i.canvas.size, O.origin, e.getRadius(), t)) return;
 				switch (e.outType) {
-					case Y.outside: {
-						e.position.x = Math.floor(M({
+					case J.outside: {
+						e.position.x = Math.floor(j({
 							min: -e.moveCenter.radius,
 							max: e.moveCenter.radius
-						})) + e.moveCenter.x, e.position.y = Math.floor(M({
+						})) + e.moveCenter.x, e.position.y = Math.floor(j({
 							min: -e.moveCenter.radius,
 							max: e.moveCenter.radius
 						})) + e.moveCenter.y;
-						let { dx: t, dy: n } = F(e.position, e.moveCenter);
+						let { dx: t, dy: n } = P(e.position, e.moveCenter);
 						e.moveCenter.radius && (e.direction = Math.atan2(n, t), e.velocity.angle = e.direction);
 						break;
 					}
-					case Y.normal: {
+					case J.normal: {
 						let n = e.options.move.warp, r = i.canvas.size, a = {
 							bottom: r.height + e.getRadius() + e.offset.y,
 							left: -e.getRadius() - e.offset.x,
 							right: r.width + e.getRadius() + e.offset.x,
 							top: -e.getRadius() - e.offset.y
-						}, o = e.getRadius(), s = Pe(e.position, o);
-						t === R.right && s.left > r.width + e.offset.x ? (e.position.x = a.left, e.initialPosition.x = e.position.x, n || (e.position.y = A() * r.height, e.initialPosition.y = e.position.y)) : t === R.left && s.right < -e.offset.x && (e.position.x = a.right, e.initialPosition.x = e.position.x, n || (e.position.y = A() * r.height, e.initialPosition.y = e.position.y)), t === R.bottom && s.top > r.height + e.offset.y ? (n || (e.position.x = A() * r.width, e.initialPosition.x = e.position.x), e.position.y = a.top, e.initialPosition.y = e.position.y) : t === R.top && s.bottom < -e.offset.y && (n || (e.position.x = A() * r.width, e.initialPosition.x = e.position.x), e.position.y = a.bottom, e.initialPosition.y = e.position.y);
+						}, o = e.getRadius(), s = Fe(e.position, o);
+						t === L.right && s.left > r.width + e.offset.x ? (e.position.x = a.left, e.initialPosition.x = e.position.x, n || (e.position.y = k() * r.height, e.initialPosition.y = e.position.y)) : t === L.left && s.right < -e.offset.x && (e.position.x = a.right, e.initialPosition.x = e.position.x, n || (e.position.y = k() * r.height, e.initialPosition.y = e.position.y)), t === L.bottom && s.top > r.height + e.offset.y ? (n || (e.position.x = k() * r.width, e.initialPosition.x = e.position.x), e.position.y = a.top, e.initialPosition.y = e.position.y) : t === L.top && s.bottom < -e.offset.y && (n || (e.position.x = k() * r.width, e.initialPosition.x = e.position.x), e.position.y = a.bottom, e.initialPosition.y = e.position.y);
 						break;
 					}
 				}
 				break;
 		}
 	}
-}, ni = (e, t) => e.default === t || e.bottom === t || e.left === t || e.right === t || e.top === t, ri = class {
+}, ri = (e, t) => e.default === t || e.bottom === t || e.left === t || e.right === t || e.top === t, ii = class {
 	constructor(e) {
 		this._addUpdaterIfMissing = (e, t, n) => {
 			let r = e.options.move.outModes;
-			!this.updaters.has(t) && ni(r, t) && this.updaters.set(t, n(this.container));
+			!this.updaters.has(t) && ri(r, t) && this.updaters.set(t, n(this.container));
 		}, this._updateOutMode = (e, t, n, r) => {
 			for (let i of this.updaters.values()) i.update(e, r, t, n);
 		}, this.container = e, this.updaters = /* @__PURE__ */ new Map();
 	}
 	init(e) {
-		this._addUpdaterIfMissing(e, J.bounce, (e) => new Jr(e)), this._addUpdaterIfMissing(e, J.out, (e) => new ti(e)), this._addUpdaterIfMissing(e, J.destroy, (e) => new Xr(e)), this._addUpdaterIfMissing(e, J.none, (e) => new Qr(e));
+		this._addUpdaterIfMissing(e, q.bounce, (e) => new Yr(e)), this._addUpdaterIfMissing(e, q.out, (e) => new ni(e)), this._addUpdaterIfMissing(e, q.destroy, (e) => new Zr(e)), this._addUpdaterIfMissing(e, q.none, (e) => new $r(e));
 	}
 	isEnabled(e) {
 		return !e.destroyed && !e.spawning;
 	}
 	update(e, t) {
 		let n = e.options.move.outModes;
-		this._updateOutMode(e, t, n.bottom ?? n.default, R.bottom), this._updateOutMode(e, t, n.left ?? n.default, R.left), this._updateOutMode(e, t, n.right ?? n.default, R.right), this._updateOutMode(e, t, n.top ?? n.default, R.top);
+		this._updateOutMode(e, t, n.bottom ?? n.default, L.bottom), this._updateOutMode(e, t, n.left ?? n.default, L.left), this._updateOutMode(e, t, n.right ?? n.default, L.right), this._updateOutMode(e, t, n.top ?? n.default, L.top);
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/updater-out-modes/browser/index.js
-async function ii(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addParticleUpdater("outModes", (e) => Promise.resolve(new ri(e)), t);
+async function ai(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addParticleUpdater("outModes", (e) => Promise.resolve(new ii(e)), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/plugin-rgb-color/browser/RgbColorManager.js
-var ai;
+var oi;
 (function(e) {
 	e[e.r = 1] = "r", e[e.g = 2] = "g", e[e.b = 3] = "b", e[e.a = 5] = "a";
-})(ai ||= {});
-var oi = class {
+})(oi ||= {});
+var si = class {
 	constructor() {
 		this.key = "rgb", this.stringPrefix = "rgb";
 	}
@@ -3067,57 +3067,57 @@ var oi = class {
 	handleRangeColor(e) {
 		let t = e.value.rgb ?? e.value;
 		if (t.r !== void 0) return {
-			r: N(t.r),
-			g: N(t.g),
-			b: N(t.b)
+			r: M(t.r),
+			g: M(t.g),
+			b: M(t.b)
 		};
 	}
 	parseString(e) {
 		if (!e.startsWith(this.stringPrefix)) return;
 		let t = /rgba?\(\s*(\d{1,3})\s*[\s,]\s*(\d{1,3})\s*[\s,]\s*(\d{1,3})\s*([\s,]\s*(0|1|0?\.\d+|(\d{1,3})%)\s*)?\)/i.exec(e);
 		return t ? {
-			a: t.length > 4 ? ge(t[ai.a]) : 1,
-			b: parseInt(t[ai.b], 10),
-			g: parseInt(t[ai.g], 10),
-			r: parseInt(t[ai.r], 10)
+			a: t.length > 4 ? _e(t[oi.a]) : 1,
+			b: parseInt(t[oi.b], 10),
+			g: parseInt(t[oi.g], 10),
+			r: parseInt(t[oi.r], 10)
 		} : void 0;
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/plugin-rgb-color/browser/index.js
-async function si(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addColorManager(new oi(), t);
+async function ci(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addColorManager(new si(), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/updater-size/browser/SizeUpdater.js
-var $ = 0, ci = class {
+var Q = 0, li = class {
 	init(e) {
 		let t = e.container, n = e.options.size.animation;
-		n.enable && (e.size.velocity = (e.retina.sizeAnimationSpeed ?? t.retina.sizeAnimationSpeed) / 100 * t.retina.reduceFactor, n.sync || (e.size.velocity *= A()));
+		n.enable && (e.size.velocity = (e.retina.sizeAnimationSpeed ?? t.retina.sizeAnimationSpeed) / 100 * t.retina.reduceFactor, n.sync || (e.size.velocity *= k()));
 	}
 	isEnabled(e) {
-		return !e.destroyed && !e.spawning && e.size.enable && ((e.size.maxLoops ?? $) <= $ || (e.size.maxLoops ?? $) > $ && (e.size.loops ?? $) < (e.size.maxLoops ?? $));
+		return !e.destroyed && !e.spawning && e.size.enable && ((e.size.maxLoops ?? Q) <= Q || (e.size.maxLoops ?? Q) > Q && (e.size.loops ?? Q) < (e.size.maxLoops ?? Q));
 	}
 	reset(e) {
-		e.size.loops = $;
+		e.size.loops = Q;
 	}
 	update(e, t) {
-		this.isEnabled(e) && Be(e, e.size, !0, e.options.size.animation.destroy, t);
+		this.isEnabled(e) && Ve(e, e.size, !0, e.options.size.animation.destroy, t);
 	}
 };
 //#endregion
 //#region node_modules/@tsparticles/updater-size/browser/index.js
-async function li(e, t = !0) {
-	e.checkVersion("3.9.1"), await e.addParticleUpdater("size", () => Promise.resolve(new ci()), t);
+async function ui(e, t = !0) {
+	e.checkVersion("3.9.1"), await e.addParticleUpdater("size", () => Promise.resolve(new li()), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/basic/browser/index.js
-async function ui(e, t = !0) {
-	e.checkVersion("3.9.1"), await Rr(e, !1), await Vr(e, !1), await si(e, !1), await yr(e, !1), await Or(e, !1), await Ar(e, !1), await Ur(e, !1), await ii(e, !1), await li(e, !1), await e.refresh(t);
+async function di(e, t = !0) {
+	e.checkVersion("3.9.1"), await zr(e, !1), await Hr(e, !1), await ci(e, !1), await br(e, !1), await kr(e, !1), await jr(e, !1), await Wr(e, !1), await ai(e, !1), await ui(e, !1), await e.refresh(t);
 }
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/CircleWarp.js
-var di = 2, fi = class extends Rn {
+var fi = 2, pi = class extends zn {
 	constructor(e, t, n, r) {
 		super(e, t, n), this.canvasSize = r, this.canvasSize = { ...r };
 	}
@@ -3141,41 +3141,41 @@ var di = 2, fi = class extends Rn {
 			y: e.position.y - this.canvasSize.height
 		};
 		if (n.radius !== void 0) {
-			let e = new Rn(r.x, r.y, n.radius * di);
+			let e = new zn(r.x, r.y, n.radius * fi);
 			return super.intersects(e);
 		} else if (t.size !== void 0) {
-			let e = new zn(r.x, r.y, t.size.width * di, t.size.height * di);
+			let e = new Bn(r.x, r.y, t.size.width * fi, t.size.height * fi);
 			return super.intersects(e);
 		}
 		return !1;
 	}
-}, pi = class {
+}, mi = class {
 	constructor() {
-		this.blur = 5, this.color = new K(), this.color.value = "#000", this.enable = !1;
+		this.blur = 5, this.color = new G(), this.color.value = "#000", this.enable = !1;
 	}
 	load(e) {
-		O(e) || (e.blur !== void 0 && (this.blur = e.blur), this.color = K.create(this.color, e.color), e.enable !== void 0 && (this.enable = e.enable));
+		D(e) || (e.blur !== void 0 && (this.blur = e.blur), this.color = G.create(this.color, e.color), e.enable !== void 0 && (this.enable = e.enable));
 	}
-}, mi = class {
+}, hi = class {
 	constructor() {
 		this.enable = !1, this.frequency = 1;
 	}
 	load(e) {
-		O(e) || (e.color !== void 0 && (this.color = K.create(this.color, e.color)), e.enable !== void 0 && (this.enable = e.enable), e.frequency !== void 0 && (this.frequency = e.frequency), e.opacity !== void 0 && (this.opacity = e.opacity));
+		D(e) || (e.color !== void 0 && (this.color = G.create(this.color, e.color)), e.enable !== void 0 && (this.enable = e.enable), e.frequency !== void 0 && (this.frequency = e.frequency), e.opacity !== void 0 && (this.opacity = e.opacity));
 	}
-}, hi = class {
+}, gi = class {
 	constructor() {
-		this.blink = !1, this.color = new K(), this.color.value = "#fff", this.consent = !1, this.distance = 100, this.enable = !1, this.frequency = 1, this.opacity = 1, this.shadow = new pi(), this.triangles = new mi(), this.width = 1, this.warp = !1;
+		this.blink = !1, this.color = new G(), this.color.value = "#fff", this.consent = !1, this.distance = 100, this.enable = !1, this.frequency = 1, this.opacity = 1, this.shadow = new mi(), this.triangles = new hi(), this.width = 1, this.warp = !1;
 	}
 	load(e) {
-		O(e) || (e.id !== void 0 && (this.id = e.id), e.blink !== void 0 && (this.blink = e.blink), this.color = K.create(this.color, e.color), e.consent !== void 0 && (this.consent = e.consent), e.distance !== void 0 && (this.distance = e.distance), e.enable !== void 0 && (this.enable = e.enable), e.frequency !== void 0 && (this.frequency = e.frequency), e.opacity !== void 0 && (this.opacity = e.opacity), this.shadow.load(e.shadow), this.triangles.load(e.triangles), e.width !== void 0 && (this.width = e.width), e.warp !== void 0 && (this.warp = e.warp));
+		D(e) || (e.id !== void 0 && (this.id = e.id), e.blink !== void 0 && (this.blink = e.blink), this.color = G.create(this.color, e.color), e.consent !== void 0 && (this.consent = e.consent), e.distance !== void 0 && (this.distance = e.distance), e.enable !== void 0 && (this.enable = e.enable), e.frequency !== void 0 && (this.frequency = e.frequency), e.opacity !== void 0 && (this.opacity = e.opacity), this.shadow.load(e.shadow), this.triangles.load(e.triangles), e.width !== void 0 && (this.width = e.width), e.warp !== void 0 && (this.warp = e.warp));
 	}
-}, gi = 2, _i = 1, vi = {
+}, _i = 2, vi = 1, yi = {
 	x: 0,
 	y: 0
-}, yi = 0;
-function bi(e, t, n, r, i) {
-	let { dx: a, dy: o, distance: s } = F(e, t);
+}, bi = 0;
+function xi(e, t, n, r, i) {
+	let { dx: a, dy: o, distance: s } = P(e, t);
 	if (!i || s <= n) return s;
 	let c = {
 		x: Math.abs(a),
@@ -3184,16 +3184,16 @@ function bi(e, t, n, r, i) {
 		x: Math.min(c.x, r.width - c.x),
 		y: Math.min(c.y, r.height - c.y)
 	};
-	return Math.sqrt(l.x ** gi + l.y ** gi);
+	return Math.sqrt(l.x ** _i + l.y ** _i);
 }
-var xi = class extends er {
+var Si = class extends tr {
 	constructor(e, t) {
 		super(e), this._setColor = (e) => {
 			if (!e.options.links) return;
 			let t = this._linkContainer, n = e.options.links, r = n.id === void 0 ? t.particles.linksColor : t.particles.linksColors.get(n.id);
 			if (r) return;
 			let i = n.color;
-			r = tt(this._engine, i, n.blink, n.consent), n.id === void 0 ? t.particles.linksColor = r : t.particles.linksColors.set(n.id, r);
+			r = nt(this._engine, i, n.blink, n.consent), n.id === void 0 ? t.particles.linksColor = r : t.particles.linksColors.set(n.id, r);
 		}, this._linkContainer = e, this._engine = t;
 	}
 	clear() {}
@@ -3204,18 +3204,18 @@ var xi = class extends er {
 		if (!e.options.links) return;
 		e.links = [];
 		let t = e.getPosition(), n = this.container, r = n.canvas.size;
-		if (t.x < vi.x || t.y < vi.y || t.x > r.width || t.y > r.height) return;
-		let i = e.options.links, a = i.opacity, o = e.retina.linksDistance ?? yi, s = i.warp, c;
-		c = s ? new fi(t.x, t.y, o, r) : new Rn(t.x, t.y, o);
+		if (t.x < yi.x || t.y < yi.y || t.x > r.width || t.y > r.height) return;
+		let i = e.options.links, a = i.opacity, o = e.retina.linksDistance ?? bi, s = i.warp, c;
+		c = s ? new pi(t.x, t.y, o, r) : new zn(t.x, t.y, o);
 		let l = n.particles.quadTree.query(c);
 		for (let n of l) {
 			let c = n.options.links;
 			if (e === n || !c?.enable || i.id !== c.id || n.spawning || n.destroyed || !n.links || e.links.some((e) => e.destination === n) || n.links.some((t) => t.destination === e)) continue;
 			let l = n.getPosition();
-			if (l.x < vi.x || l.y < vi.y || l.x > r.width || l.y > r.height) continue;
-			let u = bi(t, l, o, r, s && c.warp);
+			if (l.x < yi.x || l.y < yi.y || l.x > r.width || l.y > r.height) continue;
+			let u = xi(t, l, o, r, s && c.warp);
 			if (u > o) continue;
-			let d = (_i - u / o) * a;
+			let d = (vi - u / o) * a;
 			this._setColor(e), e.links.push({
 				destination: n,
 				opacity: d
@@ -3226,26 +3226,26 @@ var xi = class extends er {
 		return !!e.options.links?.enable;
 	}
 	loadParticlesOptions(e, ...t) {
-		e.links ||= new hi();
+		e.links ||= new gi();
 		for (let n of t) e.links.load(n?.links);
 	}
 	reset() {}
 };
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/interaction.js
-async function Si(e, t = !0) {
-	await e.addInteractor("particlesLinks", async (t) => Promise.resolve(new xi(t, e)), t);
+async function Ci(e, t = !0) {
+	await e.addInteractor("particlesLinks", async (t) => Promise.resolve(new Si(t, e)), t);
 }
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/Utils.js
-function Ci(e, t, n, r) {
+function wi(e, t, n, r) {
 	e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(n.x, n.y), e.lineTo(r.x, r.y), e.closePath();
 }
-function wi(e) {
+function Ti(e) {
 	let t = !1, { begin: n, end: r, engine: i, maxDistance: a, context: o, canvasSize: s, width: c, backgroundMask: l, colorLine: u, opacity: d, links: f } = e;
-	if (I(n, r) <= a) st(o, n, r), t = !0;
+	if (F(n, r) <= a) ct(o, n, r), t = !0;
 	else if (f.warp) {
-		let e, i, c = F(n, {
+		let e, i, c = P(n, {
 			x: r.x - s.width,
 			y: r.y
 		});
@@ -3259,7 +3259,7 @@ function wi(e) {
 				y: t
 			};
 		} else {
-			let t = F(n, {
+			let t = P(n, {
 				x: r.x,
 				y: r.y - s.height
 			});
@@ -3273,7 +3273,7 @@ function wi(e) {
 					y: s.height
 				};
 			} else {
-				let t = F(n, {
+				let t = P(n, {
 					x: r.x - s.width,
 					y: r.y - s.height
 				});
@@ -3289,31 +3289,31 @@ function wi(e) {
 				}
 			}
 		}
-		e && i && (st(o, n, e), st(o, r, i), t = !0);
+		e && i && (ct(o, n, e), ct(o, r, i), t = !0);
 	}
 	if (!t) return;
-	o.lineWidth = c, l.enable && (o.globalCompositeOperation = l.composite), o.strokeStyle = U(u, d);
+	o.lineWidth = c, l.enable && (o.globalCompositeOperation = l.composite), o.strokeStyle = H(u, d);
 	let { shadow: p } = f;
 	if (p.enable) {
-		let e = V(i, p.color);
-		e && (o.shadowBlur = p.blur, o.shadowColor = U(e));
+		let e = B(i, p.color);
+		e && (o.shadowBlur = p.blur, o.shadowColor = H(e));
 	}
 	o.stroke();
 }
-function Ti(e) {
-	let { context: t, pos1: n, pos2: r, pos3: i, backgroundMask: a, colorTriangle: o, opacityTriangle: s } = e;
-	Ci(t, n, r, i), a.enable && (t.globalCompositeOperation = a.composite), t.fillStyle = U(o, s), t.fill();
-}
 function Ei(e) {
+	let { context: t, pos1: n, pos2: r, pos3: i, backgroundMask: a, colorTriangle: o, opacityTriangle: s } = e;
+	wi(t, n, r, i), a.enable && (t.globalCompositeOperation = a.composite), t.fillStyle = H(o, s), t.fill();
+}
+function Di(e) {
 	return e.sort((e, t) => e - t), e.join("_");
 }
-function Di(e, t) {
-	let n = Ei(e.map((e) => e.id)), r = t.get(n);
-	return r === void 0 && (r = A(), t.set(n, r)), r;
+function Oi(e, t) {
+	let n = Di(e.map((e) => e.id)), r = t.get(n);
+	return r === void 0 && (r = k(), t.set(n, r)), r;
 }
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/LinkInstance.js
-var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
+var ki = 0, Ai = 0, ji = 0, Mi = .5, Ni = 1, Pi = class {
 	constructor(e, t) {
 		this._drawLinkLine = (e, t) => {
 			let n = e.options.links;
@@ -3322,12 +3322,12 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 			r.canvas.draw((t) => {
 				let l, u = e.options.twinkle?.lines;
 				if (u?.enable) {
-					let e = u.frequency, t = V(this._engine, u.color);
-					A() < e && t && (l = t, c = N(u.opacity));
+					let e = u.frequency, t = B(this._engine, u.color);
+					k() < e && t && (l = t, c = M(u.opacity));
 				}
-				if (l ||= et(e, a, n.id === void 0 ? r.particles.linksColor : r.particles.linksColors.get(n.id)), !l) return;
-				let d = e.retina.linksWidth ?? ki, f = e.retina.linksDistance ?? Ai, { backgroundMask: p } = i;
-				wi({
+				if (l ||= tt(e, a, n.id === void 0 ? r.particles.linksColor : r.particles.linksColors.get(n.id)), !l) return;
+				let d = e.retina.linksWidth ?? Ai, f = e.retina.linksDistance ?? ji, { backgroundMask: p } = i;
+				Ti({
 					context: t,
 					width: d,
 					begin: o,
@@ -3346,12 +3346,12 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 			if (!r?.enable) return;
 			let i = r.triangles;
 			if (!i.enable) return;
-			let a = this._container, o = a.actualOptions, s = t.destination, c = n.destination, l = i.opacity ?? (t.opacity + n.opacity) * ji;
-			l <= Oi || a.canvas.draw((t) => {
-				let n = e.getPosition(), u = s.getPosition(), d = c.getPosition(), f = e.retina.linksDistance ?? Ai;
-				if (I(n, u) > f || I(d, u) > f || I(d, n) > f) return;
-				let p = V(this._engine, i.color);
-				p ||= et(e, s, r.id === void 0 ? a.particles.linksColor : a.particles.linksColors.get(r.id)), p && Ti({
+			let a = this._container, o = a.actualOptions, s = t.destination, c = n.destination, l = i.opacity ?? (t.opacity + n.opacity) * Mi;
+			l <= ki || a.canvas.draw((t) => {
+				let n = e.getPosition(), u = s.getPosition(), d = c.getPosition(), f = e.retina.linksDistance ?? ji;
+				if (F(n, u) > f || F(d, u) > f || F(d, n) > f) return;
+				let p = B(this._engine, i.color);
+				p ||= tt(e, s, r.id === void 0 ? a.particles.linksColor : a.particles.linksColors.get(r.id)), p && Ei({
 					context: t,
 					pos1: n,
 					pos2: u,
@@ -3372,7 +3372,7 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 				let a = r.destination;
 				this._getTriangleFrequency(t, i, a) > e.links.triangles.frequency || this._drawLinkTriangle(t, n, r);
 			}
-		}, this._getLinkFrequency = (e, t) => Di([e, t], this._freqs.links), this._getTriangleFrequency = (e, t, n) => Di([
+		}, this._getLinkFrequency = (e, t) => Oi([e, t], this._freqs.links), this._getTriangleFrequency = (e, t, n) => Oi([
 			e,
 			t,
 			n
@@ -3384,8 +3384,8 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 	drawParticle(e, t) {
 		let { links: n, options: r } = t;
 		if (!n?.length) return;
-		let i = n.filter((e) => r.links && (r.links.frequency >= Mi || this._getLinkFrequency(t, e.destination) <= r.links.frequency));
-		for (let e of i) this._drawTriangles(r, t, e, i), e.opacity > Oi && (t.retina.linksWidth ?? ki) > ki && this._drawLinkLine(t, e);
+		let i = n.filter((e) => r.links && (r.links.frequency >= Ni || this._getLinkFrequency(t, e.destination) <= r.links.frequency));
+		for (let e of i) this._drawTriangles(r, t, e, i), e.opacity > ki && (t.retina.linksWidth ?? Ai) > Ai && this._drawLinkLine(t, e);
 	}
 	async init() {
 		this._freqs.links = /* @__PURE__ */ new Map(), this._freqs.triangles = /* @__PURE__ */ new Map(), await Promise.resolve();
@@ -3398,12 +3398,12 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 	particleDestroyed(e) {
 		e.links = [];
 	}
-}, Pi = class {
+}, Fi = class {
 	constructor(e) {
 		this.id = "links", this._engine = e;
 	}
 	getPlugin(e) {
-		return Promise.resolve(new Ni(e, this._engine));
+		return Promise.resolve(new Pi(e, this._engine));
 	}
 	loadOptions() {}
 	needsPlugin() {
@@ -3412,18 +3412,18 @@ var Oi = 0, ki = 0, Ai = 0, ji = .5, Mi = 1, Ni = class {
 };
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/plugin.js
-async function Fi(e, t = !0) {
-	let n = new Pi(e);
+async function Ii(e, t = !0) {
+	let n = new Fi(e);
 	await e.addPlugin(n, t);
 }
 //#endregion
 //#region node_modules/@tsparticles/interaction-particles-links/browser/index.js
-async function Ii(e, t = !0) {
-	e.checkVersion("3.9.1"), await Si(e, t), await Fi(e, t);
+async function Li(e, t = !0) {
+	e.checkVersion("3.9.1"), await Ci(e, t), await Ii(e, t);
 }
 //#endregion
 //#region node_modules/@tsparticles/preset-triangles/esm/options.js
-var Li = {
+var Ri = {
 	background: { color: "#000000" },
 	particles: {
 		number: { value: 100 },
@@ -3445,14 +3445,17 @@ var Li = {
 };
 //#endregion
 //#region node_modules/@tsparticles/preset-triangles/esm/index.js
-async function Ri(e, t = !0) {
-	await ui(e, !1), await Ii(e, !1), await e.addPreset("triangles", Li, !1), await e.refresh(t);
+async function zi(e, t = !0) {
+	await di(e, !1), await Li(e, !1), await e.addPreset("triangles", Ri, !1), await e.refresh(t);
 }
 //#endregion
 //#region src/particles.ts
-var zi = (async () => {
-	await Ri(nr), window.particles = await nr.load({
-		id: "tsparticles",
+var $ = null, Bi = "tsparticles", Vi = !1, Hi = () => {
+	$?.globalAlpha === 1 && !Vi && ($.globalAlpha = 0), $ && $.globalAlpha < 1 && ($.globalAlpha += .001, $.globalAlpha === 1 && (Vi = !0), window.requestAnimationFrame(Hi));
+};
+(async () => {
+	await zi(rr), $ = document.getElementById(Bi).getContext("2d"), $.globalAlpha = 0, window.particles = await rr.load({
+		id: Bi,
 		options: {
 			preset: "triangles",
 			particles: {
@@ -3468,9 +3471,8 @@ var zi = (async () => {
 			},
 			fpsLimit: 60
 		}
-	});
-}), Bi = document.getElementById("mainStyles");
-!Bi || Bi?.media === "all" && document.getElementById("tsparticles") ? zi() : Bi.addEventListener("load", zi);
+	}), $.globalAlpha = 0, Hi();
+})();
 //#endregion
 
 //# sourceMappingURL=particles.es.js.map
