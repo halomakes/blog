@@ -3,11 +3,30 @@ import {loadTrianglesPreset} from "@tsparticles/preset-triangles"
 
 declare let window: { particles?: Container };
 
-const loadTask = (async () => {
+let ctx: CanvasRenderingContext2D | null = null;
+const canvasId = 'tsparticles';
+let hasFaded = false;
+
+const fadeIn = () => {
+    if (ctx?.globalAlpha === 1 && !hasFaded) {
+        ctx.globalAlpha = 0;
+    }
+    if (ctx && ctx.globalAlpha < 1) {
+        ctx.globalAlpha += .001;
+
+        if (ctx.globalAlpha === 1) {
+            hasFaded = true;
+        }
+        (window as Window).requestAnimationFrame(fadeIn);
+    }
+};
+(async () => {
     await loadTrianglesPreset(tsParticles);
+    ctx = (document.getElementById(canvasId) as HTMLCanvasElement).getContext('2d')!;
+    ctx.globalAlpha = 0;
 
     window.particles = await tsParticles.load({
-        id: "tsparticles",
+        id: canvasId,
         options: {
             preset: "triangles",
             particles: {
@@ -25,11 +44,6 @@ const loadTask = (async () => {
             fpsLimit: 60
         },
     });
-});
-
-const cssLink = document.getElementById("mainStyles") as HTMLLinkElement;
-if (!cssLink || cssLink?.media === 'all' && document.getElementById('tsparticles')) {
-    loadTask();
-} else {
-    cssLink.addEventListener('load', loadTask);
-}
+    ctx.globalAlpha = 0;
+    fadeIn();
+})();
